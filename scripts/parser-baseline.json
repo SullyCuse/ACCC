@@ -313,6 +313,55 @@
    "power4": 75
   },
   "Arcam Solo Uno": null,
+  "Audiolab 3000A": {
+   "power8": 35,
+   "power4": 55
+  },
+  "Audiolab 6000A": {
+   "power8": 50,
+   "power4": 75
+  },
+  "Audiolab 6000A MkII": {
+   "power8": 50,
+   "power4": 75
+  },
+  "Audiolab 6000A Play": {
+   "power8": 50,
+   "power4": 75
+  },
+  "Audiolab 7000A": {
+   "power8": 70,
+   "power4": 110
+  },
+  "Audiolab 8300A": {
+   "power8": 75,
+   "power4": 115
+  },
+  "Audiolab 8300MB": {
+   "power8": 250,
+   "power4": 350
+  },
+  "Audiolab 8300XP": {
+   "power8": 140,
+   "power4": 230
+  },
+  "Audiolab 9000A": {
+   "power8": 100,
+   "power4": 160
+  },
+  "Audiolab 9000P": {
+   "power8": 100,
+   "power4": 160
+  },
+  "Audiolab 9000Q": null,
+  "Audiolab M-ONE": {
+   "power8": 40,
+   "power4": 60
+  },
+  "Audiolab Omnia": {
+   "power8": 50,
+   "power4": 75
+  },
   "Burson Funk": {
    "power8": 35,
    "power4": 45
@@ -9325,6 +9374,20 @@
    "mmLoad": 47000,
    "mcLoadMin": 50,
    "mcLoadMax": 550
+  },
+  "Audiolab PPA7": {
+   "hasMC": true,
+   "mmGain": [
+    46,
+    60
+   ],
+   "mcGain": [
+    46,
+    60
+   ],
+   "mmLoad": 47000,
+   "mcLoadMin": 100,
+   "mcLoadMax": 330
   },
   "Douk Audio H5": {
    "hasMC": false,
