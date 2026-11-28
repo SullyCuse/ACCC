@@ -3129,6 +3129,340 @@
    "power8": 140,
    "power4": 200
   },
+  "Rotel A10": {
+   "power8": 40,
+   "power4": null
+  },
+  "Rotel A10MKII": {
+   "power8": 50,
+   "power4": 60
+  },
+  "Rotel A11 Tribute": {
+   "power8": 50,
+   "power4": 95
+  },
+  "Rotel A11MKII": {
+   "power8": 62,
+   "power4": 62
+  },
+  "Rotel A12": {
+   "power8": 60,
+   "power4": null
+  },
+  "Rotel A12MKII": {
+   "power8": 60,
+   "power4": 120
+  },
+  "Rotel A14": {
+   "power8": 80,
+   "power4": null
+  },
+  "Rotel A14MKII": {
+   "power8": 80,
+   "power4": 150
+  },
+  "Rotel A8": {
+   "power8": 30,
+   "power4": 40
+  },
+  "Rotel C8": {
+   "power8": 50,
+   "power4": 70
+  },
+  "Rotel C8+": {
+   "power8": 100,
+   "power4": 150
+  },
+  "Rotel DX-3": null,
+  "Rotel DX-5": null,
+  "Rotel Michi M8": {
+   "power8": 1080,
+   "power4": 1800
+  },
+  "Rotel Michi P5": null,
+  "Rotel Michi P5 Series 2": null,
+  "Rotel Michi S5": {
+   "power8": 500,
+   "power4": 800
+  },
+  "Rotel Michi X3": {
+   "power8": 200,
+   "power4": 350
+  },
+  "Rotel Michi X3 Series 2": {
+   "power8": 200,
+   "power4": 350
+  },
+  "Rotel Michi X5": {
+   "power8": 350,
+   "power4": 600
+  },
+  "Rotel Michi X5 Series 2": {
+   "power8": 350,
+   "power4": 600
+  },
+  "Rotel P430": null,
+  "Rotel RA-01": null,
+  "Rotel RA-04": null,
+  "Rotel RA-04SE": null,
+  "Rotel RA-05SE": null,
+  "Rotel RA-06SE": null,
+  "Rotel RA-1062": {
+   "power8": 60,
+   "power4": null
+  },
+  "Rotel RA-1070": null,
+  "Rotel RA-11": {
+   "power8": 40,
+   "power4": null
+  },
+  "Rotel RA-110A": {
+   "power8": 13,
+   "power4": null
+  },
+  "Rotel RA-112": null,
+  "Rotel RA-12": {
+   "power8": 60,
+   "power4": null
+  },
+  "Rotel RA-1210": null,
+  "Rotel RA-1570": {
+   "power8": 120,
+   "power4": null
+  },
+  "Rotel RA-1572": {
+   "power8": 120,
+   "power4": null
+  },
+  "Rotel RA-1572MKII": {
+   "power8": 120,
+   "power4": 135
+  },
+  "Rotel RA-1592": {
+   "power8": 200,
+   "power4": null
+  },
+  "Rotel RA-1592MKII": {
+   "power8": 200,
+   "power4": 350
+  },
+  "Rotel RA-550": {
+   "power8": 40,
+   "power4": null
+  },
+  "Rotel RA-6000": {
+   "power8": 200,
+   "power4": 350
+  },
+  "Rotel RA-810": null,
+  "Rotel RA-931": {
+   "power8": 30,
+   "power4": null
+  },
+  "Rotel RA-931 MKII": {
+   "power8": 30,
+   "power4": null
+  },
+  "Rotel RA-932": null,
+  "Rotel RA-945": null,
+  "Rotel RA-970BX": {
+   "power8": 60,
+   "power4": 90
+  },
+  "Rotel RA-971": {
+   "power8": 60,
+   "power4": null
+  },
+  "Rotel RA-971 MKII": null,
+  "Rotel RA-972": null,
+  "Rotel RA-985BX": null,
+  "Rotel RAP-1580": {
+   "power8": 100,
+   "power4": null
+  },
+  "Rotel RAP-1580MKII": {
+   "power8": 135,
+   "power4": 200
+  },
+  "Rotel RAS-5000": {
+   "power8": 140,
+   "power4": 220
+  },
+  "Rotel RB-03": null,
+  "Rotel RB-1050": null,
+  "Rotel RB-1070": {
+   "power8": 130,
+   "power4": null
+  },
+  "Rotel RB-1080": {
+   "power8": 200,
+   "power4": null
+  },
+  "Rotel RB-1090": {
+   "power8": 380,
+   "power4": 700
+  },
+  "Rotel RB-1552": null,
+  "Rotel RB-1552 MkII": {
+   "power8": 130,
+   "power4": 185
+  },
+  "Rotel RB-1572": {
+   "power8": 250,
+   "power4": null
+  },
+  "Rotel RB-1582": null,
+  "Rotel RB-1582 MkII": {
+   "power8": 200,
+   "power4": 323
+  },
+  "Rotel RB-1590": {
+   "power8": 350,
+   "power4": 648
+  },
+  "Rotel RB-1592": null,
+  "Rotel RB-850": {
+   "power8": null,
+   "power4": 90
+  },
+  "Rotel RB-880": null,
+  "Rotel RB-951": {
+   "power8": 50,
+   "power4": null
+  },
+  "Rotel RB-951 MKII": null,
+  "Rotel RB-970BX MKII": {
+   "power8": 60,
+   "power4": 110
+  },
+  "Rotel RB-971": null,
+  "Rotel RB-971 MKII": null,
+  "Rotel RB-976": null,
+  "Rotel RB-981": null,
+  "Rotel RB-985": {
+   "power8": 100,
+   "power4": 220
+  },
+  "Rotel RB-991": null,
+  "Rotel RB-993": null,
+  "Rotel RC-03": null,
+  "Rotel RC-1010": null,
+  "Rotel RC-1090": null,
+  "Rotel RC-1550": null,
+  "Rotel RC-1570": null,
+  "Rotel RC-1572": null,
+  "Rotel RC-1572MKII": null,
+  "Rotel RC-1580": null,
+  "Rotel RC-1580MKII": null,
+  "Rotel RC-1590": null,
+  "Rotel RC-1590MKII": null,
+  "Rotel RC-2000": null,
+  "Rotel RC-850": null,
+  "Rotel RC-870": null,
+  "Rotel RC-870BX": null,
+  "Rotel RC-970BX": null,
+  "Rotel RC-970BX MKII": null,
+  "Rotel RC-971": null,
+  "Rotel RC-980BX": null,
+  "Rotel RC-990BX": null,
+  "Rotel RC-995": null,
+  "Rotel RCX-1500": {
+   "power8": 100,
+   "power4": null
+  },
+  "Rotel RHB-05": {
+   "power8": 100,
+   "power4": 160
+  },
+  "Rotel RKB-8100": {
+   "power8": 100,
+   "power4": null
+  },
+  "Rotel RKB-850": {
+   "power8": 50,
+   "power4": null
+  },
+  "Rotel RKB-D8100": {
+   "power8": 100,
+   "power4": null
+  },
+  "Rotel RKB-D850": {
+   "power8": 50,
+   "power4": null
+  },
+  "Rotel RMA-80": null,
+  "Rotel RMB-100": null,
+  "Rotel RMB-1048": {
+   "power8": 40,
+   "power4": null
+  },
+  "Rotel RMB-1066": null,
+  "Rotel RMB-1075": {
+   "power8": 120,
+   "power4": null
+  },
+  "Rotel RMB-1095": {
+   "power8": 200,
+   "power4": 330
+  },
+  "Rotel RMB-1504": {
+   "power8": 70,
+   "power4": null
+  },
+  "Rotel RMB-1506": {
+   "power8": 50,
+   "power4": 80
+  },
+  "Rotel RMB-1512": {
+   "power8": 100,
+   "power4": null
+  },
+  "Rotel RMB-1555": {
+   "power8": 120,
+   "power4": 170
+  },
+  "Rotel RMB-1575": {
+   "power8": 250,
+   "power4": null
+  },
+  "Rotel RMB-1585": {
+   "power8": 200,
+   "power4": 310
+  },
+  "Rotel RMB-1585MKII": {
+   "power8": 210,
+   "power4": 340
+  },
+  "Rotel RMB-1587MKII": {
+   "power8": 155,
+   "power4": 250
+  },
+  "Rotel RSP-1572": null,
+  "Rotel RSP-1576": null,
+  "Rotel RSP-1576MKII": null,
+  "Rotel RSP-1582": null,
+  "Rotel RSP-970": null,
+  "Rotel RSP-976 V02": null,
+  "Rotel RSX-1562": {
+   "power8": 100,
+   "power4": 200
+  },
+  "Rotel RTC-970": null,
+  "Rotel RX-150A": null,
+  "Rotel RX-454": null,
+  "Rotel RX-800": null,
+  "Rotel S14": {
+   "power8": 80,
+   "power4": 150
+  },
+  "Rotel S430": {
+   "power8": 230,
+   "power4": 390
+  },
+  "Rotel X430": {
+   "power8": 210,
+   "power4": 340
+  },
   "Schiit Aegir 2F": {
    "power8": 30,
    "power4": 50
@@ -8400,6 +8734,13 @@
   },
   "Q Acoustics M20 HD": null,
   "Q Acoustics M40": null,
+  "Rotel Amora 5": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 120
+  },
   "SMSL Tabebuia": {
    "sensitivity": 88,
    "nominal": 4,
@@ -9641,6 +9982,14 @@
    "mcLoadMax": null
   },
   "Pioneer STP-2": null,
+  "Rotel RHQ-10": {
+   "hasMC": true,
+   "mmGain": [],
+   "mcGain": [],
+   "mmLoad": 47000,
+   "mcLoadMin": 100,
+   "mcLoadMax": 100
+  },
   "Schiit Mani 2": {
    "hasMC": true,
    "mmGain": [
