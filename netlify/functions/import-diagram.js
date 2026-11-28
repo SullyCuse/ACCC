@@ -2,8 +2,10 @@ const https = require("https");
 
 // Reads an uploaded system diagram, sketch or list (JPEG/PNG/WebP image or PDF)
 // and returns the analyzer's components and connections for the visitor to
-// review. No analysis runs and nothing is stored: the file goes to the AI and is
-// dropped. Answers in the same {components:[{type,name}], connections:[{from,to,type}]}
+// review. No analysis runs and the file is not stored: it goes to the AI and is
+// dropped. Like the analyzer, a successful import logs one anonymous
+// analysis_events row (source "import": names, categories, cable types, country).
+// Answers in the same {components:[{type,name}], connections:[{from,to,type}]}
 // shape share-system and the saved system use, so the page can restore it as-is.
 
 const headers = { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" };
@@ -11,6 +13,7 @@ const headers = { "Content-Type": "application/json", "Access-Control-Allow-Orig
 // Keep in sync with the #comp-type select (and TYPES in share-system.js).
 const TYPES = ["amp", "preamp", "speakers", "dac", "turntable", "tonearm", "cartridge", "phonopre", "streamer", "cdplayer", "cassettedeck", "recorder", "cables", "headphones", "other"];
 const CONN_TYPES = require("./_lib/conn-types");
+const { logEvent } = require("./_lib/log-event");
 const MEDIA = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
 const MAX_B64 = 5500000; // ~4 MB file; Netlify caps the request body at 6 MB
 const MAX_COMPONENTS = 30, MAX_CONNECTIONS = 60;
@@ -100,7 +103,7 @@ function clean(out) {
 exports.handler = async (event) => {
   if (event.httpMethod !== "POST") return { statusCode: 405, body: "Method not allowed" };
   try {
-    const { mediaType, data } = JSON.parse(event.body || "{}");
+    const { mediaType, data, visit } = JSON.parse(event.body || "{}");
     if (!MEDIA.includes(mediaType) || typeof data !== "string" || !data || !/^[A-Za-z0-9+/=]+$/.test(data)) {
       return { statusCode: 400, headers, body: JSON.stringify({ error: "Please upload a JPG, PNG or PDF." }) };
     }
@@ -112,7 +115,12 @@ exports.handler = async (event) => {
     if (parsed.stop_reason === "refusal") throw new Error("The AI couldn't read this file. Please try a different one.");
     if (parsed.stop_reason === "max_tokens") throw new Error("This system is too large to import in one go. Please try a smaller part of it.");
     const text = (parsed.content || []).filter(b => b.type === "text").map(b => b.text).join("");
-    return { statusCode: 200, headers, body: JSON.stringify(clean(JSON.parse(text))) };
+    const result = clean(JSON.parse(text));
+    if (result.components.length) {
+      await logEvent(event, "import", result.components.map(c => ({ name: c.name, category: c.type })),
+        null, visit, result.connections);
+    }
+    return { statusCode: 200, headers, body: JSON.stringify(result) };
   } catch (e) {
     return { statusCode: 500, headers, body: JSON.stringify({ error: e.message }) };
   }
