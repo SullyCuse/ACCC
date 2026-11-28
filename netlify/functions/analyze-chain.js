@@ -17,11 +17,15 @@ exports.handler = async (event) => {
       cables:"Cables",headphones:"Headphones",other:"Other"
     };
     const componentList = components.map(c=>`- [${typeLabels[c.type]||c.type}] ${c.name}`).join("\n");
-    const connectionList = connections && connections.length > 0
-      ? connections.map(c=>`- ${c.fromName} → ${c.toName} via ${c.type}`).join("\n")
-      : "Not specified";
+    // Analyze connections in parallel batches of at most CHAIN_BATCH. One call for an
+    // 18-component / 20-connection system took ~19-23 s, the slowest analyzer step.
+    const CHAIN_BATCH = 5;
+    const analyze = async (batch) => {
+      const connectionList = batch.length > 0
+        ? batch.map(c=>`- ${c.fromName} → ${c.toName} via ${c.type}`).join("\n")
+        : "Not specified";
 
-    const prompt = `Audio engineer. Analyze each connection in this signal chain using the EXACT confirmed specs below — do not substitute your own spec values. Never refuse. Complete all connections.
+      const prompt = `Audio engineer. Analyze each connection in this signal chain using the EXACT confirmed specs below — do not substitute your own spec values. Never refuse. Complete all connections.
 
 CONFIRMED SPECS:
 ${specsText || componentList}
@@ -37,42 +41,56 @@ SIGNAL CHAIN ANALYSIS
 
 Keep each bullet to 1–2 sentences with the key figures. When comparing figures, lower THD, IMD and noise are better and higher SNR is better. Check which way each figure points before calling a setting better, and if a setting you recommend is worse on a figure, say so as a trade-off.`;
 
-    const body = JSON.stringify({
-      model: "claude-sonnet-5-5",
-      max_tokens: 4000,
-      output_config: { effort: "low" },
-      fallbacks: "default",
-      messages: [{ role: "user", content: prompt }],
-    });
-
-    const raw = await new Promise((resolve, reject) => {
-      const req = https.request({
-        hostname: "api.anthropic.com",
-        path: "/v1/messages",
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-api-key": process.env.ANTHROPIC_API_KEY,
-          "anthropic-version": "2023-06-01",
-          "anthropic-beta": "server-side-fallback-2026-07-01",
-          "Content-Length": Buffer.byteLength(body),
-        },
-      }, res => {
-        let d = "";
-        res.on("data", c => d += c);
-        res.on("end", () => resolve(d));
+      const body = JSON.stringify({
+        model: "claude-sonnet-5-5",
+        max_tokens: 4000,
+        output_config: { effort: "low" },
+        fallbacks: "default",
+        messages: [{ role: "user", content: prompt }],
       });
-      req.on("error", reject);
-      req.write(body);
-      req.end();
-    });
 
-    const parsed = JSON.parse(raw);
-    if (parsed.error) throw new Error(parsed.error.message);
-    if (parsed.stop_reason === "refusal") throw new Error("The AI declined to analyze this chain. Please try again.");
-    const text = (parsed.content || []).filter(b => b.type === "text").map(b => b.text).join("");
-    // truncated: thinking + text hit max_tokens, so the page can say the section was cut off
-    return { statusCode: 200, headers, body: JSON.stringify({ text, truncated: parsed.stop_reason === "max_tokens" }) };
+      const raw = await new Promise((resolve, reject) => {
+        const req = https.request({
+          hostname: "api.anthropic.com",
+          path: "/v1/messages",
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-api-key": process.env.ANTHROPIC_API_KEY,
+            "anthropic-version": "2023-06-01",
+            "anthropic-beta": "server-side-fallback-2026-07-01",
+            "Content-Length": Buffer.byteLength(body),
+          },
+        }, res => {
+          let d = "";
+          res.on("data", c => d += c);
+          res.on("end", () => resolve(d));
+        });
+        req.on("error", reject);
+        req.write(body);
+        req.end();
+      });
+
+      const parsed = JSON.parse(raw);
+      if (parsed.error) throw new Error(parsed.error.message);
+      if (parsed.stop_reason === "refusal") throw new Error("The AI declined to analyze this chain. Please try again.");
+      const text = (parsed.content || []).filter(b => b.type === "text").map(b => b.text).join("");
+      return { text, truncated: parsed.stop_reason === "max_tokens" };
+    };
+
+    // Spread evenly (e.g. 20 -> 5/5/5/5, 7 -> 4/3) so no batch is much slower than the rest.
+    const all = Array.isArray(connections) ? connections : [];
+    const n = Math.max(1, Math.ceil(all.length / CHAIN_BATCH)), size = Math.max(1, Math.ceil(all.length / n));
+    const batches = [];
+    for (let i = 0; i < all.length; i += size) batches.push(all.slice(i, i + size));
+    if (batches.length === 0) batches.push([]);
+    const results = await Promise.all(batches.map(analyze));
+    // Each batch writes its own SIGNAL CHAIN ANALYSIS header; keep one.
+    const text = "SIGNAL CHAIN ANALYSIS\n" + results
+      .map(r => r.text.replace(/^[#*\s]*SIGNAL CHAIN ANALYSIS[*\s:]*$/gim, "").trim())
+      .join("\n");
+    // truncated: thinking + text hit max_tokens in any batch, so the page can say the section was cut off
+    return { statusCode: 200, headers, body: JSON.stringify({ text, truncated: results.some(r => r.truncated) }) };
   } catch (e) {
     return { statusCode: 500, headers, body: JSON.stringify({ error: e.message }) };
   }
