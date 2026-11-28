@@ -54,6 +54,265 @@
    "power4": 300
   },
   "Ampapa H1": null,
+  "Arcam A15": {
+   "power8": 80,
+   "power4": 120
+  },
+  "Arcam A15+": {
+   "power8": 80,
+   "power4": 120
+  },
+  "Arcam A25": {
+   "power8": 100,
+   "power4": 165
+  },
+  "Arcam A25+": {
+   "power8": 100,
+   "power4": 165
+  },
+  "Arcam A5": {
+   "power8": 50,
+   "power4": 75
+  },
+  "Arcam A5+": {
+   "power8": 50,
+   "power4": 75
+  },
+  "Arcam A50 Signature": {
+   "power8": 150,
+   "power4": 220
+  },
+  "Arcam AV40": null,
+  "Arcam AV41": null,
+  "Arcam AVA15": {
+   "power8": 85,
+   "power4": 150
+  },
+  "Arcam AVA25": {
+   "power8": 90,
+   "power4": 160
+  },
+  "Arcam AVA35": {
+   "power8": 110,
+   "power4": 200
+  },
+  "Arcam AVP45": null,
+  "Arcam AVR10": {
+   "power8": 85,
+   "power4": 120
+  },
+  "Arcam AVR11": {
+   "power8": 85,
+   "power4": 120
+  },
+  "Arcam AVR20": {
+   "power8": 125,
+   "power4": 190
+  },
+  "Arcam AVR21": {
+   "power8": 125,
+   "power4": 190
+  },
+  "Arcam AVR30": {
+   "power8": 140,
+   "power4": 220
+  },
+  "Arcam AVR31": {
+   "power8": 140,
+   "power4": 220
+  },
+  "Arcam AVR5": {
+   "power8": 85,
+   "power4": 120
+  },
+  "Arcam DiVA A65 Plus": {
+   "power8": 40,
+   "power4": 80
+  },
+  "Arcam DiVA A70": {
+   "power8": 50,
+   "power4": null
+  },
+  "Arcam DiVA A75": {
+   "power8": 50,
+   "power4": 90
+  },
+  "Arcam DiVA A80": {
+   "power8": 65,
+   "power4": 105
+  },
+  "Arcam DiVA A85": {
+   "power8": 85,
+   "power4": 140
+  },
+  "Arcam DiVA A90": {
+   "power8": 90,
+   "power4": 150
+  },
+  "Arcam DiVA AVP700": null,
+  "Arcam DiVA AVR100": {
+   "power8": 90,
+   "power4": null
+  },
+  "Arcam DiVA AVR250": {
+   "power8": 70,
+   "power4": null
+  },
+  "Arcam DiVA AVR280": {
+   "power8": 80,
+   "power4": null
+  },
+  "Arcam DiVA AVR350": {
+   "power8": 100,
+   "power4": null
+  },
+  "Arcam DiVA P75": {
+   "power8": 50,
+   "power4": 90
+  },
+  "Arcam DiVA P80": {
+   "power8": 65,
+   "power4": 105
+  },
+  "Arcam DiVA P85": {
+   "power8": 85,
+   "power4": 140
+  },
+  "Arcam DiVA P90": {
+   "power8": 90,
+   "power4": 150
+  },
+  "Arcam FMJ A18": {
+   "power8": 50,
+   "power4": 70
+  },
+  "Arcam FMJ A19": {
+   "power8": 50,
+   "power4": 90
+  },
+  "Arcam FMJ A28": {
+   "power8": 75,
+   "power4": 130
+  },
+  "Arcam FMJ A29": {
+   "power8": 80,
+   "power4": 175
+  },
+  "Arcam FMJ A32": {
+   "power8": 100,
+   "power4": 200
+  },
+  "Arcam FMJ A39": {
+   "power8": 120,
+   "power4": 240
+  },
+  "Arcam FMJ A49": {
+   "power8": 400,
+   "power4": 400
+  },
+  "Arcam FMJ AV8": null,
+  "Arcam FMJ AV860": null,
+  "Arcam FMJ AV9": null,
+  "Arcam FMJ AVR360": null,
+  "Arcam FMJ AVR380": {
+   "power8": 115,
+   "power4": null
+  },
+  "Arcam FMJ AVR390": {
+   "power8": 86,
+   "power4": null
+  },
+  "Arcam FMJ AVR400": null,
+  "Arcam FMJ AVR450": {
+   "power8": 125,
+   "power4": null
+  },
+  "Arcam FMJ AVR500": null,
+  "Arcam FMJ AVR550": {
+   "power8": 125,
+   "power4": null
+  },
+  "Arcam FMJ AVR600": null,
+  "Arcam FMJ AVR750": {
+   "power8": 130,
+   "power4": 210
+  },
+  "Arcam FMJ AVR850": {
+   "power8": 130,
+   "power4": 210
+  },
+  "Arcam FMJ C30": null,
+  "Arcam FMJ C31": null,
+  "Arcam FMJ MZ8 & MZ12": {
+   "power8": 80,
+   "power4": 116
+  },
+  "Arcam FMJ P1": {
+   "power8": 170,
+   "power4": 250
+  },
+  "Arcam FMJ P349": {
+   "power8": 220,
+   "power4": 400
+  },
+  "Arcam FMJ P35": {
+   "power8": 100,
+   "power4": 200
+  },
+  "Arcam FMJ P429": {
+   "power8": 320,
+   "power4": null
+  },
+  "Arcam FMJ P49": {
+   "power8": 200,
+   "power4": 400
+  },
+  "Arcam FMJ P777": {
+   "power8": 160,
+   "power4": 270
+  },
+  "Arcam FMJ SR250": {
+   "power8": 120,
+   "power4": 210
+  },
+  "Arcam PA240": {
+   "power8": 225,
+   "power4": 380
+  },
+  "Arcam PA410": {
+   "power8": 60,
+   "power4": 90
+  },
+  "Arcam PA720": {
+   "power8": 140,
+   "power4": 225
+  },
+  "Arcam rHead": null,
+  "Arcam SA10": {
+   "power8": 50,
+   "power4": 85
+  },
+  "Arcam SA20": {
+   "power8": 90,
+   "power4": 150
+  },
+  "Arcam SA30": {
+   "power8": 120,
+   "power4": 220
+  },
+  "Arcam SA35": {
+   "power8": 120,
+   "power4": 200
+  },
+  "Arcam SA45": {
+   "power8": 180,
+   "power4": 300
+  },
+  "Arcam Solo Music": {
+   "power8": null,
+   "power4": 75
+  },
+  "Arcam Solo Uno": null,
   "Burson Funk": {
    "power8": 35,
    "power4": 45
@@ -69,6 +328,22 @@
   "Burson Timekeeper Voyager": {
    "power8": 100,
    "power4": 200
+  },
+  "Denafrips Apollo 12th": {
+   "power8": 250,
+   "power4": 500
+  },
+  "Denafrips Artemis": null,
+  "Denafrips Athena 15th": null,
+  "Denafrips Hades 15th": null,
+  "Denafrips Hestia 15th": null,
+  "Denafrips Hyperion 12th": {
+   "power8": 80,
+   "power4": null
+  },
+  "Denafrips Thallo 12th": {
+   "power8": 120,
+   "power4": 220
   },
   "Denon AVC-A110": {
    "power8": 150,
@@ -2961,6 +3236,43 @@
   },
   "SMSL VMV P2": null,
   "SMSL VMV P2 MK2": null,
+  "Unison Research Absolute 845 SE": null,
+  "Unison Research Performance": null,
+  "Unison Research Performance Anniversary": null,
+  "Unison Research Preludio": null,
+  "Unison Research Reference": null,
+  "Unison Research Reference Pre": null,
+  "Unison Research S6": null,
+  "Unison Research S6 Black Edition": null,
+  "Unison Research SH Headphone Amplifier": null,
+  "Unison Research Simply 845": null,
+  "Unison Research Simply Italy": null,
+  "Unison Research Simply Italy Black Edition": null,
+  "Unison Research Sinfonia": null,
+  "Unison Research Sinfonia Anniversary": null,
+  "Unison Research Triode 25": null,
+  "Unison Research Triode 25 Black Edition": null,
+  "Unison Research Unico 150": {
+   "power8": 150,
+   "power4": 250
+  },
+  "Unison Research Unico 90": {
+   "power8": 100,
+   "power4": 160
+  },
+  "Unison Research Unico DM": {
+   "power8": 160,
+   "power4": null
+  },
+  "Unison Research Unico DM V2": null,
+  "Unison Research Unico Due": {
+   "power8": 100,
+   "power4": 180
+  },
+  "Unison Research Unico Nuovo": null,
+  "Unison Research Unico Pre": null,
+  "Unison Research Unico Pre V2": null,
+  "Unison Research Unico Primo": null,
   "Vincent SA-32AE": null,
   "Vincent SA-32MK": null,
   "Vincent SA-T7 Diamond": null,
@@ -3234,6 +3546,48 @@
   }
  },
  "speaker": {
+  "Arcam Muso 2": {
+   "sensitivity": 83,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Arcam R15": {
+   "sensitivity": 85,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 150
+  },
+  "Arcam R25": {
+   "sensitivity": 85.5,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 200
+  },
+  "Arcam R35": {
+   "sensitivity": 87,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 225
+  },
+  "Arcam R35C": {
+   "sensitivity": 86,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 200
+  },
+  "Arcam R45": {
+   "sensitivity": 88,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 250
+  },
   "DALI Alteco C-1": {
    "sensitivity": 83,
    "nominal": 6,
@@ -3832,6 +4186,20 @@
    "recMax": 120
   },
   "DALI Vega": null,
+  "Denafrips Neptune": {
+   "sensitivity": 86,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 60,
+   "recMax": 100
+  },
+  "Denafrips Poseidon": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 90,
+   "recMax": 150
+  },
   "Douk Audio S4": {
    "sensitivity": 86,
    "nominal": 4,
@@ -8089,6 +8457,34 @@
    "recMin": null,
    "recMax": null
   },
+  "Unison Research Malibran": {
+   "sensitivity": 89,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": null
+  },
+  "Unison Research Max 1": {
+   "sensitivity": 94,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 200
+  },
+  "Unison Research Max 2": {
+   "sensitivity": 96,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 200
+  },
+  "Unison Research Max Mini": {
+   "sensitivity": 93,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
   "Wharfedale Aston Limited Edition": {
    "sensitivity": 86,
    "nominal": 4,
@@ -8918,6 +9314,18 @@
    "mcLoadMin": null,
    "mcLoadMax": null
   },
+  "Arcam rPhono": {
+   "hasMC": true,
+   "mmGain": [
+    52
+   ],
+   "mcGain": [
+    82
+   ],
+   "mmLoad": 47000,
+   "mcLoadMin": 50,
+   "mcLoadMax": 550
+  },
   "Douk Audio H5": {
    "hasMC": false,
    "mmGain": [],
@@ -9215,6 +9623,46 @@
    "mmLoad": null,
    "mcLoadMin": null,
    "mcLoadMax": null
+  },
+  "Unison Research Phono One": {
+   "hasMC": true,
+   "mmGain": [
+    54
+   ],
+   "mcGain": [
+    54
+   ],
+   "mmLoad": 47000,
+   "mcLoadMin": 22,
+   "mcLoadMax": 100
+  },
+  "Unison Research Simply Phono": {
+   "hasMC": true,
+   "mmGain": [
+    52
+   ],
+   "mcGain": [
+    52
+   ],
+   "mmLoad": 47000,
+   "mcLoadMin": 22,
+   "mcLoadMax": 100
+  },
+  "Unison Research uPhono+": {
+   "hasMC": true,
+   "mmGain": [
+    38,
+    58,
+    69
+   ],
+   "mcGain": [
+    38,
+    58,
+    69
+   ],
+   "mmLoad": 47000,
+   "mcLoadMin": 20,
+   "mcLoadMax": 1000
   },
   "Vincent KHV-200": null,
   "Vincent PHO-200": {
