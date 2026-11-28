@@ -2,9 +2,11 @@ const https = require("https");
 const { URL } = require("url");
 const { logEvent } = require("./_lib/log-event");
 
-// Specs database page (/specs). No AI. Two GET forms:
+// Specs database page (/specs). No AI. Four GET forms:
 //   ?q=<text>[&category=<cat>]  search component_specs by name (every word must
 //                               match), up to 30 names, cached 5 min
+//   ?brands=1                   every manufacturer with its model count, cached 15 min
+//   ?brand=<manufacturer>       every model of one manufacturer, cached 15 min
 //   ?name=<exact DB name>[&visit=<id>]  one full row; logs one anonymous
 //                               "specs" event, so it is never cached
 
@@ -41,15 +43,57 @@ function fetchRows(path, timeoutMs) {
   });
 }
 
+// There is no brand column: the manufacturer is the first word of the name,
+// except these two-word brands. Add to this list when loading a brand whose
+// name has a space in it.
+const MULTI_WORD_BRANDS = ["Advance Paris", "Audio Technica", "Douk Audio", "Fosi Audio", "Monitor Audio",
+  "Q Acoustics", "Silent Angel", "Unison Research"];
+function brandOf(name) {
+  const n = String(name || "").trim();
+  const multi = MULTI_WORD_BRANDS.find(b => n.toLowerCase().startsWith(b.toLowerCase() + " "));
+  return multi || n.split(/\s+/)[0];
+}
+
+const PAGE = 1000; // the Data API returns at most 1000 rows per request
+async function allNames() {
+  const rows = [];
+  for (let offset = 0; ; offset += PAGE) {
+    const page = await fetchRows(`/rest/v1/component_specs?select=name&order=name&limit=${PAGE}&offset=${offset}`, 4000);
+    rows.push(...page);
+    if (page.length < PAGE) return rows;
+  }
+}
+
 const reply = (statusCode, body, cache) => ({
   statusCode, headers: { ...headers, "Cache-Control": cache || "no-store" }, body: JSON.stringify(body)
 });
 
 exports.handler = async (event) => {
   if (event.httpMethod !== "GET") return reply(405, { error: "Method not allowed" });
-  const { q, category, name, visit } = event.queryStringParameters || {};
+  const { q, category, name, visit, brands, brand } = event.queryStringParameters || {};
 
   try {
+    if (brands) {
+      const counts = {};
+      for (const r of await allNames()) {
+        const b = brandOf(r.name);
+        counts[b] = (counts[b] || 0) + 1;
+      }
+      const list = Object.keys(counts).sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" }))
+        .map(b => ({ brand: b, count: counts[b] }));
+      return reply(200, { brands: list }, "public, max-age=900");
+    }
+
+    if (brand) {
+      const b = String(brand).trim();
+      if (!/^[A-Za-z0-9][A-Za-z0-9 .&+'-]{0,39}$/.test(b)) return reply(400, { error: "Bad manufacturer" });
+      const rows = await fetchRows(`/rest/v1/component_specs?select=name,category&name=ilike.${encodeURIComponent(b + " ")}*&order=name&limit=${PAGE}`, 4000);
+      // "ilike Monitor *" would not match other brands, but a one-word brand that is the
+      // first word of a two-word brand would ("Q" vs "Q Acoustics"), so keep exact matches only.
+      const results = rows.filter(r => brandOf(r.name).toLowerCase() === b.toLowerCase());
+      return reply(200, { brand: b, results }, "public, max-age=900");
+    }
+
     if (name) {
       const rows = await fetchRows(`/rest/v1/component_specs?select=name,category,specs,source_url&name=eq.${encodeURIComponent(name)}&limit=1`, 4000);
       if (!rows.length) return reply(404, { error: "Not found" });
