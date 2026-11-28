@@ -1576,8 +1576,9 @@ function restoreSystem(d){
 
 // ── Import from image or PDF ───────────────────────────────────────────────
 // The AI reads an uploaded diagram, sketch or list into the component and
-// connection lists (import-diagram.js). Nothing is analyzed or stored: the
-// visitor checks the lists, then runs the analysis as usual.
+// connection lists (import-diagram.js). Nothing is analyzed and the file isn't
+// stored (an anonymous usage row is logged): the visitor checks the lists, then
+// runs the analysis as usual.
 function shrinkImage(file){
   return new Promise((resolve,reject)=>{
     const url=URL.createObjectURL(file),img=new Image();
@@ -1614,7 +1615,7 @@ async function importDiagram(input){
     }else if(/^image\//.test(f.type)){
       mediaType='image/jpeg';data=await shrinkImage(f);
     }else throw new Error('Please upload a JPG, PNG or PDF.');
-    const r=await fetch('/.netlify/functions/import-diagram',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mediaType,data})});
+    const r=await fetch('/.netlify/functions/import-diagram',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mediaType,data,visit:VISIT_ID})});
     const raw=await r.text();
     let d;try{d=JSON.parse(raw);}catch(e){throw new Error('The import took too long or failed. Please try again.');}
     if(d.error)throw new Error(d.error);
