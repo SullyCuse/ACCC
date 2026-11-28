@@ -20,6 +20,7 @@ function rest(method, path, { body, prefer, timeoutMs = 4000 } = {}) {
       }
     }, res => {
       let d = "";
+      res.setEncoding("utf8");
       res.on("data", c => d += c);
       res.on("end", () => resolve({ status: res.statusCode, body: d, range: res.headers["content-range"] }));
     });

@@ -63,6 +63,7 @@ Each bullet is exactly two sentences, at most 50 words in all: first the key fig
           },
         }, res => {
           let d = "";
+          res.setEncoding("utf8");
           res.on("data", c => d += c);
           res.on("end", () => resolve(d));
         });
