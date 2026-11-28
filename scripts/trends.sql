@@ -35,6 +35,7 @@ comp as (
 totals as (
   select jsonb_build_object(
     'analyses',    count(*) filter (where source = 'analyzer'),
+    'imports',     count(*) filter (where source = 'import'),
     'comparisons', count(*) filter (where source = 'compare'),
     'checks',      count(*) filter (where source = 'checker' and action = 'result'),
     'visits',      count(distinct visit),

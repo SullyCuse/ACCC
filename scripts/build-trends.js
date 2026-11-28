@@ -86,6 +86,7 @@ function render(d, month) {
   out.push(`    <h2>${esc(month.name)} at a Glance</h2>`);
   out.push(`    <div class="stat-grid">
       <div class="stat"><div class="stat-num">${fmt(t.analyses || 0)}</div><div class="stat-label">system analyses</div></div>
+      <div class="stat"><div class="stat-num">${fmt(t.imports || 0)}</div><div class="stat-label">systems imported from a picture or PDF</div></div>
       <div class="stat"><div class="stat-num">${fmt(t.checks || 0)}</div><div class="stat-label">compatibility checks</div></div>
       <div class="stat"><div class="stat-num">${fmt(t.comparisons || 0)}</div><div class="stat-label">component lookups in Compare</div></div>
       <div class="stat"><div class="stat-num">${fmt(t.visits || 0)}</div><div class="stat-label">separate visits</div></div>
