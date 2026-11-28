@@ -36,7 +36,7 @@ const PROMPT = `The attached file should show a hi-fi or home-theater system: a 
 
 Components:
 - One entry per piece of equipment shown, in the order they appear (left to right, top to bottom). Do not add equipment that is not shown.
-- name: manufacturer and model as written, joined into one name (e.g. a box labeled "Arcam" over "AVR11" is "Arcam AVR11"). Fix obvious spacing only; never guess a different model.
+- name: manufacturer and model as written, joined into one name (e.g. a box labeled "Arcam" over "AVR11" is "Arcam AVR11"). Leave out category labels such as "DAC", "Streamer" or "Studio Interface". Fix obvious spacing only; never guess a different model.
 - type, the closest of: amp (integrated, power and stereo amplifiers, AV receivers), preamp, speakers (including subwoofers, centers and surrounds), dac, turntable, tonearm, cartridge, phonopre, streamer (streamers, network players, game consoles, media players, other digital sources), cdplayer, cassettedeck, recorder, cables, headphones, other (TVs, computers, audio interfaces, extenders, switches, anything else).
 
 Connections:
