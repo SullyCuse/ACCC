@@ -54,6 +54,7 @@ exports.handler = async (event) => {
         }
       }, res => {
         let d = "";
+        res.setEncoding("utf8");
         res.on("data", c => d += c);
         res.on("end", () => {
           if (res.statusCode === 201) resolve();

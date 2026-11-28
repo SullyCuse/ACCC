@@ -30,6 +30,7 @@ function fetchSpecsPage(offset, timeoutMs) {
       }
     }, res => {
       let d = "";
+      res.setEncoding("utf8");
       res.on("data", c => d += c);
       res.on("end", () => {
         try {
@@ -304,7 +305,7 @@ All ${batch.length} components required. No summary text. No questions.`;
             "anthropic-beta": "server-side-fallback-2026-07-01",
             "Content-Length": Buffer.byteLength(body),
           },
-        }, res => { let d = ""; res.on("data", c => d += c); res.on("end", () => resolve(d)); });
+        }, res => { let d = ""; res.setEncoding("utf8"); res.on("data", c => d += c); res.on("end", () => resolve(d)); });
         req.on("error", reject);
         req.write(body);
         req.end();

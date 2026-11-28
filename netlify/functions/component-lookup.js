@@ -23,6 +23,7 @@ function fetchRows(path, timeoutMs) {
       }
     }, res => {
       let d = "";
+      res.setEncoding("utf8");
       res.on("data", c => d += c);
       res.on("end", () => {
         try {
