@@ -745,6 +745,12 @@ select {
           <span class="card-title">Add Components</span>
         </div>
         <div class="card-body">
+          <div style="margin-bottom:14px;">
+            <button type="button" class="btn btn-outline-blue btn-sm" id="import-btn" onclick="document.getElementById('import-file').click()">&#128247; Import from image or PDF</button>
+            <input type="file" id="import-file" accept="image/jpeg,image/png,image/webp,application/pdf" hidden onchange="importDiagram(this)">
+            <p style="font-size:12px;color:var(--text-3);margin-top:6px;line-height:1.55;">Have a diagram, sketch or list of your system? Upload a JPG, PNG or PDF and we'll fill in the components and connections for you to check. Or add them one at a time below.</p>
+            <div id="import-status" style="display:none;font-size:13px;line-height:1.6;background:var(--blue-lt);border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-top:8px;"></div>
+          </div>
           <div class="form-stack">
             <div class="form-group">
               <label id="comp-type-label">Component Type</label>
@@ -1566,6 +1572,60 @@ function restoreSystem(d){
     if(f&&t)connections.push({id:base+1000+i,fromId:f.id,toId:t.id,fromName:f.name,toName:t.name,type:c.type});
   });
   renderAll();
+}
+
+// ── Import from image or PDF ───────────────────────────────────────────────
+// The AI reads an uploaded diagram, sketch or list into the component and
+// connection lists (import-diagram.js). Nothing is analyzed or stored: the
+// visitor checks the lists, then runs the analysis as usual.
+function shrinkImage(file){
+  return new Promise((resolve,reject)=>{
+    const url=URL.createObjectURL(file),img=new Image();
+    img.onload=()=>{
+      const s=Math.min(1,2000/Math.max(img.naturalWidth,img.naturalHeight));
+      const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);
+      const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(url);
+      resolve(c.toDataURL('image/jpeg',0.85).split(',')[1]);
+    };
+    img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("Couldn't open that image. Please save it as a JPG or PNG and try again."));};
+    img.src=url;
+  });
+}
+function fileBase64(file){
+  return new Promise((resolve,reject)=>{
+    const r=new FileReader();
+    r.onload=()=>resolve(String(r.result).split(',')[1]);
+    r.onerror=()=>reject(new Error("Couldn't read that file."));
+    r.readAsDataURL(file);
+  });
+}
+async function importDiagram(input){
+  const f=input.files&&input.files[0];input.value='';if(!f)return;
+  const st=document.getElementById('import-status'),btn=document.getElementById('import-btn');
+  const show=(html,err)=>{st.innerHTML=html;st.style.display='block';st.style.color=err?'#dc2626':'var(--text-2)';};
+  if(components.length&&!confirm('Replace the '+components.length+' component'+(components.length===1?'':'s')+' you have entered with the ones in this file?'))return;
+  btn.disabled=true;show('Reading your file. This can take up to 30 seconds…');
+  try{
+    let mediaType,data;
+    if(f.type==='application/pdf'){
+      if(f.size>4e6)throw new Error('That PDF is too large. Please use one under 4 MB.');
+      mediaType=f.type;data=await fileBase64(f);
+    }else if(/^image\//.test(f.type)){
+      mediaType='image/jpeg';data=await shrinkImage(f);
+    }else throw new Error('Please upload a JPG, PNG or PDF.');
+    const r=await fetch('/.netlify/functions/import-diagram',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mediaType,data})});
+    const raw=await r.text();
+    let d;try{d=JSON.parse(raw);}catch(e){throw new Error('The import took too long or failed. Please try again.');}
+    if(d.error)throw new Error(d.error);
+    if(!d.components||!d.components.length)throw new Error(d.notes&&d.notes.length?d.notes.join(' '):'No components were found in that file.');
+    restoreSystem(d);
+    const n=d.components.length,m=d.connections.length;
+    const notes=(d.notes||[]).length?'<ul style="margin:6px 0 0 18px;">'+d.notes.map(x=>'<li>'+esc(x)+'<\/li>').join('')+'<\/ul>':'';
+    show('<strong>Imported '+n+' component'+(n===1?'':'s')+' and '+m+' connection'+(m===1?'':'s')+'.<\/strong> Check each name and cable type below before you analyze, since the import can misread labels.'+notes);
+    if(components.length>=2)generateDiagram();
+  }catch(e){show(esc(e.message||'The import failed. Please try again.'),true);}
+  btn.disabled=false;
 }
 
 // ── Saved system (opt-in) ──────────────────────────────────────────────────
