@@ -85,6 +85,10 @@ a:hover{color:var(--blue-dk);}
 .result-btn:hover,.result-btn:focus{border-color:var(--blue);background:var(--blue-lt);outline:none;}
 .result-cat{flex:0 0 auto;font-size:12px;color:var(--text-3);}
 .result-note{font-size:13px;color:var(--text-2);padding:8px 2px;line-height:1.6;}
+.browse-row{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px;margin-top:12px;}
+.browse-row label{font-size:14px;font-weight:600;color:var(--text-2);}
+@media(max-width:560px){.browse-row{grid-template-columns:1fr;gap:6px;}}
+.results.browse{max-height:460px;overflow-y:auto;padding-right:4px;}
 
 .sheet-zone{margin-top:28px;scroll-margin-top:80px;}
 .sheet-zone[hidden]{display:none;}
@@ -209,7 +213,13 @@ a:hover{color:var(--blue-dk);}
         <option value="clock">Clocks</option>
       </select>
     </div>
-    <p class="search-help">Every word you type must appear in the name. Only components in our database are listed, and their specs come from the manufacturer.</p>
+    <div class="browse-row">
+      <label for="brand">Or browse a manufacturer</label>
+      <select class="sel-input" id="brand">
+        <option value="">Choose a manufacturer&hellip;</option>
+      </select>
+    </div>
+    <p class="search-help">Every word you type must appear in the name. Pick a manufacturer to list all of its models, then click one to see its specs. Only components in our database are listed, and their specs come from the manufacturer.</p>
     <div class="results" id="results" hidden aria-live="polite"></div>
   </div>
 
@@ -318,8 +328,65 @@ a:hover{color:var(--blue-dk);}
       });
   }
   function queue() { clearTimeout(timer); timer = setTimeout(search, 250); }
-  q.addEventListener('input', queue);
-  cat.addEventListener('change', search);
+  q.addEventListener('input', function () {
+    // Typing switches back from browsing a manufacturer to searching.
+    if (brandSel.value) { brandSel.value = ''; brandRows = null; results.classList.remove('browse'); setUrl({}); }
+    queue();
+  });
+  cat.addEventListener('change', function () { if (brandSel.value) renderBrand(); else search(); });
+
+  // ── Browse by manufacturer ──
+  var brandSel = $('brand'), brandRows = null, brandsReady = null;
+  function loadBrands() {
+    if (!brandsReady) brandsReady = fetch(FN + '?brands=1')
+      .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+      .then(function (d) {
+        (d.brands || []).forEach(function (b) {
+          var o = document.createElement('option');
+          o.value = b.brand;
+          o.textContent = b.brand + ' (' + b.count + ')';
+          brandSel.appendChild(o);
+        });
+      })
+      .catch(function () { brandSel.options[0].textContent = 'Manufacturer list unavailable'; brandSel.disabled = true; });
+    return brandsReady;
+  }
+  function renderBrand() {
+    var c = cat.value, b = brandSel.value;
+    var rows = (brandRows || []).filter(function (r) { return !c || r.category === c; });
+    results.hidden = false;
+    results.classList.add('browse');
+    if (!rows.length) {
+      results.innerHTML = '<div class="result-note">No ' + esc(b) + ' models in that category. Choose &ldquo;All categories&rdquo; to see every model.<\/div>';
+      return;
+    }
+    results.innerHTML = '<div class="result-note">' + rows.length + ' ' + esc(b) + ' model' + (rows.length === 1 ? '' : 's') +
+      (c ? ' in ' + esc((CAT_LABEL[c] || c).toLowerCase()) + 's' : '') + '. Click one to see its specs.<\/div>' +
+      rows.map(function (r, i) {
+        return '<button type="button" class="result-btn" data-i="' + i + '"><span>' + esc(r.name) + '<\/span><span class="result-cat">' + esc(CAT_LABEL[r.category] || r.category || '') + '<\/span><\/button>';
+      }).join('');
+    results.scrollTop = 0;
+    results.onclick = function (e) {
+      var btn = e.target.closest('[data-i]');
+      if (btn) openSheet(rows[+btn.getAttribute('data-i')].name, true);
+    };
+  }
+  function browse(b) {
+    var my = ++seq;
+    clearTimeout(timer);
+    q.value = '';
+    brandRows = null;
+    if (!b) { results.hidden = true; results.innerHTML = ''; results.classList.remove('browse'); setUrl({}); return; }
+    results.hidden = false;
+    results.classList.add('browse');
+    results.innerHTML = '<div class="result-note">Loading ' + esc(b) + ' models&hellip;<\/div>';
+    setUrl({ brand: b });
+    fetch(FN + '?brand=' + encodeURIComponent(b))
+      .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+      .then(function (d) { if (my !== seq) return; brandRows = d.results || []; renderBrand(); })
+      .catch(function () { if (my === seq) results.innerHTML = '<div class="result-note">That list is unavailable right now. Please try again in a moment.<\/div>'; });
+  }
+  brandSel.addEventListener('change', function () { browse(brandSel.value); });
 
   // ── Spec sheet ──
   function openSheet(name, scroll) {
@@ -394,8 +461,14 @@ a:hover{color:var(--blue-dk);}
     }).catch(function () { prompt('Copy this link:', location.href); });
   });
 
-  // ── Start-up: ?name= opens a sheet, ?q= pre-fills the search ──
+  // ── Start-up: ?name= opens a sheet, ?q= pre-fills the search, ?brand= lists a manufacturer ──
   var params = new URLSearchParams(location.search);
+  var startBrand = params.get('brand');
+  loadBrands().then(function () {
+    if (!startBrand) return;
+    var match = Array.prototype.find.call(brandSel.options, function (o) { return o.value && o.value.toLowerCase() === startBrand.toLowerCase(); });
+    if (match) { brandSel.value = match.value; browse(match.value); }
+  });
   if (params.get('name')) openSheet(params.get('name'), false);
   else if (params.get('q')) { q.value = params.get('q'); search(); }
 
