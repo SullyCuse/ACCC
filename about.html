@@ -6,6 +6,7 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'denied','wait_for_update':500});
   gtag('js', new Date());
 </script>
 <meta charset="UTF-8">
@@ -441,12 +442,14 @@ a{color:inherit;text-decoration:none;}
 </div>
 <script>
 (function(){
-  var consent = localStorage.getItem('cookieConsent');
+  var consent = localStorage.getItem('cookie_consent');
   if(consent === null) document.getElementById('cookie-banner').style.display='flex';
+  else if(consent === 'accepted') gtag('consent','update',{'ad_storage':'granted','ad_user_data':'granted','ad_personalization':'granted','analytics_storage':'granted'});
 })();
 function setCookieConsent(accepted){
-  localStorage.setItem('cookieConsent', accepted ? 'true' : 'false');
+  localStorage.setItem('cookie_consent', accepted ? 'accepted' : 'declined');
   document.getElementById('cookie-banner').style.display='none';
+  if(accepted) gtag('consent','update',{'ad_storage':'granted','ad_user_data':'granted','ad_personalization':'granted','analytics_storage':'granted'});
 }
 </script>
 
