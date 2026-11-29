@@ -1530,6 +1530,308 @@
    "power8": 90,
    "power4": 135
   },
+  "Musical Fidelity 550K": {
+   "power8": 550,
+   "power4": 750
+  },
+  "Musical Fidelity 750K": {
+   "power8": 750,
+   "power4": 1150
+  },
+  "Musical Fidelity A1": {
+   "power8": 25,
+   "power4": null
+  },
+  "Musical Fidelity A1 (2008)": null,
+  "Musical Fidelity A1001": {
+   "power8": 200,
+   "power4": 400
+  },
+  "Musical Fidelity A1008": {
+   "power8": 250,
+   "power4": 400
+  },
+  "Musical Fidelity A220": {
+   "power8": 50,
+   "power4": 100
+  },
+  "Musical Fidelity A3": {
+   "power8": 85,
+   "power4": 170
+  },
+  "Musical Fidelity A3.2": {
+   "power8": 115,
+   "power4": null
+  },
+  "Musical Fidelity A3.2CR Power Amplifier": {
+   "power8": 130,
+   "power4": null
+  },
+  "Musical Fidelity A3.2CR Preamplifier": null,
+  "Musical Fidelity A3.5": {
+   "power8": 150,
+   "power4": 240
+  },
+  "Musical Fidelity A300": {
+   "power8": 150,
+   "power4": 260
+  },
+  "Musical Fidelity A308": {
+   "power8": 150,
+   "power4": 300
+  },
+  "Musical Fidelity A308CR Power Amplifier": {
+   "power8": 250,
+   "power4": 450
+  },
+  "Musical Fidelity A308CR Preamplifier": null,
+  "Musical Fidelity A3CR Power Amplifier": {
+   "power8": 120,
+   "power4": 210
+  },
+  "Musical Fidelity A3CR Preamplifier": null,
+  "Musical Fidelity A5": {
+   "power8": 250,
+   "power4": 400
+  },
+  "Musical Fidelity A5 Power Amplifier": {
+   "power8": 255,
+   "power4": 416
+  },
+  "Musical Fidelity A5 Preamplifier": null,
+  "Musical Fidelity A5.5": {
+   "power8": 250,
+   "power4": 400
+  },
+  "Musical Fidelity AMS100": {
+   "power8": 100,
+   "power4": null
+  },
+  "Musical Fidelity AMS35i": {
+   "power8": 35,
+   "power4": null
+  },
+  "Musical Fidelity AMS50": {
+   "power8": 50,
+   "power4": null
+  },
+  "Musical Fidelity B1xi": {
+   "power8": 60,
+   "power4": 100
+  },
+  "Musical Fidelity E11": {
+   "power8": 60,
+   "power4": null
+  },
+  "Musical Fidelity E20": null,
+  "Musical Fidelity E30": {
+   "power8": 100,
+   "power4": 160
+  },
+  "Musical Fidelity F16": {
+   "power8": 200,
+   "power4": null
+  },
+  "Musical Fidelity F25": null,
+  "Musical Fidelity kW Monobloc Power Amplifier": {
+   "power8": 1000,
+   "power4": 1800
+  },
+  "Musical Fidelity kW Tube Preamplifier": null,
+  "Musical Fidelity kW250S": {
+   "power8": 250,
+   "power4": 400
+  },
+  "Musical Fidelity kW500": {
+   "power8": 510,
+   "power4": 770
+  },
+  "Musical Fidelity kW550": {
+   "power8": 630,
+   "power4": 910
+  },
+  "Musical Fidelity kW750": {
+   "power8": 750,
+   "power4": 1100
+  },
+  "Musical Fidelity kWP": null,
+  "Musical Fidelity LX2-HPA": null,
+  "Musical Fidelity M1CLiC": null,
+  "Musical Fidelity M1HPAP": null,
+  "Musical Fidelity M1PWR": {
+   "power8": 65,
+   "power4": 130
+  },
+  "Musical Fidelity M250": {
+   "power8": 250,
+   "power4": 450
+  },
+  "Musical Fidelity M2si": {
+   "power8": 72,
+   "power4": 137
+  },
+  "Musical Fidelity M2si Stream": {
+   "power8": 72,
+   "power4": 137
+  },
+  "Musical Fidelity M3i": {
+   "power8": 76,
+   "power4": null
+  },
+  "Musical Fidelity M3si": {
+   "power8": 85,
+   "power4": null
+  },
+  "Musical Fidelity M3si Stream": {
+   "power8": 85,
+   "power4": 150
+  },
+  "Musical Fidelity M5si": {
+   "power8": 150,
+   "power4": null
+  },
+  "Musical Fidelity M5si Stream": {
+   "power8": 150,
+   "power4": 270
+  },
+  "Musical Fidelity M5xi": {
+   "power8": 160,
+   "power4": 240
+  },
+  "Musical Fidelity M6 500i": {
+   "power8": 500,
+   "power4": null
+  },
+  "Musical Fidelity M6 Encore 225": {
+   "power8": 225,
+   "power4": null
+  },
+  "Musical Fidelity M6 Encore Connect": null,
+  "Musical Fidelity M6I": {
+   "power8": 200,
+   "power4": null
+  },
+  "Musical Fidelity M6s PRE": null,
+  "Musical Fidelity M6s PRX": {
+   "power8": 230,
+   "power4": null
+  },
+  "Musical Fidelity M6si": {
+   "power8": 220,
+   "power4": null
+  },
+  "Musical Fidelity M6si Chrome Edition": {
+   "power8": 220,
+   "power4": 380
+  },
+  "Musical Fidelity M6si Stream": {
+   "power8": 220,
+   "power4": 380
+  },
+  "Musical Fidelity M6si500": {
+   "power8": 500,
+   "power4": null
+  },
+  "Musical Fidelity M6x 250.11": null,
+  "Musical Fidelity M6x 250.4/2": null,
+  "Musical Fidelity M6x 250.5": null,
+  "Musical Fidelity M6x 250.7": null,
+  "Musical Fidelity M6xi": {
+   "power8": 220,
+   "power4": 320
+  },
+  "Musical Fidelity M8 Encore 500": {
+   "power8": 500,
+   "power4": null
+  },
+  "Musical Fidelity M8s-500s": {
+   "power8": 500,
+   "power4": null
+  },
+  "Musical Fidelity M8s-700m": {
+   "power8": 700,
+   "power4": null
+  },
+  "Musical Fidelity M8sPRE": null,
+  "Musical Fidelity M8xi": {
+   "power8": 550,
+   "power4": 870
+  },
+  "Musical Fidelity MX-HPA": {
+   "power8": 1.8,
+   "power4": null
+  },
+  "Musical Fidelity Nu-Vista 300": {
+   "power8": 300,
+   "power4": 600
+  },
+  "Musical Fidelity Nu-Vista 600": {
+   "power8": 220,
+   "power4": null
+  },
+  "Musical Fidelity Nu-Vista 800": {
+   "power8": 330,
+   "power4": null
+  },
+  "Musical Fidelity Nu-Vista M3": {
+   "power8": 250,
+   "power4": null
+  },
+  "Musical Fidelity Primo": null,
+  "Musical Fidelity Titan": {
+   "power8": 1000,
+   "power4": null
+  },
+  "Musical Fidelity Tri-Vista 300": {
+   "power8": 350,
+   "power4": 600
+  },
+  "Musical Fidelity V-CANII": null,
+  "Musical Fidelity V90-AMP": {
+   "power8": 20,
+   "power4": null
+  },
+  "Musical Fidelity V90-BHA": null,
+  "Musical Fidelity V90-HPA": null,
+  "Musical Fidelity X-10v3": null,
+  "Musical Fidelity X-150": {
+   "power8": 105,
+   "power4": 141
+  },
+  "Musical Fidelity X-80": {
+   "power8": 55,
+   "power4": 85
+  },
+  "Musical Fidelity X-A1": {
+   "power8": 50,
+   "power4": null
+  },
+  "Musical Fidelity X-A2": {
+   "power8": 75,
+   "power4": null
+  },
+  "Musical Fidelity X-A200": {
+   "power8": 200,
+   "power4": null
+  },
+  "Musical Fidelity X-A50": {
+   "power8": 50,
+   "power4": 100
+  },
+  "Musical Fidelity X-AS100": {
+   "power8": 100,
+   "power4": null
+  },
+  "Musical Fidelity X-CANv3": null,
+  "Musical Fidelity X-P100": null,
+  "Musical Fidelity X-PRE": null,
+  "Musical Fidelity X-PREv3": null,
+  "Musical Fidelity X-T100": {
+   "power8": 50,
+   "power4": 80
+  },
+  "Musical Fidelity X-Tube": null,
+  "Musical Fidelity X10-D": null,
   "NAD 1000": null,
   "NAD 1130": null,
   "NAD 1300": null,
@@ -7232,6 +7534,20 @@
    "recMin": 50,
    "recMax": 300
   },
+  "Musical Fidelity LS3/5A": {
+   "sensitivity": 82.5,
+   "nominal": 15,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 150
+  },
+  "Musical Fidelity LS5/9": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
   "NAD VISO 1 AP": null,
   "NAD VISO BT": null,
   "Neumi BS5": {
@@ -9875,6 +10191,156 @@
    "mmLoad": 47000,
    "mcLoadMin": 25,
    "mcLoadMax": 1000
+  },
+  "Musical Fidelity kW Phono": {
+   "hasMC": true,
+   "mmGain": [],
+   "mcGain": [],
+   "mmLoad": null,
+   "mcLoadMin": null,
+   "mcLoadMax": null
+  },
+  "Musical Fidelity kW Phono (v2)": {
+   "hasMC": true,
+   "mmGain": [],
+   "mcGain": [],
+   "mmLoad": null,
+   "mcLoadMin": null,
+   "mcLoadMax": null
+  },
+  "Musical Fidelity LX-LPS": {
+   "hasMC": true,
+   "mmGain": [],
+   "mcGain": [],
+   "mmLoad": 47000,
+   "mcLoadMin": 100,
+   "mcLoadMax": 100
+  },
+  "Musical Fidelity LX2-LPS": {
+   "hasMC": true,
+   "mmGain": [],
+   "mcGain": [],
+   "mmLoad": 47000,
+   "mcLoadMin": 100,
+   "mcLoadMax": 100
+  },
+  "Musical Fidelity M1LPS": {
+   "hasMC": true,
+   "mmGain": [],
+   "mcGain": [],
+   "mmLoad": null,
+   "mcLoadMin": null,
+   "mcLoadMax": null
+  },
+  "Musical Fidelity M1ViNL": {
+   "hasMC": true,
+   "mmGain": [],
+   "mcGain": [],
+   "mmLoad": null,
+   "mcLoadMin": null,
+   "mcLoadMax": null
+  },
+  "Musical Fidelity M3x Vinyl": {
+   "hasMC": true,
+   "mmGain": [
+    46
+   ],
+   "mcGain": [
+    66
+   ],
+   "mmLoad": 47000,
+   "mcLoadMin": 25,
+   "mcLoadMax": 1200
+  },
+  "Musical Fidelity M6x Vinyl": {
+   "hasMC": true,
+   "mmGain": [],
+   "mcGain": [],
+   "mmLoad": 47000,
+   "mcLoadMin": 25,
+   "mcLoadMax": 1200
+  },
+  "Musical Fidelity M8x Vinyl": {
+   "hasMC": true,
+   "mmGain": [
+    40,
+    43,
+    46,
+    49
+   ],
+   "mcGain": [
+    60,
+    63,
+    66,
+    69
+   ],
+   "mmLoad": 47000,
+   "mcLoadMin": 5,
+   "mcLoadMax": 5
+  },
+  "Musical Fidelity MX-VYNL": {
+   "hasMC": true,
+   "mmGain": [],
+   "mcGain": [],
+   "mmLoad": null,
+   "mcLoadMin": null,
+   "mcLoadMax": null
+  },
+  "Musical Fidelity Nu-Vista Vinyl": {
+   "hasMC": true,
+   "mmGain": [],
+   "mcGain": [],
+   "mmLoad": 47000,
+   "mcLoadMin": 10,
+   "mcLoadMax": 10
+  },
+  "Musical Fidelity V-LPSII": {
+   "hasMC": true,
+   "mmGain": [],
+   "mcGain": [],
+   "mmLoad": null,
+   "mcLoadMin": null,
+   "mcLoadMax": null
+  },
+  "Musical Fidelity V90-LPS": {
+   "hasMC": true,
+   "mmGain": [],
+   "mcGain": [],
+   "mmLoad": 47000,
+   "mcLoadMin": 100,
+   "mcLoadMax": 100
+  },
+  "Musical Fidelity X-LP": {
+   "hasMC": true,
+   "mmGain": [],
+   "mcGain": [],
+   "mmLoad": 47000,
+   "mcLoadMin": 100,
+   "mcLoadMax": 100
+  },
+  "Musical Fidelity X-LP2": {
+   "hasMC": true,
+   "mmGain": [],
+   "mcGain": [],
+   "mmLoad": null,
+   "mcLoadMin": null,
+   "mcLoadMax": null
+  },
+  "Musical Fidelity X-LPS": {
+   "hasMC": true,
+   "mmGain": [],
+   "mcGain": [],
+   "mmLoad": 47000,
+   "mcLoadMin": 100,
+   "mcLoadMax": 100
+  },
+  "Musical Fidelity X-LPSv3": {
+   "hasMC": true,
+   "mmGain": [],
+   "mcGain": [],
+   "mmLoad": 47000,
+   "mcLoadMin": 100,
+   "mcLoadMax": 100
   },
   "NAD PP 2e": {
    "hasMC": true,
