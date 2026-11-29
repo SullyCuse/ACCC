@@ -3558,6 +3558,43 @@
    "power8": 140,
    "power4": 200
   },
+  "Rega Aethos": {
+   "power8": 125,
+   "power4": null
+  },
+  "Rega Brio (2017)": {
+   "power8": 50,
+   "power4": 73
+  },
+  "Rega Brio Mk7": {
+   "power8": 50,
+   "power4": 72
+  },
+  "Rega Elex Mk4": {
+   "power8": 72,
+   "power4": null
+  },
+  "Rega Elicit Mk5": {
+   "power8": 105,
+   "power4": 162
+  },
+  "Rega Elicit-R": {
+   "power8": 105,
+   "power4": 162
+  },
+  "Rega io": {
+   "power8": 30,
+   "power4": null
+  },
+  "Rega Mercury": null,
+  "Rega Osiris": {
+   "power8": 162,
+   "power4": 250
+  },
+  "Rega Solis": {
+   "power8": 168,
+   "power4": 305
+  },
   "Rotel A10": {
    "power8": 40,
    "power4": null
@@ -9196,6 +9233,48 @@
   },
   "Q Acoustics M20 HD": null,
   "Q Acoustics M40": null,
+  "Rega Aya": {
+   "sensitivity": 89.5,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Rega Kyte": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Rega RS10": {
+   "sensitivity": 88,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Rega RX1": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Rega RX3": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Rega RX5": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
   "Rotel Amora 5": {
    "sensitivity": 87,
    "nominal": 8,
@@ -10072,6 +10151,60 @@
    "internalOhms": null,
    "loadOhms": 30000
   },
+  "Rega Ania": {
+   "type": "MC",
+   "outputMv": 0.35,
+   "internalOhms": 100,
+   "loadOhms": 100
+  },
+  "Rega Ania Pro": {
+   "type": "MC",
+   "outputMv": 0.35,
+   "internalOhms": 100,
+   "loadOhms": 100
+  },
+  "Rega Aphelion 2": {
+   "type": "MC",
+   "outputMv": 0.35,
+   "internalOhms": 100,
+   "loadOhms": 100
+  },
+  "Rega Apheta 3": {
+   "type": "MC",
+   "outputMv": 0.35,
+   "internalOhms": 100,
+   "loadOhms": 100
+  },
+  "Rega Carbon": {
+   "type": "MM",
+   "outputMv": 2.5,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Rega Nd3": {
+   "type": "MM",
+   "outputMv": 6,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Rega Nd5": {
+   "type": "MM",
+   "outputMv": 6,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Rega Nd7": {
+   "type": "MM",
+   "outputMv": 6,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Rega Nd9": {
+   "type": "MM",
+   "outputMv": 6,
+   "internalOhms": null,
+   "loadOhms": null
+  },
   "Sumiko Amethyst": {
    "type": "MM",
    "outputMv": 2.5,
@@ -10630,6 +10763,80 @@
    "mcLoadMax": null
   },
   "Pioneer STP-2": null,
+  "Rega Aos MC": {
+   "hasMC": true,
+   "mmGain": [],
+   "mcGain": [
+    63.5,
+    69.3
+   ],
+   "mmLoad": null,
+   "mcLoadMin": 70,
+   "mcLoadMax": 400
+  },
+  "Rega Aos MM": {
+   "hasMC": false,
+   "mmGain": [
+    41.4
+   ],
+   "mcGain": [],
+   "mmLoad": 47000,
+   "mcLoadMin": null,
+   "mcLoadMax": null
+  },
+  "Rega Aria Mk3": {
+   "hasMC": true,
+   "mmGain": [
+    41.4
+   ],
+   "mcGain": [
+    63.5,
+    69.3
+   ],
+   "mmLoad": 47000,
+   "mcLoadMin": 70,
+   "mcLoadMax": 400
+  },
+  "Rega Aura MC": {
+   "hasMC": true,
+   "mmGain": [],
+   "mcGain": [
+    63.5,
+    69.5
+   ],
+   "mmLoad": null,
+   "mcLoadMin": 50,
+   "mcLoadMax": 400
+  },
+  "Rega Fono MC Mk4": {
+   "hasMC": true,
+   "mmGain": [],
+   "mcGain": [
+    63.5,
+    69.5
+   ],
+   "mmLoad": null,
+   "mcLoadMin": 70,
+   "mcLoadMax": 400
+  },
+  "Rega Fono Mini A2D": {
+   "hasMC": false,
+   "mmGain": [],
+   "mcGain": [],
+   "mmLoad": null,
+   "mcLoadMin": null,
+   "mcLoadMax": null
+  },
+  "Rega Fono MM Mk5": {
+   "hasMC": false,
+   "mmGain": [
+    41.4
+   ],
+   "mcGain": [],
+   "mmLoad": 47000,
+   "mcLoadMin": null,
+   "mcLoadMax": null
+  },
   "Rotel RHQ-10": {
    "hasMC": true,
    "mmGain": [],
