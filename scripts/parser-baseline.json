@@ -4085,6 +4085,523 @@
   },
   "SMSL VMV P2": null,
   "SMSL VMV P2 MK2": null,
+  "Technics EAA-2006": null,
+  "Technics EAA-2007": null,
+  "Technics RS-G800": {
+   "power8": 15,
+   "power4": null
+  },
+  "Technics SA-100": {
+   "power8": 15,
+   "power4": null
+  },
+  "Technics SA-103": {
+   "power8": 20,
+   "power4": null
+  },
+  "Technics SA-130": {
+   "power8": 16,
+   "power4": null
+  },
+  "Technics SA-222": {
+   "power8": 30,
+   "power4": null
+  },
+  "Technics SA-30": null,
+  "Technics SA-40": {
+   "power8": 12,
+   "power4": null
+  },
+  "Technics SA-4200": {
+   "power8": 8,
+   "power4": null
+  },
+  "Technics SA-45": null,
+  "Technics SA-4500": {
+   "power8": 12,
+   "power4": null
+  },
+  "Technics SA-51": null,
+  "Technics SA-5150": {
+   "power8": 17,
+   "power4": 20
+  },
+  "Technics SA-52": null,
+  "Technics SA-5200": {
+   "power8": 14,
+   "power4": 16
+  },
+  "Technics SA-53": {
+   "power8": 21,
+   "power4": 20
+  },
+  "Technics SA-54": {
+   "power8": 31,
+   "power4": 36
+  },
+  "Technics SA-5500": {
+   "power8": 17,
+   "power4": 20
+  },
+  "Technics SA-71": null,
+  "Technics SA-73": {
+   "power8": 12,
+   "power4": null
+  },
+  "Technics SA-AV1": {
+   "power8": 30,
+   "power4": null
+  },
+  "Technics SA-C02": {
+   "power8": 20,
+   "power4": null
+  },
+  "Technics SA-C06": {
+   "power8": null,
+   "power4": 15
+  },
+  "Technics SA-C07": {
+   "power8": null,
+   "power4": 20
+  },
+  "Technics SA-C100": {
+   "power8": 20,
+   "power4": 50
+  },
+  "Technics SA-C600": {
+   "power8": 20,
+   "power4": 60
+  },
+  "Technics SA-K5": {
+   "power8": 20,
+   "power4": null
+  },
+  "Technics SA-R30": null,
+  "Technics SA-R40": null,
+  "Technics SA-R80": {
+   "power8": 32,
+   "power4": null
+  },
+  "Technics SE-10000": {
+   "power8": 100,
+   "power4": 150
+  },
+  "Technics SE-9021A": {
+   "power8": 60,
+   "power4": null
+  },
+  "Technics SE-9060": {
+   "power8": 70,
+   "power4": null
+  },
+  "Technics SE-9060II": {
+   "power8": 75,
+   "power4": 95
+  },
+  "Technics SE-9200": {
+   "power8": 76,
+   "power4": 93
+  },
+  "Technics SE-9600": {
+   "power8": 110,
+   "power4": 165
+  },
+  "Technics SE-A1": {
+   "power8": 350,
+   "power4": 350
+  },
+  "Technics SE-A100": {
+   "power8": 170,
+   "power4": 240
+  },
+  "Technics SE-A1000": {
+   "power8": 70,
+   "power4": 95
+  },
+  "Technics SE-A1000MK2": {
+   "power8": 70,
+   "power4": 95
+  },
+  "Technics SE-A1010": {
+   "power8": 70,
+   "power4": 100
+  },
+  "Technics SE-A1010 Ver.3.0": {
+   "power8": 70,
+   "power4": 100
+  },
+  "Technics SE-A2000": {
+   "power8": 100,
+   "power4": 140
+  },
+  "Technics SE-A3": {
+   "power8": 200,
+   "power4": 320
+  },
+  "Technics SE-A3000": {
+   "power8": 100,
+   "power4": 140
+  },
+  "Technics SE-A3000 Ver.3.0": {
+   "power8": 100,
+   "power4": 140
+  },
+  "Technics SE-A3MK2": {
+   "power8": 300,
+   "power4": null
+  },
+  "Technics SE-A5": {
+   "power8": 30,
+   "power4": 40
+  },
+  "Technics SE-A5000": {
+   "power8": null,
+   "power4": 240
+  },
+  "Technics SE-A5MK2": {
+   "power8": 150,
+   "power4": null
+  },
+  "Technics SE-A7": {
+   "power8": 60,
+   "power4": null
+  },
+  "Technics SE-A7000": {
+   "power8": 170,
+   "power4": 240
+  },
+  "Technics SE-A7000 Ver.4.0": {
+   "power8": 170,
+   "power4": 240
+  },
+  "Technics SE-A806": {
+   "power8": 35,
+   "power4": null
+  },
+  "Technics SE-A808": {
+   "power8": 45,
+   "power4": null
+  },
+  "Technics SE-C01": {
+   "power8": 42,
+   "power4": null
+  },
+  "Technics SE-M100": {
+   "power8": 90,
+   "power4": null
+  },
+  "Technics ST-K806": null,
+  "Technics ST-K808": null,
+  "Technics SU-10000": null,
+  "Technics SU-2300": {
+   "power8": 10,
+   "power4": null
+  },
+  "Technics SU-2400": null,
+  "Technics SU-2500": null,
+  "Technics SU-3": {
+   "power8": 20,
+   "power4": null
+  },
+  "Technics SU-3000": {
+   "power8": 12,
+   "power4": 14
+  },
+  "Technics SU-3050": {
+   "power8": 14,
+   "power4": 15
+  },
+  "Technics SU-30A": null,
+  "Technics SU-3100": {
+   "power8": 16,
+   "power4": 18
+  },
+  "Technics SU-3150": {
+   "power8": 23,
+   "power4": 28
+  },
+  "Technics SU-3200": {
+   "power8": 20,
+   "power4": 23
+  },
+  "Technics SU-3300": {
+   "power8": 17,
+   "power4": 21
+  },
+  "Technics SU-3400": {
+   "power8": 35,
+   "power4": 42
+  },
+  "Technics SU-3404": {
+   "power8": 35,
+   "power4": 42
+  },
+  "Technics SU-3500": {
+   "power8": 43,
+   "power4": 55
+  },
+  "Technics SU-3602": {
+   "power8": 50,
+   "power4": 60
+  },
+  "Technics SU-40A": {
+   "power8": 24,
+   "power4": 22
+  },
+  "Technics SU-4100": {
+   "power8": 24,
+   "power4": null
+  },
+  "Technics SU-4600": {
+   "power8": 56,
+   "power4": null
+  },
+  "Technics SU-5": {
+   "power8": 33,
+   "power4": null
+  },
+  "Technics SU-50A": {
+   "power8": 30,
+   "power4": 40
+  },
+  "Technics SU-7": {
+   "power8": 50,
+   "power4": null
+  },
+  "Technics SU-7200": {
+   "power8": 20,
+   "power4": 21
+  },
+  "Technics SU-7300": {
+   "power8": 36,
+   "power4": 42
+  },
+  "Technics SU-7300II": {
+   "power8": 45,
+   "power4": null
+  },
+  "Technics SU-7600": {
+   "power8": 41,
+   "power4": 50
+  },
+  "Technics SU-7700": {
+   "power8": 50,
+   "power4": 70
+  },
+  "Technics SU-7700II": {
+   "power8": 60,
+   "power4": null
+  },
+  "Technics SU-8011": {
+   "power8": 25,
+   "power4": null
+  },
+  "Technics SU-8044": {
+   "power8": 30,
+   "power4": null
+  },
+  "Technics SU-8044G": {
+   "power8": 32,
+   "power4": null
+  },
+  "Technics SU-8055": {
+   "power8": 45,
+   "power4": null
+  },
+  "Technics SU-8075": {
+   "power8": 62,
+   "power4": null
+  },
+  "Technics SU-8077": {
+   "power8": 60,
+   "power4": null
+  },
+  "Technics SU-8080": {
+   "power8": 72,
+   "power4": null
+  },
+  "Technics SU-8088": {
+   "power8": 78,
+   "power4": 90
+  },
+  "Technics SU-8099": {
+   "power8": 120,
+   "power4": 160
+  },
+  "Technics SU-8200": {
+   "power8": 60,
+   "power4": null
+  },
+  "Technics SU-8600": {
+   "power8": 73,
+   "power4": null
+  },
+  "Technics SU-9011A": null,
+  "Technics SU-9070": null,
+  "Technics SU-9070II": null,
+  "Technics SU-9200": null,
+  "Technics SU-9400": {
+   "power8": 82,
+   "power4": 103
+  },
+  "Technics SU-9600": null,
+  "Technics SU-A2": null,
+  "Technics SU-A200": null,
+  "Technics SU-A4": null,
+  "Technics SU-A4MK2": null,
+  "Technics SU-A6": null,
+  "Technics SU-A6MK2": null,
+  "Technics SU-A70": {
+   "power8": 33,
+   "power4": 60
+  },
+  "Technics SU-A700": {
+   "power8": 40,
+   "power4": null
+  },
+  "Technics SU-A700MK2": {
+   "power8": 40,
+   "power4": null
+  },
+  "Technics SU-A707": {
+   "power8": 40,
+   "power4": null
+  },
+  "Technics SU-A8": null,
+  "Technics SU-A808": {
+   "power8": 60,
+   "power4": null
+  },
+  "Technics SU-A900": {
+   "power8": 50,
+   "power4": null
+  },
+  "Technics SU-AV100": null,
+  "Technics SU-AV55": null,
+  "Technics SU-C01": null,
+  "Technics SU-C03": {
+   "power8": 40,
+   "power4": null
+  },
+  "Technics SU-C04": {
+   "power8": 30,
+   "power4": null
+  },
+  "Technics SU-C1000": null,
+  "Technics SU-C1000MK2": null,
+  "Technics SU-C1010": null,
+  "Technics SU-C1010 Ver.3.0": null,
+  "Technics SU-C2000": null,
+  "Technics SU-C3000": null,
+  "Technics SU-C3000 Ver.3.0": null,
+  "Technics SU-C5000": null,
+  "Technics SU-C7000": null,
+  "Technics SU-C7000 Ver.4.0": null,
+  "Technics SU-CD50": null,
+  "Technics SU-G700M2": {
+   "power8": 70,
+   "power4": 140
+  },
+  "Technics SU-GX70": {
+   "power8": 40,
+   "power4": 80
+  },
+  "Technics SU-HT1000": null,
+  "Technics SU-HT500": {
+   "power8": 35,
+   "power4": null
+  },
+  "Technics SU-MA10": null,
+  "Technics SU-R1000": {
+   "power8": 150,
+   "power4": 300
+  },
+  "Technics SU-TX50": null,
+  "Technics SU-V10": {
+   "power8": 120,
+   "power4": 160
+  },
+  "Technics SU-V100D": null,
+  "Technics SU-V10X": null,
+  "Technics SU-V11": {
+   "power8": 32,
+   "power4": null
+  },
+  "Technics SU-V22": {
+   "power8": 45,
+   "power4": null
+  },
+  "Technics SU-V3": {
+   "power8": 40,
+   "power4": null
+  },
+  "Technics SU-V40": null,
+  "Technics SU-V44": {
+   "power8": 60,
+   "power4": null
+  },
+  "Technics SU-V460": null,
+  "Technics SU-V5": {
+   "power8": 60,
+   "power4": null
+  },
+  "Technics SU-V500": {
+   "power8": 30,
+   "power4": 55
+  },
+  "Technics SU-V500M2": {
+   "power8": 30,
+   "power4": 55
+  },
+  "Technics SU-V55": {
+   "power8": 73,
+   "power4": null
+  },
+  "Technics SU-V5A": {
+   "power8": 60,
+   "power4": null
+  },
+  "Technics SU-V6": {
+   "power8": 70,
+   "power4": null
+  },
+  "Technics SU-V60": null,
+  "Technics SU-V6X": null,
+  "Technics SU-V7": {
+   "power8": 80,
+   "power4": 80
+  },
+  "Technics SU-V7A": {
+   "power8": 100,
+   "power4": null
+  },
+  "Technics SU-V7X": null,
+  "Technics SU-V8": {
+   "power8": 110,
+   "power4": null
+  },
+  "Technics SU-V80": null,
+  "Technics SU-V8X": null,
+  "Technics SU-V9": {
+   "power8": 120,
+   "power4": 120
+  },
+  "Technics SU-V900": null,
+  "Technics SU-V90D": null,
+  "Technics SU-VX500": null,
+  "Technics SU-VX800": null,
+  "Technics SU-Z35": {
+   "power8": 40,
+   "power4": null
+  },
+  "Technics SU-Z36": {
+   "power8": 40,
+   "power4": null
+  },
+  "Technics SU-Z55": {
+   "power8": 60,
+   "power4": null
+  },
   "Unison Research Absolute 845 SE": null,
   "Unison Research Performance": null,
   "Unison Research Performance Anniversary": null,
@@ -9388,6 +9905,1088 @@
    "recMin": null,
    "recMax": null
   },
+  "Technics EAB-2505": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics EAB-2506": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics EAB-3004": {
+   "sensitivity": null,
+   "nominal": 16,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-10": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-100": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-1000": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-10000": {
+   "sensitivity": 95,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-102": {
+   "sensitivity": 94,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-103K": {
+   "sensitivity": 93.5,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-104": {
+   "sensitivity": null,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-105": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-105 (1977)": {
+   "sensitivity": 93,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-107": {
+   "sensitivity": 96,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-108": {
+   "sensitivity": 98,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-12": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-1204": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-123": {
+   "sensitivity": null,
+   "nominal": 12,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-1250": {
+   "sensitivity": 91.5,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-15": {
+   "sensitivity": 95,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-156": {
+   "sensitivity": null,
+   "nominal": 16,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-1730": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-1750": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-1770": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-1830": {
+   "sensitivity": 91,
+   "nominal": null,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-1850": {
+   "sensitivity": 91,
+   "nominal": null,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-1870": {
+   "sensitivity": 91,
+   "nominal": null,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-1930": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-1970": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-1990": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-2": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-201": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-202": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-210": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-22": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-240A": {
+   "sensitivity": 92.5,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-25": {
+   "sensitivity": 100,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-2506A": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-2510": {
+   "sensitivity": 93,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-2A": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-3": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-30": null,
+  "Technics SB-30 (1972)": {
+   "sensitivity": 86,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-3003": {
+   "sensitivity": 94,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-3005": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-3007": {
+   "sensitivity": 92,
+   "nominal": 16,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-301": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-310": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-311": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-32": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-33": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-35": {
+   "sensitivity": 99,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-3A": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-400": {
+   "sensitivity": 93,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-411": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-440": {
+   "sensitivity": 93,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-45": {
+   "sensitivity": 100,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-4500": {
+   "sensitivity": 92.5,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-50": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-500": {
+   "sensitivity": 94,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-5000": {
+   "sensitivity": 93.5,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-501": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-530": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-5300": {
+   "sensitivity": 92,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-5500": {
+   "sensitivity": 92,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-550N": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-5A": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-6": {
+   "sensitivity": 93,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-600": {
+   "sensitivity": 94,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-6000": {
+   "sensitivity": 93,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-65S": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-660": {
+   "sensitivity": 95,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-6A": {
+   "sensitivity": 93,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-7": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-70": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-700": {
+   "sensitivity": 95,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-7000": {
+   "sensitivity": 93,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-7A": {
+   "sensitivity": 93,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-8": {
+   "sensitivity": 94,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-8000": {
+   "sensitivity": 93,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-86": {
+   "sensitivity": null,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-88": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-9500": {
+   "sensitivity": 97,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-AFP10": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-AFP100": {
+   "sensitivity": 92,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-AFP1000": {
+   "sensitivity": 93,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-AV2": {
+   "sensitivity": null,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-AV5": {
+   "sensitivity": null,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-C600": {
+   "sensitivity": 83,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 40,
+   "recMax": 120
+  },
+  "Technics SB-CD50": null,
+  "Technics SB-CSS200": {
+   "sensitivity": 84,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-E100": {
+   "sensitivity": 95,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-E200": {
+   "sensitivity": 94,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-E500": {
+   "sensitivity": 93,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-F01": null,
+  "Technics SB-F07": {
+   "sensitivity": 90,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-F071": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-F08": {
+   "sensitivity": 91.5,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-F1": {
+   "sensitivity": 86,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-F1mk2": {
+   "sensitivity": 86,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-F2": {
+   "sensitivity": 88,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-F20": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-F2mk2": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-F3": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-F40": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-F44": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-F5": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-F6": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-F66": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-F77": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-F88": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-G90M2": {
+   "sensitivity": 86,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 40,
+   "recMax": 200
+  },
+  "Technics SB-M01": {
+   "sensitivity": 79,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-M1": {
+   "sensitivity": 94,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-M10": {
+   "sensitivity": 86,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-M1000": {
+   "sensitivity": 86,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-M10000": {
+   "sensitivity": 87,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-M2": {
+   "sensitivity": 92,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-M20": {
+   "sensitivity": 87,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-M3": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-M300": {
+   "sensitivity": 85,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-M300M2": {
+   "sensitivity": 85,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-M4": {
+   "sensitivity": 93,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-M5": {
+   "sensitivity": 92,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-M500": {
+   "sensitivity": 86,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-M500M2": {
+   "sensitivity": 86,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-M6": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-M800": {
+   "sensitivity": 86,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-MX10": {
+   "sensitivity": 91,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-MX100D": {
+   "sensitivity": 86,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-MX2": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-MX20": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-MX200": {
+   "sensitivity": 88,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-MX200D": {
+   "sensitivity": 88,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-MX3": {
+   "sensitivity": 91,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-MX30": {
+   "sensitivity": 88,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-MX33": {
+   "sensitivity": 85,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-MX5": {
+   "sensitivity": 91,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-MX50": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-MX7": {
+   "sensitivity": 91,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-MX70": {
+   "sensitivity": 87,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-R100": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-R200": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-RX30": {
+   "sensitivity": 91,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-RX50": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-RX70": {
+   "sensitivity": 86,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-T10": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-T15AL": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-T20": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-T40": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-W05": {
+   "sensitivity": 95,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-X01": {
+   "sensitivity": 86,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-X1": {
+   "sensitivity": 88,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-X15": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-X25": {
+   "sensitivity": 93,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-X3": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SB-X5": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Technics SC-CX700": null,
+  "Technics SST-1": {
+   "sensitivity": 92,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
   "Unison Research Malibran": {
    "sensitivity": 89,
    "nominal": 4,
@@ -10288,7 +11887,254 @@
    "outputMv": 3,
    "internalOhms": 1130,
    "loadOhms": 47000
-  }
+  },
+  "Technics EPC-100C": {
+   "type": "MM",
+   "outputMv": 1.5,
+   "internalOhms": 210,
+   "loadOhms": null
+  },
+  "Technics EPC-100Cmk2": {
+   "type": "MM",
+   "outputMv": 1.3,
+   "internalOhms": 210,
+   "loadOhms": 10000
+  },
+  "Technics EPC-100Cmk3": {
+   "type": "MM",
+   "outputMv": 1.2,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Technics EPC-101C": {
+   "type": "MM",
+   "outputMv": 1.5,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Technics EPC-205C-II": {
+   "type": "MM",
+   "outputMv": 3.5,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Technics EPC-205C-IIH": {
+   "type": "MM",
+   "outputMv": 7,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Technics EPC-205C-IIL": {
+   "type": "MM",
+   "outputMv": 2,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Technics EPC-205C-IIS": {
+   "type": "MM",
+   "outputMv": 3.5,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Technics EPC-205Cmk3": {
+   "type": "MM",
+   "outputMv": 2,
+   "internalOhms": 1600,
+   "loadOhms": 47000
+  },
+  "Technics EPC-205Cmk4": {
+   "type": "MM",
+   "outputMv": 2.5,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Technics EPC-207C": {
+   "type": "MM",
+   "outputMv": 3,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Technics EPC-270C-II": {
+   "type": "MM",
+   "outputMv": 3.2,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Technics EPC-270D": {
+   "type": "MM",
+   "outputMv": 3.2,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Technics EPC-300MC": {
+   "type": "MC",
+   "outputMv": 0.1,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Technics EPC-305MC": {
+   "type": "MC",
+   "outputMv": 0.2,
+   "internalOhms": 30,
+   "loadOhms": null
+  },
+  "Technics EPC-305MCMK2": {
+   "type": "MC",
+   "outputMv": 0.18,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Technics EPC-310MC": {
+   "type": "MC",
+   "outputMv": 0.2,
+   "internalOhms": 30,
+   "loadOhms": null
+  },
+  "Technics EPC-405C": {
+   "type": "MM",
+   "outputMv": 2.3,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Technics EPC-440C": {
+   "type": "MM",
+   "outputMv": 2,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Technics EPC-450C": {
+   "type": "MM",
+   "outputMv": 5,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Technics EPC-460C": {
+   "type": "MM",
+   "outputMv": 3,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Technics EPC-84SM": {
+   "type": "MM",
+   "outputMv": 2,
+   "internalOhms": 5000,
+   "loadOhms": 50000
+  },
+  "Technics EPC-85SM": {
+   "type": "MM",
+   "outputMv": 3.5,
+   "internalOhms": 5000,
+   "loadOhms": 50000
+  },
+  "Technics EPC-86SM": {
+   "type": "MM",
+   "outputMv": 3,
+   "internalOhms": 3600,
+   "loadOhms": 50000
+  },
+  "Technics EPC-87SM": {
+   "type": "MM",
+   "outputMv": 2,
+   "internalOhms": 3600,
+   "loadOhms": 50000
+  },
+  "Technics EPC-88SM": {
+   "type": "MM",
+   "outputMv": 2,
+   "internalOhms": 3600,
+   "loadOhms": 50000
+  },
+  "Technics EPC-H25": {
+   "type": "MM",
+   "outputMv": 2.5,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Technics EPC-H35": {
+   "type": "MM",
+   "outputMv": 2.5,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Technics EPC-P100CMK4": {
+   "type": "MM",
+   "outputMv": 1.2,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Technics EPC-P202C": {
+   "type": "MM",
+   "outputMv": 2.5,
+   "internalOhms": null,
+   "loadOhms": 47000
+  },
+  "Technics EPC-P205Cmk3": {
+   "type": "MM",
+   "outputMv": 2,
+   "internalOhms": 1600,
+   "loadOhms": null
+  },
+  "Technics EPC-P205Cmk4": {
+   "type": "MM",
+   "outputMv": 2.5,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Technics EPC-P23": {
+   "type": "MM",
+   "outputMv": 2.5,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Technics EPC-P305MCMK2": {
+   "type": "MC",
+   "outputMv": 0.18,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Technics EPC-P310MC2": {
+   "type": "MC",
+   "outputMv": null,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Technics EPC-P80GS": {
+   "type": "MM",
+   "outputMv": null,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Technics EPC-P80KS": {
+   "type": "MM",
+   "outputMv": null,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Technics EPC-P80RS": {
+   "type": "MM",
+   "outputMv": null,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Technics EPC-P80YS": {
+   "type": "MM",
+   "outputMv": null,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Technics EPC-U1200": {
+   "type": "MM",
+   "outputMv": 6,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Technics EPC-U205Cmk3": {
+   "type": "MM",
+   "outputMv": 2,
+   "internalOhms": 1600,
+   "loadOhms": 47000
+  },
+  "Technics SH-90S": null
  },
  "phono": {
   "Ampapa A1": {
@@ -10887,6 +12733,26 @@
     46
    ],
    "mcGain": [],
+   "mmLoad": null,
+   "mcLoadMin": null,
+   "mcLoadMax": null
+  },
+  "Technics SH-305MC": {
+   "hasMC": true,
+   "mmGain": [],
+   "mcGain": [],
+   "mmLoad": null,
+   "mcLoadMin": 3,
+   "mcLoadMax": 30
+  },
+  "Technics SU-300MC": {
+   "hasMC": true,
+   "mmGain": [
+    28
+   ],
+   "mcGain": [
+    28
+   ],
    "mmLoad": null,
    "mcLoadMin": null,
    "mcLoadMax": null
