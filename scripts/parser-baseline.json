@@ -2098,6 +2098,125 @@
   },
   "NAD VISO FIVE": null,
   "NAD VISO TWO": null,
+  "Naim CI-NAP 101": {
+   "power8": 500,
+   "power4": 800
+  },
+  "Naim CI-NAP 108": {
+   "power8": 150,
+   "power4": 260
+  },
+  "Naim CI-Uniti 102": {
+   "power8": 150,
+   "power4": 260
+  },
+  "Naim NAC 152 XS": null,
+  "Naim NAC 202": null,
+  "Naim NAC 252": null,
+  "Naim NAC 282": null,
+  "Naim NAC 332": null,
+  "Naim NAC 552": null,
+  "Naim NaimUniti 2": {
+   "power8": 70,
+   "power4": 110
+  },
+  "Naim NAIT 50": {
+   "power8": 25,
+   "power4": null
+  },
+  "Naim NAIT 5si": {
+   "power8": 60,
+   "power4": null
+  },
+  "Naim NAIT XS 2": {
+   "power8": 70,
+   "power4": 100
+  },
+  "Naim NAIT XS 3": {
+   "power8": 70,
+   "power4": null
+  },
+  "Naim NAP 100": {
+   "power8": 50,
+   "power4": 75
+  },
+  "Naim NAP 155 XS": {
+   "power8": 60,
+   "power4": 90
+  },
+  "Naim NAP 200 DR": {
+   "power8": 70,
+   "power4": null
+  },
+  "Naim NAP 250": {
+   "power8": 100,
+   "power4": null
+  },
+  "Naim NAP 250 DR": {
+   "power8": 80,
+   "power4": null
+  },
+  "Naim NAP 300 DR": {
+   "power8": 90,
+   "power4": null
+  },
+  "Naim NAP 350": {
+   "power8": 175,
+   "power4": null
+  },
+  "Naim NAP 500 DR": {
+   "power8": 140,
+   "power4": null
+  },
+  "Naim NAP V145": {
+   "power8": 80,
+   "power4": null
+  },
+  "Naim Statement": {
+   "power8": 746,
+   "power4": 1450
+  },
+  "Naim SUPERNAIT 2": {
+   "power8": 80,
+   "power4": 135
+  },
+  "Naim SUPERNAIT 3": {
+   "power8": 80,
+   "power4": null
+  },
+  "Naim SuperUniti": {
+   "power8": 80,
+   "power4": 120
+  },
+  "Naim Uniti Atom": {
+   "power8": 40,
+   "power4": null
+  },
+  "Naim Uniti Atom Headphone Edition": null,
+  "Naim Uniti Nova": {
+   "power8": 80,
+   "power4": null
+  },
+  "Naim Uniti Nova PE": {
+   "power8": 150,
+   "power4": null
+  },
+  "Naim Uniti Star": {
+   "power8": 70,
+   "power4": null
+  },
+  "Naim Uniti Star Lite": {
+   "power8": 70,
+   "power4": null
+  },
+  "Naim UnitiLite": {
+   "power8": 50,
+   "power4": 75
+  },
+  "Naim UnitiQute 2": {
+   "power8": 30,
+   "power4": 45
+  },
   "Nobsound AV-525": {
    "power8": 70,
    "power4": 100
@@ -7550,6 +7669,10 @@
   },
   "NAD VISO 1 AP": null,
   "NAD VISO BT": null,
+  "Naim Mu-so 2nd Generation": null,
+  "Naim Mu-so Qb 2nd Generation": null,
+  "Naim Mu-so Utopia": null,
+  "Naim Mu-so Wood Edition": null,
   "Neumi BS5": {
    "sensitivity": 86,
    "nominal": 6,
@@ -10365,6 +10488,42 @@
    "mmLoad": 47000,
    "mcLoadMin": 100,
    "mcLoadMax": 100
+  },
+  "Naim NVC TT": {
+   "hasMC": true,
+   "mmGain": [
+    42
+   ],
+   "mcGain": [
+    61,
+    67
+   ],
+   "mmLoad": 47000,
+   "mcLoadMin": 85,
+   "mcLoadMax": 1000
+  },
+  "Naim StageLine": {
+   "hasMC": true,
+   "mmGain": [
+    35
+   ],
+   "mcGain": [
+    60
+   ],
+   "mmLoad": null,
+   "mcLoadMin": null,
+   "mcLoadMax": null
+  },
+  "Naim SuperLine": {
+   "hasMC": true,
+   "mmGain": [],
+   "mcGain": [
+    58,
+    64
+   ],
+   "mmLoad": null,
+   "mcLoadMin": 100,
+   "mcLoadMax": 1000
   },
   "Nobsound T3": {
    "hasMC": false,
