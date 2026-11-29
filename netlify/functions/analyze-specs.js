@@ -48,17 +48,22 @@ function fetchSpecsPage(offset, timeoutMs) {
 }
 
 // One timeout budget covers all pages, so the retry logic in getCorrections()
-// keeps its worst case.
+// keeps its worst case. The first page gives the row count; the rest are
+// fetched in parallel so the cold-start wait stays near one page as the
+// catalog grows.
 async function fetchSpecs(timeoutMs) {
   const deadline = Date.now() + timeoutMs;
-  const rows = [];
-  for (;;) {
+  const first = await fetchSpecsPage(0, timeoutMs);
+  if (!first) return { map: null, ok: false };
+  const rows = [...first.rows];
+  if (first.rows.length > 0 && rows.length < first.total) {
     const left = deadline - Date.now();
     if (left <= 0) return { map: null, ok: false };
-    const page = await fetchSpecsPage(rows.length, left);
-    if (!page) return { map: null, ok: false };
-    rows.push(...page.rows);
-    if (rows.length >= page.total || page.rows.length === 0) break;
+    const offsets = [];
+    for (let o = first.rows.length; o < first.total; o += first.rows.length) offsets.push(o);
+    const pages = await Promise.all(offsets.map(o => fetchSpecsPage(o, left)));
+    if (pages.some(p => !p)) return { map: null, ok: false };
+    for (const p of pages) rows.push(...p.rows);
   }
   // Product-page URLs ride alongside; the client turns affiliate retailers'
   // pages into "Buy at" links.
