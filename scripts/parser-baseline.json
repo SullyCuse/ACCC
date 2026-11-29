@@ -1179,6 +1179,14 @@
   "Kenwood WX-400": null,
   "Kenwood WX-700": null,
   "Kenwood WX-800": null,
+  "Leak Stereo 130": {
+   "power8": 45,
+   "power4": 65
+  },
+  "Leak Stereo 230": {
+   "power8": 75,
+   "power4": 115
+  },
   "Loxjie A30": {
    "power8": 40,
    "power4": 80
@@ -6866,6 +6874,21 @@
   "Klipsch The Fives": null,
   "Klipsch The Nines": null,
   "Klipsch The Sevens": null,
+  "Leak Sandwich 100": null,
+  "Leak Sandwich 150": {
+   "sensitivity": 86.5,
+   "nominal": 6,
+   "minimum": 4,
+   "recMin": 25,
+   "recMax": 150
+  },
+  "Leak Sandwich 250": {
+   "sensitivity": 88.5,
+   "nominal": 6,
+   "minimum": 4,
+   "recMin": 25,
+   "recMax": 250
+  },
   "MartinLogan Foundation B1": {
    "sensitivity": 89,
    "nominal": 5,
