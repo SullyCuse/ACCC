@@ -313,6 +313,7 @@
    "power4": 75
   },
   "Arcam Solo Uno": null,
+  "Audio-Technica AT-BHA100": null,
   "Audiolab 3000A": {
    "power8": 35,
    "power4": 55
@@ -11522,6 +11523,510 @@
    "internalOhms": 800,
    "loadOhms": 47000
   },
+  "Audio-Technica AT-14Sa": {
+   "type": "MM",
+   "outputMv": 2.7,
+   "internalOhms": 470,
+   "loadOhms": 47000
+  },
+  "Audio-Technica AT-15E": {
+   "type": "MM",
+   "outputMv": 5,
+   "internalOhms": 1200,
+   "loadOhms": 47000
+  },
+  "Audio-Technica AT-15Sa": {
+   "type": "MM",
+   "outputMv": 2.7,
+   "internalOhms": 470,
+   "loadOhms": 47000
+  },
+  "Audio-Technica AT-20SLa": {
+   "type": "MM",
+   "outputMv": 2.7,
+   "internalOhms": 470,
+   "loadOhms": 47000
+  },
+  "Audio-Technica AT-ART1": {
+   "type": "MC",
+   "outputMv": 0.35,
+   "internalOhms": 12,
+   "loadOhms": null
+  },
+  "Audio-Technica AT-ART1000": {
+   "type": "MC",
+   "outputMv": 0.2,
+   "internalOhms": 3,
+   "loadOhms": 30
+  },
+  "Audio-Technica AT-ART1000x": {
+   "type": "MC",
+   "outputMv": 0.22,
+   "internalOhms": 3.5,
+   "loadOhms": 30
+  },
+  "Audio-Technica AT-ART20": {
+   "type": "MC",
+   "outputMv": 0.55,
+   "internalOhms": 12,
+   "loadOhms": 100
+  },
+  "Audio-Technica AT-ART7": {
+   "type": "MC",
+   "outputMv": 0.12,
+   "internalOhms": 12,
+   "loadOhms": 100
+  },
+  "Audio-Technica AT-ART9": {
+   "type": "MC",
+   "outputMv": 0.5,
+   "internalOhms": 12,
+   "loadOhms": 100
+  },
+  "Audio-Technica AT-ART9XA": {
+   "type": "MC",
+   "outputMv": 0.2,
+   "internalOhms": 12,
+   "loadOhms": 100
+  },
+  "Audio-Technica AT-ART9XI": {
+   "type": "MC",
+   "outputMv": 0.5,
+   "internalOhms": 12,
+   "loadOhms": 100
+  },
+  "Audio-Technica AT-DS7": {
+   "type": "MM",
+   "outputMv": 9,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Audio-Technica AT-E30": {
+   "type": "MM",
+   "outputMv": 5,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Audio-Technica AT-F3II": {
+   "type": "MC",
+   "outputMv": 0.35,
+   "internalOhms": 12,
+   "loadOhms": null
+  },
+  "Audio-Technica AT-MC2022": {
+   "type": "MC",
+   "outputMv": 0.55,
+   "internalOhms": 12,
+   "loadOhms": 100
+  },
+  "Audio-Technica AT-MCD1": {
+   "type": "MC",
+   "outputMv": 0.55,
+   "internalOhms": 12,
+   "loadOhms": 100
+  },
+  "Audio-Technica AT-ML140/OCC": {
+   "type": "MM",
+   "outputMv": 4,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Audio-Technica AT-ML150/OCC": {
+   "type": "MM",
+   "outputMv": 4,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Audio-Technica AT-ML180/OCC": {
+   "type": "MM",
+   "outputMv": 4,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Audio-Technica AT-MONO3/LP": {
+   "type": "MC",
+   "outputMv": 1.2,
+   "internalOhms": 40,
+   "loadOhms": 47000
+  },
+  "Audio-Technica AT-MONO3/SP": {
+   "type": "MC",
+   "outputMv": 1.2,
+   "internalOhms": 40,
+   "loadOhms": 47000
+  },
+  "Audio-Technica AT-OC30": {
+   "type": "MC",
+   "outputMv": 0.4,
+   "internalOhms": 12,
+   "loadOhms": null
+  },
+  "Audio-Technica AT-OC9": {
+   "type": "MC",
+   "outputMv": 0.4,
+   "internalOhms": 12,
+   "loadOhms": null
+  },
+  "Audio-Technica AT-OC9/III": {
+   "type": "MC",
+   "outputMv": 0.4,
+   "internalOhms": 12,
+   "loadOhms": 100
+  },
+  "Audio-Technica AT-OC9ML/II": {
+   "type": "MC",
+   "outputMv": 0.4,
+   "internalOhms": 12,
+   "loadOhms": 100
+  },
+  "Audio-Technica AT-OC9XEB": {
+   "type": "MC",
+   "outputMv": 0.32,
+   "internalOhms": 12,
+   "loadOhms": 100
+  },
+  "Audio-Technica AT-OC9XEN": {
+   "type": "MC",
+   "outputMv": 0.35,
+   "internalOhms": 12,
+   "loadOhms": 100
+  },
+  "Audio-Technica AT-OC9XML": {
+   "type": "MC",
+   "outputMv": 0.4,
+   "internalOhms": 12,
+   "loadOhms": 100
+  },
+  "Audio-Technica AT-OC9XSH": {
+   "type": "MC",
+   "outputMv": 0.4,
+   "internalOhms": 12,
+   "loadOhms": 100
+  },
+  "Audio-Technica AT-OC9XSL": {
+   "type": "MC",
+   "outputMv": 0.4,
+   "internalOhms": 12,
+   "loadOhms": 100
+  },
+  "Audio-Technica AT-VM510xCB": {
+   "type": "MM",
+   "outputMv": 5,
+   "internalOhms": 750,
+   "loadOhms": 47000
+  },
+  "Audio-Technica AT-VM520xEB": {
+   "type": "MM",
+   "outputMv": 5,
+   "internalOhms": 750,
+   "loadOhms": 47000
+  },
+  "Audio-Technica AT-VM530xEN": {
+   "type": "MM",
+   "outputMv": 3.2,
+   "internalOhms": 750,
+   "loadOhms": 47000
+  },
+  "Audio-Technica AT-VM610xMONO": {
+   "type": "MM",
+   "outputMv": 5,
+   "internalOhms": 375,
+   "loadOhms": 47000
+  },
+  "Audio-Technica AT-VM670xSP": {
+   "type": "MM",
+   "outputMv": 4.7,
+   "internalOhms": 375,
+   "loadOhms": 47000
+  },
+  "Audio-Technica AT-VM740xML": {
+   "type": "MM",
+   "outputMv": 3.2,
+   "internalOhms": 750,
+   "loadOhms": 47000
+  },
+  "Audio-Technica AT-VM745xML": {
+   "type": "MM",
+   "outputMv": 3.7,
+   "internalOhms": 750,
+   "loadOhms": 47000
+  },
+  "Audio-Technica AT-VM750xSH": {
+   "type": "MM",
+   "outputMv": 3.7,
+   "internalOhms": 750,
+   "loadOhms": 47000
+  },
+  "Audio-Technica AT-VM760xSL": {
+   "type": "MM",
+   "outputMv": 3.7,
+   "internalOhms": 750,
+   "loadOhms": 47000
+  },
+  "Audio-Technica AT-VM95C": {
+   "type": "MM",
+   "outputMv": 4,
+   "internalOhms": 485,
+   "loadOhms": 47000
+  },
+  "Audio-Technica AT-VM95E": {
+   "type": "MM",
+   "outputMv": 4,
+   "internalOhms": 485,
+   "loadOhms": 47000
+  },
+  "Audio-Technica AT-VM95EN": {
+   "type": "MM",
+   "outputMv": 3.5,
+   "internalOhms": 485,
+   "loadOhms": 47000
+  },
+  "Audio-Technica AT-VM95ML": {
+   "type": "MM",
+   "outputMv": 3.5,
+   "internalOhms": 485,
+   "loadOhms": 47000
+  },
+  "Audio-Technica AT-VM95SH": {
+   "type": "MM",
+   "outputMv": 3.5,
+   "internalOhms": 485,
+   "loadOhms": 47000
+  },
+  "Audio-Technica AT-VM95SP": {
+   "type": "MM",
+   "outputMv": 2.7,
+   "internalOhms": 485,
+   "loadOhms": 47000
+  },
+  "Audio-Technica AT-XP3": {
+   "type": "MM",
+   "outputMv": 5.5,
+   "internalOhms": 6700,
+   "loadOhms": 47000
+  },
+  "Audio-Technica AT-XP5": {
+   "type": "MM",
+   "outputMv": 5.5,
+   "internalOhms": 990,
+   "loadOhms": 47000
+  },
+  "Audio-Technica AT-XP7": {
+   "type": "MM",
+   "outputMv": 6,
+   "internalOhms": 990,
+   "loadOhms": 47000
+  },
+  "Audio-Technica AT102P": {
+   "type": "MM",
+   "outputMv": 5,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Audio-Technica AT120E/T": {
+   "type": null,
+   "outputMv": 5,
+   "internalOhms": null,
+   "loadOhms": 47000
+  },
+  "Audio-Technica AT120Eb": {
+   "type": "MM",
+   "outputMv": null,
+   "internalOhms": 800,
+   "loadOhms": null
+  },
+  "Audio-Technica AT150ANV": {
+   "type": null,
+   "outputMv": 4,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Audio-Technica AT150MLX": {
+   "type": "MM",
+   "outputMv": null,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Audio-Technica AT150Sa": {
+   "type": "MM",
+   "outputMv": null,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Audio-Technica AT301EP": {
+   "type": null,
+   "outputMv": 5,
+   "internalOhms": null,
+   "loadOhms": 47000
+  },
+  "Audio-Technica AT33EV": {
+   "type": "MC",
+   "outputMv": 0.3,
+   "internalOhms": 10,
+   "loadOhms": 100
+  },
+  "Audio-Technica AT33LTD": {
+   "type": "MC",
+   "outputMv": 0.5,
+   "internalOhms": 17,
+   "loadOhms": 20
+  },
+  "Audio-Technica AT33ML/OCC": {
+   "type": "MC",
+   "outputMv": 0.4,
+   "internalOhms": 17,
+   "loadOhms": null
+  },
+  "Audio-Technica AT33MONO": {
+   "type": "MC",
+   "outputMv": 0.35,
+   "internalOhms": 10,
+   "loadOhms": 100
+  },
+  "Audio-Technica AT33PTG/2": {
+   "type": null,
+   "outputMv": 0.3,
+   "internalOhms": 10,
+   "loadOhms": 100
+  },
+  "Audio-Technica AT33Sa": {
+   "type": "MC",
+   "outputMv": 0.4,
+   "internalOhms": 10,
+   "loadOhms": 100
+  },
+  "Audio-Technica AT33xEN": {
+   "type": "MC",
+   "outputMv": 0.4,
+   "internalOhms": 12,
+   "loadOhms": 100
+  },
+  "Audio-Technica AT33xMLB": {
+   "type": "MC",
+   "outputMv": 0.42,
+   "internalOhms": 12,
+   "loadOhms": 100
+  },
+  "Audio-Technica AT33xMLD": {
+   "type": "MC",
+   "outputMv": 0.4,
+   "internalOhms": 12,
+   "loadOhms": 100
+  },
+  "Audio-Technica AT33xMONO/I": {
+   "type": "MC",
+   "outputMv": 0.42,
+   "internalOhms": 10,
+   "loadOhms": 100
+  },
+  "Audio-Technica AT33xMONO/II": {
+   "type": "MC",
+   "outputMv": 0.37,
+   "internalOhms": 10,
+   "loadOhms": 100
+  },
+  "Audio-Technica AT3482H/U": {
+   "type": null,
+   "outputMv": 5,
+   "internalOhms": null,
+   "loadOhms": 47000
+  },
+  "Audio-Technica AT440ML": {
+   "type": null,
+   "outputMv": 5,
+   "internalOhms": null,
+   "loadOhms": 47000
+  },
+  "Audio-Technica AT440MLa": {
+   "type": null,
+   "outputMv": null,
+   "internalOhms": 3200,
+   "loadOhms": 47000
+  },
+  "Audio-Technica AT440MLB": {
+   "type": "MM",
+   "outputMv": null,
+   "internalOhms": 800,
+   "loadOhms": null
+  },
+  "Audio-Technica AT7V": {
+   "type": "MM",
+   "outputMv": 5,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Audio-Technica AT85EP": {
+   "type": "MM",
+   "outputMv": 3.5,
+   "internalOhms": 410,
+   "loadOhms": 47000
+  },
+  "Audio-Technica AT91": {
+   "type": "MM",
+   "outputMv": null,
+   "internalOhms": 410,
+   "loadOhms": null
+  },
+  "Audio-Technica AT91R": {
+   "type": "MM",
+   "outputMv": 3.5,
+   "internalOhms": 410,
+   "loadOhms": 47000
+  },
+  "Audio-Technica VM510CB": {
+   "type": "MM",
+   "outputMv": 5,
+   "internalOhms": 800,
+   "loadOhms": 47000
+  },
+  "Audio-Technica VM520EB": {
+   "type": "MM",
+   "outputMv": 4.5,
+   "internalOhms": 800,
+   "loadOhms": 47000
+  },
+  "Audio-Technica VM530EN": {
+   "type": "MM",
+   "outputMv": 4.5,
+   "internalOhms": 800,
+   "loadOhms": 47000
+  },
+  "Audio-Technica VM540ML": {
+   "type": "MM",
+   "outputMv": 4,
+   "internalOhms": 800,
+   "loadOhms": 47000
+  },
+  "Audio-Technica VM610MONO": {
+   "type": "MM",
+   "outputMv": 3,
+   "internalOhms": 400,
+   "loadOhms": 47000
+  },
+  "Audio-Technica VM670SP": {
+   "type": "MM",
+   "outputMv": 3,
+   "internalOhms": 400,
+   "loadOhms": 47000
+  },
+  "Audio-Technica VM740ML": {
+   "type": "MM",
+   "outputMv": 4,
+   "internalOhms": 800,
+   "loadOhms": 47000
+  },
+  "Audio-Technica VM750SH": {
+   "type": "MM",
+   "outputMv": 4,
+   "internalOhms": 800,
+   "loadOhms": 47000
+  },
+  "Audio-Technica VM760SLC": {
+   "type": "MM",
+   "outputMv": 4,
+   "internalOhms": 800,
+   "loadOhms": 47000
+  },
   "Denon DL-103": {
    "type": "MC",
    "outputMv": 0.3,
@@ -12156,6 +12661,36 @@
    "mmLoad": 47000,
    "mcLoadMin": 50,
    "mcLoadMax": 550
+  },
+  "Audio-Technica AT-PEQ30": {
+   "hasMC": true,
+   "mmGain": [
+    35
+   ],
+   "mcGain": [
+    59
+   ],
+   "mmLoad": 47000,
+   "mcLoadMin": 120,
+   "mcLoadMax": 120
+  },
+  "Audio-Technica AT-SUT1000": {
+   "hasMC": true,
+   "mmGain": [],
+   "mcGain": [
+    22
+   ],
+   "mmLoad": null,
+   "mcLoadMin": null,
+   "mcLoadMax": null
+  },
+  "Audio-Technica AT660T/OCC": {
+   "hasMC": true,
+   "mmGain": [],
+   "mcGain": [],
+   "mmLoad": null,
+   "mcLoadMin": 3,
+   "mcLoadMax": 40
   },
   "Audiolab PPA7": {
    "hasMC": true,
