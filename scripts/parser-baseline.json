@@ -4640,6 +4640,15 @@
   "Unison Research Unico Pre": null,
   "Unison Research Unico Pre V2": null,
   "Unison Research Unico Primo": null,
+  "Vandersteen L5-ACC Audio Control Center": null,
+  "Vandersteen M5-HPA": {
+   "power8": 150,
+   "power4": 300
+  },
+  "Vandersteen M7-HPA": {
+   "power8": null,
+   "power4": 600
+  },
   "Vincent SA-32AE": null,
   "Vincent SA-32MK": null,
   "Vincent SA-T7 Diamond": null,
@@ -11015,6 +11024,160 @@
    "minimum": null,
    "recMin": null,
    "recMax": null
+  },
+  "Vandersteen 1Ci": {
+   "sensitivity": 90,
+   "nominal": 6.8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 100
+  },
+  "Vandersteen 1Ci+": {
+   "sensitivity": 90,
+   "nominal": 6.8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 100
+  },
+  "Vandersteen 2Ce Signature II": {
+   "sensitivity": 86,
+   "nominal": 7,
+   "minimum": 4,
+   "recMin": 40,
+   "recMax": 160
+  },
+  "Vandersteen 2Ce Signature III": {
+   "sensitivity": 86,
+   "nominal": 7,
+   "minimum": 4,
+   "recMin": 40,
+   "recMax": 160
+  },
+  "Vandersteen 2Ci": {
+   "sensitivity": 89,
+   "nominal": 7,
+   "minimum": 4,
+   "recMin": 40,
+   "recMax": 160
+  },
+  "Vandersteen 3A Signature": {
+   "sensitivity": 87,
+   "nominal": 6,
+   "minimum": 4,
+   "recMin": 100,
+   "recMax": 200
+  },
+  "Vandersteen 5A Carbon": {
+   "sensitivity": 87,
+   "nominal": 6,
+   "minimum": 4,
+   "recMin": 40,
+   "recMax": 300
+  },
+  "Vandersteen Kento Carbon": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 40,
+   "recMax": 200
+  },
+  "Vandersteen Model 4": {
+   "sensitivity": 88,
+   "nominal": 7.8,
+   "minimum": 4,
+   "recMin": 100,
+   "recMax": null
+  },
+  "Vandersteen Model Seven": {
+   "sensitivity": 83.5,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 40,
+   "recMax": 300
+  },
+  "Vandersteen Model Seven Mk II": {
+   "sensitivity": 83.5,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 40,
+   "recMax": 300
+  },
+  "Vandersteen Model Seven XTRM": {
+   "sensitivity": 85,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 40,
+   "recMax": 300
+  },
+  "Vandersteen Quatro Wood CT": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 40,
+   "recMax": 200
+  },
+  "Vandersteen Quatro Wood CT Evo": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 40,
+   "recMax": 200
+  },
+  "Vandersteen Treo": {
+   "sensitivity": 85,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 40,
+   "recMax": 160
+  },
+  "Vandersteen Treo CT": {
+   "sensitivity": 85,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 40,
+   "recMax": 200
+  },
+  "Vandersteen VCC-1": {
+   "sensitivity": 86,
+   "nominal": 8,
+   "minimum": 5,
+   "recMin": 30,
+   "recMax": 200
+  },
+  "Vandersteen VCC-2": {
+   "sensitivity": 85,
+   "nominal": 6,
+   "minimum": 4,
+   "recMin": 60,
+   "recMax": 200
+  },
+  "Vandersteen VCC-5": {
+   "sensitivity": 85,
+   "nominal": 6,
+   "minimum": 4,
+   "recMin": 100,
+   "recMax": 200
+  },
+  "Vandersteen VLR Wood": {
+   "sensitivity": 86,
+   "nominal": 8,
+   "minimum": 5,
+   "recMin": 30,
+   "recMax": 100
+  },
+  "Vandersteen VLR Wood CT": {
+   "sensitivity": 86,
+   "nominal": 8,
+   "minimum": 5,
+   "recMin": 30,
+   "recMax": 100
+  },
+  "Vandersteen VSM-1": {
+   "sensitivity": 86,
+   "nominal": 8,
+   "minimum": 5,
+   "recMin": 30,
+   "recMax": 100
   },
   "Wharfedale Aston Limited Edition": {
    "sensitivity": 86,
