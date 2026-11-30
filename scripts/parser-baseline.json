@@ -313,6 +313,30 @@
    "power4": 75
   },
   "Arcam Solo Uno": null,
+  "Audio by Van Alstine (AVA) CA1 Control Amplifier": {
+   "power8": 55,
+   "power4": 85
+  },
+  "Audio by Van Alstine (AVA) DVA M225 Monoblock Power Amplifier": {
+   "power8": 225,
+   "power4": 300
+  },
+  "Audio by Van Alstine (AVA) DVA M750 Monoblock Power Amplifier": {
+   "power8": 750,
+   "power4": null
+  },
+  "Audio by Van Alstine (AVA) DVA SET 500 Stereo Power Amplifier": {
+   "power8": 250,
+   "power4": null
+  },
+  "Audio by Van Alstine (AVA) Fet Valve CFR Preamplifier": null,
+  "Audio by Van Alstine (AVA) FVA1 Monoblock Power Amplifier": null,
+  "Audio by Van Alstine (AVA) NP1 Power Amplifier": {
+   "power8": 55,
+   "power4": 85
+  },
+  "Audio by Van Alstine (AVA) Transcendence 10 RB Preamplifier": null,
+  "Audio by Van Alstine (AVA) Vision SLR Preamplifier": null,
   "Audio-Technica AT-BHA100": null,
   "Audiolab 3000A": {
    "power8": 35,
@@ -5056,6 +5080,13 @@
    "minimum": null,
    "recMin": 20,
    "recMax": 250
+  },
+  "Audio by Van Alstine (AVA) L1 (Linear One) Stand-Mount Speaker": {
+   "sensitivity": null,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 25,
+   "recMax": 150
   },
   "Cambridge Audio C155": {
    "sensitivity": null,
@@ -13032,6 +13063,20 @@
    "mmLoad": 47000,
    "mcLoadMin": 50,
    "mcLoadMax": 550
+  },
+  "Audio by Van Alstine (AVA) Vision Q+ Phono Preamplifier": {
+   "hasMC": true,
+   "mmGain": [
+    40
+   ],
+   "mcGain": [
+    54,
+    60,
+    66
+   ],
+   "mmLoad": 47000,
+   "mcLoadMin": 30,
+   "mcLoadMax": 1000
   },
   "Audio-Technica AT-PEQ30": {
    "hasMC": true,
