@@ -379,6 +379,99 @@
    "power8": 100,
    "power4": 200
   },
+  "Cambridge Audio AXA25": {
+   "power8": 25,
+   "power4": null
+  },
+  "Cambridge Audio AXA35": {
+   "power8": 35,
+   "power4": null
+  },
+  "Cambridge Audio AXR100": {
+   "power8": 100,
+   "power4": null
+  },
+  "Cambridge Audio AXR100D": {
+   "power8": 100,
+   "power4": null
+  },
+  "Cambridge Audio AXR85": {
+   "power8": 85,
+   "power4": null
+  },
+  "Cambridge Audio Azur 851A": {
+   "power8": 120,
+   "power4": 200
+  },
+  "Cambridge Audio Azur 851E": null,
+  "Cambridge Audio Azur 851W": {
+   "power8": 200,
+   "power4": 350
+  },
+  "Cambridge Audio CXA61": {
+   "power8": 60,
+   "power4": 90
+  },
+  "Cambridge Audio CXA80": {
+   "power8": 80,
+   "power4": 120
+  },
+  "Cambridge Audio CXA81": {
+   "power8": 80,
+   "power4": 120
+  },
+  "Cambridge Audio CXA81 MkII": {
+   "power8": 80,
+   "power4": 120
+  },
+  "Cambridge Audio CXR120": {
+   "power8": 100,
+   "power4": 155
+  },
+  "Cambridge Audio CXR200": {
+   "power8": 170,
+   "power4": 270
+  },
+  "Cambridge Audio Edge A": {
+   "power8": 100,
+   "power4": 200
+  },
+  "Cambridge Audio Edge M": {
+   "power8": 200,
+   "power4": 350
+  },
+  "Cambridge Audio Edge W": {
+   "power8": 100,
+   "power4": 200
+  },
+  "Cambridge Audio Evo 150": {
+   "power8": 150,
+   "power4": null
+  },
+  "Cambridge Audio Evo 150 SE": {
+   "power8": 150,
+   "power4": null
+  },
+  "Cambridge Audio Evo 300": {
+   "power8": 300,
+   "power4": 550
+  },
+  "Cambridge Audio Evo 75": {
+   "power8": 75,
+   "power4": null
+  },
+  "Cambridge Audio EXA100": {
+   "power8": 100,
+   "power4": 155
+  },
+  "Cambridge Audio Minx Xi": {
+   "power8": 40,
+   "power4": 55
+  },
+  "Cambridge Audio MXW70": {
+   "power8": 70,
+   "power4": 125
+  },
   "Denafrips Apollo 12th": {
    "power8": 250,
    "power4": 500
@@ -4963,6 +5056,115 @@
    "minimum": null,
    "recMin": 20,
    "recMax": 250
+  },
+  "Cambridge Audio C155": {
+   "sensitivity": null,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Cambridge Audio C165": {
+   "sensitivity": null,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Cambridge Audio C165SS": {
+   "sensitivity": null,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Cambridge Audio ES20": {
+   "sensitivity": 88,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 100
+  },
+  "Cambridge Audio ES30": {
+   "sensitivity": 90,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 120
+  },
+  "Cambridge Audio Evo One": null,
+  "Cambridge Audio Evo S": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 25,
+   "recMax": 200
+  },
+  "Cambridge Audio L/R M": null,
+  "Cambridge Audio L/R S": null,
+  "Cambridge Audio L/R X": null,
+  "Cambridge Audio Minx C46": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Cambridge Audio Minx Min 12": {
+   "sensitivity": 86,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 25,
+   "recMax": 200
+  },
+  "Cambridge Audio Minx Min 22": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 25,
+   "recMax": 200
+  },
+  "Cambridge Audio Minx XL": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 100
+  },
+  "Cambridge Audio MSX10": {
+   "sensitivity": 86,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 25,
+   "recMax": 200
+  },
+  "Cambridge Audio SX50": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 100
+  },
+  "Cambridge Audio SX60": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 100
+  },
+  "Cambridge Audio SX70": {
+   "sensitivity": 85,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 100
+  },
+  "Cambridge Audio SX80": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
   },
   "DALI Alteco C-1": {
    "sensitivity": 83,
@@ -12190,6 +12392,12 @@
    "internalOhms": 800,
    "loadOhms": 47000
   },
+  "Cambridge Audio Alva MC": {
+   "type": "MC",
+   "outputMv": 2,
+   "internalOhms": null,
+   "loadOhms": 47000
+  },
   "Denon DL-103": {
    "type": "MC",
    "outputMv": 0.3,
@@ -12868,6 +13076,30 @@
    "mmLoad": 47000,
    "mcLoadMin": 100,
    "mcLoadMax": 330
+  },
+  "Cambridge Audio Alva Duo": {
+   "hasMC": true,
+   "mmGain": [
+    39,
+    60
+   ],
+   "mcGain": [
+    39,
+    60
+   ],
+   "mmLoad": 47000,
+   "mcLoadMin": 100,
+   "mcLoadMax": 100
+  },
+  "Cambridge Audio Alva Solo": {
+   "hasMC": false,
+   "mmGain": [
+    39
+   ],
+   "mcGain": [],
+   "mmLoad": 47000,
+   "mcLoadMin": null,
+   "mcLoadMax": null
   },
   "Douk Audio H5": {
    "hasMC": false,
