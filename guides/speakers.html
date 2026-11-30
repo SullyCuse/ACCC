@@ -108,7 +108,7 @@ body{font-family:var(--font);color:var(--text);background:var(--white);line-heig
 .guide-figure figcaption{font-size:13px;color:var(--text-2);line-height:1.6;margin-top:10px;}
 .guide-figure .credit{display:block;font-size:11px;color:var(--text-3);margin-top:4px;}
 .guide-figure .credit a{color:inherit;}
-@media(max-width:1080px){.nav-inner{height:auto!important;flex-wrap:wrap;padding-top:10px;padding-bottom:6px;row-gap:4px}.nav-links{flex:1 1 100%;min-width:0;justify-content:flex-start;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px}.nav-links::-webkit-scrollbar{display:none}.nav-links a,.nav-links .nav-dropdown{flex:0 0 auto;white-space:nowrap}.nav-dropdown-menu{display:none}}
+@media(max-width:1080px){.nav-inner{height:auto!important;flex-wrap:wrap;padding-top:10px;padding-bottom:6px;row-gap:4px}.nav-links{flex:1 1 100%;min-width:0;justify-content:flex-start;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px}.nav-links::-webkit-scrollbar{display:none}.nav-links a,.nav-links .nav-dropdown{flex:0 0 auto;white-space:nowrap}.nav-inner{position:relative}.nav-links,.nav-dropdown{position:static}.nav-dropdown:not(.open) .nav-dropdown-menu{display:none}.nav-dropdown.open .nav-dropdown-menu{display:block;opacity:1;pointer-events:auto;top:100%;left:12px;right:12px;transform:none;min-width:0}}
 </style>
 <script type="application/ld+json">
 {
@@ -147,8 +147,8 @@ body{font-family:var(--font);color:var(--text);background:var(--white);line-heig
       <a href="/specs">Specs</a>
       <a href="/glossary">Glossary</a>
       <div class="nav-dropdown">
-        <a href="/guides/" class="active">Guides ▾</a>
-        <div class="nav-dropdown-menu">
+        <a href="/guides/" onclick="if(innerWidth>1080)return;event.preventDefault();this.parentNode.classList.toggle('open')" class="active">Guides ▾</a>
+        <div class="nav-dropdown-menu" onclick="this.parentNode.classList.remove('open')">
           <a href="/guides/#getting-started">Getting Started</a>
           <a href="/guides/#amplifiers">Amplifiers</a>
           <a href="/guides/#speakers-room">Speakers &amp; Room</a>
