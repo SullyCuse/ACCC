@@ -313,6 +313,30 @@
    "power4": 75
   },
   "Arcam Solo Uno": null,
+  "Audio by Van Alstine (AVA) CA1 Control Amplifier": {
+   "power8": 55,
+   "power4": 85
+  },
+  "Audio by Van Alstine (AVA) DVA M225 Monoblock Power Amplifier": {
+   "power8": 225,
+   "power4": 300
+  },
+  "Audio by Van Alstine (AVA) DVA M750 Monoblock Power Amplifier": {
+   "power8": 750,
+   "power4": null
+  },
+  "Audio by Van Alstine (AVA) DVA SET 500 Stereo Power Amplifier": {
+   "power8": 250,
+   "power4": null
+  },
+  "Audio by Van Alstine (AVA) Fet Valve CFR Preamplifier": null,
+  "Audio by Van Alstine (AVA) FVA1 Monoblock Power Amplifier": null,
+  "Audio by Van Alstine (AVA) NP1 Power Amplifier": {
+   "power8": 55,
+   "power4": 85
+  },
+  "Audio by Van Alstine (AVA) Transcendence 10 RB Preamplifier": null,
+  "Audio by Van Alstine (AVA) Vision SLR Preamplifier": null,
   "Audio-Technica AT-BHA100": null,
   "Audiolab 3000A": {
    "power8": 35,
@@ -378,6 +402,99 @@
   "Burson Timekeeper Voyager": {
    "power8": 100,
    "power4": 200
+  },
+  "Cambridge Audio AXA25": {
+   "power8": 25,
+   "power4": null
+  },
+  "Cambridge Audio AXA35": {
+   "power8": 35,
+   "power4": null
+  },
+  "Cambridge Audio AXR100": {
+   "power8": 100,
+   "power4": null
+  },
+  "Cambridge Audio AXR100D": {
+   "power8": 100,
+   "power4": null
+  },
+  "Cambridge Audio AXR85": {
+   "power8": 85,
+   "power4": null
+  },
+  "Cambridge Audio Azur 851A": {
+   "power8": 120,
+   "power4": 200
+  },
+  "Cambridge Audio Azur 851E": null,
+  "Cambridge Audio Azur 851W": {
+   "power8": 200,
+   "power4": 350
+  },
+  "Cambridge Audio CXA61": {
+   "power8": 60,
+   "power4": 90
+  },
+  "Cambridge Audio CXA80": {
+   "power8": 80,
+   "power4": 120
+  },
+  "Cambridge Audio CXA81": {
+   "power8": 80,
+   "power4": 120
+  },
+  "Cambridge Audio CXA81 MkII": {
+   "power8": 80,
+   "power4": 120
+  },
+  "Cambridge Audio CXR120": {
+   "power8": 100,
+   "power4": 155
+  },
+  "Cambridge Audio CXR200": {
+   "power8": 170,
+   "power4": 270
+  },
+  "Cambridge Audio Edge A": {
+   "power8": 100,
+   "power4": 200
+  },
+  "Cambridge Audio Edge M": {
+   "power8": 200,
+   "power4": 350
+  },
+  "Cambridge Audio Edge W": {
+   "power8": 100,
+   "power4": 200
+  },
+  "Cambridge Audio Evo 150": {
+   "power8": 150,
+   "power4": null
+  },
+  "Cambridge Audio Evo 150 SE": {
+   "power8": 150,
+   "power4": null
+  },
+  "Cambridge Audio Evo 300": {
+   "power8": 300,
+   "power4": 550
+  },
+  "Cambridge Audio Evo 75": {
+   "power8": 75,
+   "power4": null
+  },
+  "Cambridge Audio EXA100": {
+   "power8": 100,
+   "power4": 155
+  },
+  "Cambridge Audio Minx Xi": {
+   "power8": 40,
+   "power4": 55
+  },
+  "Cambridge Audio MXW70": {
+   "power8": 70,
+   "power4": 125
   },
   "Denafrips Apollo 12th": {
    "power8": 250,
@@ -4640,6 +4757,15 @@
   "Unison Research Unico Pre": null,
   "Unison Research Unico Pre V2": null,
   "Unison Research Unico Primo": null,
+  "Vandersteen L5-ACC Audio Control Center": null,
+  "Vandersteen M5-HPA": {
+   "power8": 150,
+   "power4": 300
+  },
+  "Vandersteen M7-HPA": {
+   "power8": null,
+   "power4": 600
+  },
   "Vincent SA-32AE": null,
   "Vincent SA-32MK": null,
   "Vincent SA-T7 Diamond": null,
@@ -4954,6 +5080,122 @@
    "minimum": null,
    "recMin": 20,
    "recMax": 250
+  },
+  "Audio by Van Alstine (AVA) L1 (Linear One) Stand-Mount Speaker": {
+   "sensitivity": null,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 25,
+   "recMax": 150
+  },
+  "Cambridge Audio C155": {
+   "sensitivity": null,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Cambridge Audio C165": {
+   "sensitivity": null,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Cambridge Audio C165SS": {
+   "sensitivity": null,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Cambridge Audio ES20": {
+   "sensitivity": 88,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 100
+  },
+  "Cambridge Audio ES30": {
+   "sensitivity": 90,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 120
+  },
+  "Cambridge Audio Evo One": null,
+  "Cambridge Audio Evo S": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 25,
+   "recMax": 200
+  },
+  "Cambridge Audio L/R M": null,
+  "Cambridge Audio L/R S": null,
+  "Cambridge Audio L/R X": null,
+  "Cambridge Audio Minx C46": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Cambridge Audio Minx Min 12": {
+   "sensitivity": 86,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 25,
+   "recMax": 200
+  },
+  "Cambridge Audio Minx Min 22": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 25,
+   "recMax": 200
+  },
+  "Cambridge Audio Minx XL": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 100
+  },
+  "Cambridge Audio MSX10": {
+   "sensitivity": 86,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 25,
+   "recMax": 200
+  },
+  "Cambridge Audio SX50": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 100
+  },
+  "Cambridge Audio SX60": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 100
+  },
+  "Cambridge Audio SX70": {
+   "sensitivity": 85,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 100
+  },
+  "Cambridge Audio SX80": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
   },
   "DALI Alteco C-1": {
    "sensitivity": 83,
@@ -11016,6 +11258,160 @@
    "recMin": null,
    "recMax": null
   },
+  "Vandersteen 1Ci": {
+   "sensitivity": 90,
+   "nominal": 6.8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 100
+  },
+  "Vandersteen 1Ci+": {
+   "sensitivity": 90,
+   "nominal": 6.8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 100
+  },
+  "Vandersteen 2Ce Signature II": {
+   "sensitivity": 86,
+   "nominal": 7,
+   "minimum": 4,
+   "recMin": 40,
+   "recMax": 160
+  },
+  "Vandersteen 2Ce Signature III": {
+   "sensitivity": 86,
+   "nominal": 7,
+   "minimum": 4,
+   "recMin": 40,
+   "recMax": 160
+  },
+  "Vandersteen 2Ci": {
+   "sensitivity": 89,
+   "nominal": 7,
+   "minimum": 4,
+   "recMin": 40,
+   "recMax": 160
+  },
+  "Vandersteen 3A Signature": {
+   "sensitivity": 87,
+   "nominal": 6,
+   "minimum": 4,
+   "recMin": 100,
+   "recMax": 200
+  },
+  "Vandersteen 5A Carbon": {
+   "sensitivity": 87,
+   "nominal": 6,
+   "minimum": 4,
+   "recMin": 40,
+   "recMax": 300
+  },
+  "Vandersteen Kento Carbon": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 40,
+   "recMax": 200
+  },
+  "Vandersteen Model 4": {
+   "sensitivity": 88,
+   "nominal": 7.8,
+   "minimum": 4,
+   "recMin": 100,
+   "recMax": null
+  },
+  "Vandersteen Model Seven": {
+   "sensitivity": 83.5,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 40,
+   "recMax": 300
+  },
+  "Vandersteen Model Seven Mk II": {
+   "sensitivity": 83.5,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 40,
+   "recMax": 300
+  },
+  "Vandersteen Model Seven XTRM": {
+   "sensitivity": 85,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 40,
+   "recMax": 300
+  },
+  "Vandersteen Quatro Wood CT": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 40,
+   "recMax": 200
+  },
+  "Vandersteen Quatro Wood CT Evo": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 40,
+   "recMax": 200
+  },
+  "Vandersteen Treo": {
+   "sensitivity": 85,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 40,
+   "recMax": 160
+  },
+  "Vandersteen Treo CT": {
+   "sensitivity": 85,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 40,
+   "recMax": 200
+  },
+  "Vandersteen VCC-1": {
+   "sensitivity": 86,
+   "nominal": 8,
+   "minimum": 5,
+   "recMin": 30,
+   "recMax": 200
+  },
+  "Vandersteen VCC-2": {
+   "sensitivity": 85,
+   "nominal": 6,
+   "minimum": 4,
+   "recMin": 60,
+   "recMax": 200
+  },
+  "Vandersteen VCC-5": {
+   "sensitivity": 85,
+   "nominal": 6,
+   "minimum": 4,
+   "recMin": 100,
+   "recMax": 200
+  },
+  "Vandersteen VLR Wood": {
+   "sensitivity": 86,
+   "nominal": 8,
+   "minimum": 5,
+   "recMin": 30,
+   "recMax": 100
+  },
+  "Vandersteen VLR Wood CT": {
+   "sensitivity": 86,
+   "nominal": 8,
+   "minimum": 5,
+   "recMin": 30,
+   "recMax": 100
+  },
+  "Vandersteen VSM-1": {
+   "sensitivity": 86,
+   "nominal": 8,
+   "minimum": 5,
+   "recMin": 30,
+   "recMax": 100
+  },
   "Wharfedale Aston Limited Edition": {
    "sensitivity": 86,
    "nominal": 4,
@@ -12027,6 +12423,12 @@
    "internalOhms": 800,
    "loadOhms": 47000
   },
+  "Cambridge Audio Alva MC": {
+   "type": "MC",
+   "outputMv": 2,
+   "internalOhms": null,
+   "loadOhms": 47000
+  },
   "Denon DL-103": {
    "type": "MC",
    "outputMv": 0.3,
@@ -12662,6 +13064,20 @@
    "mcLoadMin": 50,
    "mcLoadMax": 550
   },
+  "Audio by Van Alstine (AVA) Vision Q+ Phono Preamplifier": {
+   "hasMC": true,
+   "mmGain": [
+    40
+   ],
+   "mcGain": [
+    54,
+    60,
+    66
+   ],
+   "mmLoad": 47000,
+   "mcLoadMin": 30,
+   "mcLoadMax": 1000
+  },
   "Audio-Technica AT-PEQ30": {
    "hasMC": true,
    "mmGain": [
@@ -12705,6 +13121,30 @@
    "mmLoad": 47000,
    "mcLoadMin": 100,
    "mcLoadMax": 330
+  },
+  "Cambridge Audio Alva Duo": {
+   "hasMC": true,
+   "mmGain": [
+    39,
+    60
+   ],
+   "mcGain": [
+    39,
+    60
+   ],
+   "mmLoad": 47000,
+   "mcLoadMin": 100,
+   "mcLoadMax": 100
+  },
+  "Cambridge Audio Alva Solo": {
+   "hasMC": false,
+   "mmGain": [
+    39
+   ],
+   "mcGain": [],
+   "mmLoad": 47000,
+   "mcLoadMin": null,
+   "mcLoadMax": null
   },
   "Douk Audio H5": {
    "hasMC": false,
