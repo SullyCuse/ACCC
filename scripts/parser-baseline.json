@@ -8486,6 +8486,83 @@
   },
   "Onkyo GX-10DB": null,
   "Onkyo GX-30ARC": null,
+  "Philharmonic BMR": {
+   "sensitivity": 86.5,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Philharmonic BMR Tower": {
+   "sensitivity": 86,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Philharmonic Cantabile": {
+   "sensitivity": 90,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Philharmonic Ceramic Mini Monitor": {
+   "sensitivity": 84,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Philharmonic HT Center Channel": {
+   "sensitivity": 88,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Philharmonic HT Tower": {
+   "sensitivity": 90,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Philharmonic Streamline HT Tower": {
+   "sensitivity": 90,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Philharmonic Super BMR Monitor": {
+   "sensitivity": 85,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Philharmonic Super Mini Monitor": {
+   "sensitivity": 85,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Philharmonic True Mini": {
+   "sensitivity": 85,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Philharmonic True Mini Air": {
+   "sensitivity": 85,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
   "Pioneer CS-05": {
    "sensitivity": 90,
    "nominal": 8,
