@@ -341,6 +341,15 @@ select, input[type="text"] {
   appearance: none;
   transition: border-color .15s, box-shadow .15s;
 }
+/* Model suggestions under the Manufacturer & Model field */
+.sugg-wrap { position: relative; }
+.sugg { position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 40; background: var(--white); border: 1.5px solid var(--border-2); border-radius: 8px; box-shadow: 0 8px 24px rgba(15,23,42,.12); padding: 5px; max-height: 320px; overflow-y: auto; }
+.sugg[hidden] { display: none; }
+.sugg-hd { font-size: 12.5px; color: #475569; padding: 7px 9px 5px; line-height: 1.4; }
+.sugg-opt { display: block; width: 100%; text-align: left; background: none; border: none; border-radius: 6px; padding: 8px 9px; font-size: 14px; font-family: var(--font); color: var(--text); cursor: pointer; }
+.sugg-opt:hover, .sugg-opt.on { background: #eff6ff; color: #1d4ed8; }
+.sugg-opt .sugg-db { font-size: 11px; font-weight: 700; color: #16a34a; margin-left: 6px; letter-spacing: .02em; }
+.sugg-typed { border-top: 1px solid var(--border-2); margin-top: 4px; padding-top: 10px; color: #475569; font-size: 13px; }
 select:focus, input[type="text"]:focus {
   border-color: var(--blue);
   box-shadow: 0 0 0 3px rgba(37,99,235,.12);
@@ -786,7 +795,7 @@ select {
             </div>
             <div id="spec-hint" class="spec-hint" style="display:none;"></div>
           </div>
-          <button class="btn btn-add" onclick="addComponent()">+ Add Component</button>
+          <button class="btn btn-add" onclick="window._compSugg?_compSugg.submit():addComponent()">+ Add Component</button>
           <hr class="divider">
           <div id="comp-list"></div>
         </div>
@@ -1482,8 +1491,8 @@ function renderTypePills(){
   });
 }
 
-function addComponent(){
-  const type=document.getElementById('comp-type').value,name=document.getElementById('comp-name').value.trim();
+function addComponent(picked){
+  const type=document.getElementById('comp-type').value,name=(typeof picked==='string'?picked:document.getElementById('comp-name').value).trim();
   if(!name){document.getElementById('comp-name').focus();return;}
   components.push({id:Date.now(),type,name});
   document.getElementById('comp-name').value='';
@@ -2253,7 +2262,129 @@ function buildDiagram(){
 }
 renderAll();
 updateHint();
-document.getElementById('comp-name').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addComponent();}});
+// ── Model suggestions ──
+// Lists database models whose names contain every typed word (spec-search.js,
+// no AI) for the chosen type. On Enter/Add, a name that matches several models
+// and none exactly ("Totem Bison") opens a "Which one?" list, because the
+// matcher would otherwise pick the shortest name. Same logic as compare.html.
+const SG_CATS={amp:['amplifier'],preamp:['amplifier'],speakers:['speaker','subwoofer'],dac:['dac'],turntable:['turntable'],tonearm:['tonearm'],cartridge:['cartridge'],phonopre:['phono-stage'],streamer:['streamer','tuner','cd-player'],cdplayer:['cd-player'],cassettedeck:['cassette-deck'],recorder:['recorder'],headphones:['headphone'],other:[]};
+const SG_MAX=8;
+const _sgCache=new Map();
+// A number sign before a model number: N°3, Nº3, №3, No. 3, No 3, #3 (not the
+// "NR" in model codes like TX-NR1008). Focal names use N°, Sumiko uses "No.".
+const SG_NUM=/(^|[^a-z0-9])(?:n[°º]|№|no\.|no(?=\s)|#)\s*(?=\d)/gi;
+const sgNorm=s=>String(s).replace(SG_NUM,'$1N').toLowerCase().replace(/[^a-z0-9]/g,'');
+// Brand words people type that most database names leave out ("Totem Acoustic
+// Bison" vs "Totem Bison Monitor"); retried without them when nothing matches.
+const SG_GENERIC=/^(acoustics?|audio|labs?|hi-?fi|electronics|sound|speakers?|loudspeakers?)$/i;
+function sgType(){return document.getElementById('comp-type').value;}
+async function sgLookup(q){
+  const cats=SG_CATS[sgType()];
+  if(!cats)return {names:[],relaxed:false};          // cables: not in the database
+  let names=await sgSearch(q,cats);
+  if(names.length)return {names,relaxed:false};
+  // Nothing as typed: retry without generic brand words, with the other
+  // number-sign spellings, then in every category (the pill may be wrong).
+  // Results from a retry are always offered, never added.
+  const words=q.split(/\s+/),kept=words.filter(w=>!SG_GENERIC.test(w));
+  const base=kept.length&&kept.join('').length>=3?kept.join(' '):q;
+  const tries=[base];
+  if(new RegExp(SG_NUM.source,'i').test(base))tries.push(base.replace(SG_NUM,'$1N°'),base.replace(SG_NUM,'$1No. '));
+  for(const t of tries){
+    if(t===q)continue;
+    names=await sgSearch(t,cats);
+    if(names.length)return {names,relaxed:true};
+  }
+  if(cats.length){for(const t of tries){names=await sgSearch(t,[]);if(names.length)return {names,relaxed:true};}}
+  return {names:[],relaxed:false};
+}
+function sgSearch(q,cats){
+  const key=cats.join(',')+'|'+q.toLowerCase();
+  if(_sgCache.has(key))return _sgCache.get(key);
+  const url='/.netlify/functions/spec-search?q='+encodeURIComponent(q)+(cats.length===1?'&category='+encodeURIComponent(cats[0]):'');
+  const p=Promise.race([
+    fetch(url).then(r=>{if(!r.ok)throw new Error('search '+r.status);return r.json();}),
+    new Promise((_,rej)=>setTimeout(()=>rej(new Error('search timeout')),3000))
+  ]).then(j=>(j.results||[]).filter(x=>!cats.length||cats.includes(x.category)).map(x=>x.name));
+  _sgCache.set(key,p);
+  p.catch(()=>_sgCache.delete(key));
+  return p;
+}
+function attachSuggest(inp,add){
+  const wrap=document.createElement('div');wrap.className='sugg-wrap';
+  inp.parentNode.insertBefore(wrap,inp);wrap.appendChild(inp);
+  const box=document.createElement('div');box.className='sugg';box.setAttribute('role','listbox');box.hidden=true;
+  wrap.appendChild(box);
+  let opts=[],idx=-1,timer=null,seq=0;
+  const hide=()=>{box.hidden=true;opts=[];idx=-1;};
+  const choose=o=>{hide();seq++;add(o.name);};
+  function render(names,ask,typed,relaxed){
+    box.textContent='';opts=[];idx=-1;
+    if(ask){
+      const hd=document.createElement('div');hd.className='sugg-hd';
+      hd.textContent=relaxed
+        ?`No database model is named exactly “${typed}”. Did you mean one of these?`
+        :names.length>SG_MAX
+        ?`${names.length}+ models match “${typed}”. Pick one, or keep typing to narrow it down.`
+        :`${names.length} models match “${typed}”. Which one?`;
+      box.appendChild(hd);
+    }
+    names.slice(0,SG_MAX).forEach(n=>opts.push({name:n,label:n,db:true}));
+    if(ask)opts.push({name:typed,label:`Use “${typed}” as typed`,typed:true});
+    opts.forEach((o,i)=>{
+      const b=document.createElement('button');b.type='button';b.className='sugg-opt'+(o.typed?' sugg-typed':'');
+      b.setAttribute('role','option');b.textContent=o.label;
+      if(o.db){const sp=document.createElement('span');sp.className='sugg-db';sp.textContent='✓ in database';b.appendChild(sp);}
+      b.addEventListener('mousedown',e=>e.preventDefault());
+      b.addEventListener('click',()=>choose(o));
+      b.addEventListener('mouseenter',()=>mark(i));
+      box.appendChild(b);
+    });
+    box.hidden=!opts.length;
+  }
+  function mark(i){
+    idx=i;
+    [...box.querySelectorAll('.sugg-opt')].forEach((b,j)=>b.classList.toggle('on',j===i));
+    const on=box.querySelectorAll('.sugg-opt')[i];if(on)on.scrollIntoView({block:'nearest'});
+  }
+  inp.addEventListener('input',()=>{
+    clearTimeout(timer);
+    const q=inp.value.trim();
+    if(q.length<3){seq++;hide();return;}
+    timer=setTimeout(()=>{
+      const my=++seq;
+      sgLookup(q).then(({names})=>{
+        if(my!==seq||inp.value.trim()!==q)return;
+        if(!names.length||(names.length===1&&sgNorm(names[0])===sgNorm(q))){hide();return;}
+        render(names,false,q);
+      }).catch(()=>{if(my===seq)hide();});
+    },220);
+  });
+  async function submit(){
+    const q=inp.value.trim();
+    if(!q){inp.focus();return;}
+    clearTimeout(timer);
+    const my=++seq;
+    let names=[],relaxed=false;
+    try{({names,relaxed}=await sgLookup(q));}catch(_){}
+    if(my!==seq||inp.value.trim()!==q)return;
+    // sgNorm treats "No. 3" and "N°3" alike, so a retry can still find the exact model.
+    const exact=names.find(n=>sgNorm(n)===sgNorm(q));
+    if(exact){hide();add(exact);return;}
+    if(names.length>=2||(relaxed&&names.length)){render(names,true,q,relaxed);return;}
+    hide();add(q);
+  }
+  inp.addEventListener('keydown',e=>{
+    const open=!box.hidden&&opts.length;
+    if(e.key==='ArrowDown'&&open){e.preventDefault();mark((idx+1)%opts.length);}
+    else if(e.key==='ArrowUp'&&open){e.preventDefault();mark((idx-1+opts.length)%opts.length);}
+    else if(e.key==='Escape'&&open){e.preventDefault();hide();}
+    else if(e.key==='Enter'){e.preventDefault();if(open&&idx>=0)choose(opts[idx]);else submit();}
+  });
+  inp.addEventListener('blur',()=>setTimeout(hide,150));
+  return {submit,hide};
+}
+window._compSugg=attachSuggest(document.getElementById('comp-name'),addComponent);
 
 function toggleSpecEdit(){
   const overlay=document.getElementById('spec-modal-overlay');
