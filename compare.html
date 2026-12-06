@@ -699,7 +699,17 @@ const DB_CATS={amplifier:['amplifier'],preamplifier:['amplifier'],phono_preamp:[
 const SG_MAX=8;
 const _sgCache=new Map();
 const sgNorm=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
-function sgLookup(q){
+// Brand words people type that most database names leave out ("Totem Acoustic
+// Bison" vs "Totem Bison Monitor"); retried without them when nothing matches.
+const SG_GENERIC=/^(acoustics?|audio|labs?|hi-?fi|electronics|sound|speakers?|loudspeakers?)$/i;
+async function sgLookup(q){
+  const names=await sgSearch(q);
+  if(names.length)return {names,relaxed:false};
+  const words=q.split(/\s+/),kept=words.filter(w=>!SG_GENERIC.test(w));
+  if(kept.length===words.length||!kept.length||kept.join('').length<3)return {names,relaxed:false};
+  return {names:await sgSearch(kept.join(' ')),relaxed:true};
+}
+function sgSearch(q){
   const cats=DB_CATS[st.cat]||[];
   const key=st.cat+'|'+q.toLowerCase();
   if(_sgCache.has(key))return _sgCache.get(key);
@@ -720,11 +730,13 @@ function attachSuggest(inp,add){
   let opts=[],idx=-1,timer=null,seq=0;
   const hide=()=>{box.hidden=true;opts=[];idx=-1;};
   const choose=o=>{hide();seq++;add(o.name);};
-  function render(names,ask,typed){
+  function render(names,ask,typed,relaxed){
     box.textContent='';opts=[];idx=-1;
     if(ask){
       const hd=document.createElement('div');hd.className='sugg-hd';
-      hd.textContent=names.length>SG_MAX
+      hd.textContent=relaxed
+        ?`No database model is named exactly “${typed}”. Did you mean one of these?`
+        :names.length>SG_MAX
         ?`${names.length}+ models match “${typed}”. Pick one, or keep typing to narrow it down.`
         :`${names.length} models match “${typed}”. Which one?`;
       box.appendChild(hd);
@@ -753,7 +765,7 @@ function attachSuggest(inp,add){
     if(q.length<3){seq++;hide();return;}
     timer=setTimeout(()=>{
       const my=++seq;
-      sgLookup(q).then(names=>{
+      sgLookup(q).then(({names})=>{
         if(my!==seq||inp.value.trim()!==q)return;
         if(!names.length||(names.length===1&&sgNorm(names[0])===sgNorm(q))){hide();return;}
         render(names,false,q);
@@ -765,12 +777,12 @@ function attachSuggest(inp,add){
     if(!q)return;
     clearTimeout(timer);
     const my=++seq;
-    let names=[];
-    try{names=await sgLookup(q);}catch(_){}
+    let names=[],relaxed=false;
+    try{({names,relaxed}=await sgLookup(q));}catch(_){}
     if(my!==seq||inp.value.trim()!==q)return;
-    const exact=names.find(n=>sgNorm(n)===sgNorm(q));
+    const exact=!relaxed&&names.find(n=>sgNorm(n)===sgNorm(q));
     if(exact){hide();add(exact);return;}
-    if(names.length>=2){render(names,true,q);return;}
+    if(names.length>=2||(relaxed&&names.length)){render(names,true,q,relaxed);return;}
     hide();add(q);
   }
   inp.addEventListener('keydown',e=>{
