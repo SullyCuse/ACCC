@@ -109,6 +109,16 @@ button{cursor:pointer;font-family:inherit}
 .inp:focus{outline:none;border-color:#2563eb;background:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.1)}
 .inp::placeholder{color:#94a3b8}
 .inp:disabled{opacity:.5;cursor:not-allowed}
+/* Model suggestions under the add inputs */
+.sugg-wrap{position:relative;flex:1;min-width:0;display:flex}
+.sugg-wrap .inp{width:100%}
+.sugg{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:40;background:#fff;border:1.5px solid #e2e8f0;border-radius:10px;box-shadow:0 8px 24px rgba(15,23,42,.12);padding:6px;max-height:340px;overflow-y:auto}
+.sugg[hidden]{display:none}
+.sugg-hd{font-size:12.5px;color:#475569;padding:8px 10px 6px;line-height:1.4}
+.sugg-opt{display:block;width:100%;text-align:left;background:none;border:none;border-radius:7px;padding:9px 10px;font-size:14px;font-family:inherit;color:#0f172a;cursor:pointer}
+.sugg-opt:hover,.sugg-opt.on{background:#eff6ff;color:#1d4ed8}
+.sugg-opt .sugg-db{font-size:11px;font-weight:700;color:#16a34a;margin-left:6px;letter-spacing:.02em}
+.sugg-typed{border-top:1px solid #eef2f6;margin-top:4px;padding-top:11px;color:#475569;font-size:13px}
 .btn-add-comp{background:#0f172a;color:#fff;border:none;border-radius:10px;padding:13px 24px;font-size:14px;font-weight:600;letter-spacing:.02em;transition:all .18s;white-space:nowrap}
 .btn-add-comp:hover{background:#1e293b;box-shadow:0 4px 14px rgba(15,23,42,.2)}
 .btn-add-comp:disabled{background:#e2e8f0;color:#94a3b8;cursor:not-allowed;box-shadow:none}
@@ -539,7 +549,7 @@ button{cursor:pointer;font-family:inherit}
         <input type="text" id="amp-inp" class="inp amp-inp"
           placeholder='e.g. "Rotel RA-1572MKII" or "Cambridge CXA81"'
           autocomplete="off" autocorrect="off" spellcheck="false">
-        <button class="btn-amp" id="btn-amp" type="button" onclick="addToResults()">
+        <button class="btn-amp" id="btn-amp" type="button" onclick="window._ampSugg?_ampSugg.submit():addToResults()">
           Add &amp; Compare →
         </button>
       </div>
@@ -645,8 +655,9 @@ function bindEvents(){
   const inp=document.getElementById('comp-inp');
   const addBtn=document.getElementById('btn-add');
   const cmpBtn=document.getElementById('btn-cmp');
-  inp.addEventListener('keydown',e=>{if(e.key==='Enter')addComp()});
-  addBtn.addEventListener('click',addComp);
+  const sg=attachSuggest(inp,addComp);
+  addBtn.addEventListener('click',()=>sg.submit());
+  window._ampSugg=attachSuggest(document.getElementById('amp-inp'),addToResults);
   cmpBtn.addEventListener('click',()=>{if(!cmpBtn.disabled)runComparison()});
 }
 
@@ -669,14 +680,133 @@ function selectCat(id){
 }
 
 // ── Add / Remove ──
-function addComp(){
+function addComp(name){
   if(st.running)return;
   const inp=document.getElementById('comp-inp');
-  const v=inp.value.trim();
+  const v=(typeof name==='string'?name:inp.value).trim();
   if(!v||st.items.length>=6)return;
   st.items.push({id:st.uid++,name:v,status:'idle',data:null,err:null});
   inp.value='';inp.focus();
   refreshAdd();
+}
+
+// ── Model suggestions ──
+// Lists database models whose names contain every typed word (spec-search.js,
+// no AI), limited to the chosen Compare category. On Enter/Add, a name that
+// matches several models and none exactly ("Totem Bison") opens a "Which one?"
+// list instead of going to the AI, which cannot pick between them either.
+const DB_CATS={amplifier:['amplifier'],preamplifier:['amplifier'],phono_preamp:['phono-stage'],turntable:['turntable'],tonearm:['tonearm'],cartridge:['cartridge'],dac:['dac'],streamer:['streamer'],cd_player:['cd-player'],tuner:['tuner'],cassette_deck:['cassette-deck'],recorder:['recorder'],speakers:['speaker','subwoofer'],headphones:['headphone']};
+const SG_MAX=8;
+const _sgCache=new Map();
+// A number sign before a model number: N°3, Nº3, №3, No. 3, No 3, #3 (not the
+// "NR" in model codes like TX-NR1008). Focal names use N°, Sumiko uses "No.".
+const SG_NUM=/(^|[^a-z0-9])(?:n[°º]|№|no\.|no(?=\s)|#)\s*(?=\d)/gi;
+const sgNorm=s=>String(s).replace(SG_NUM,'$1N').toLowerCase().replace(/[^a-z0-9]/g,'');
+// Brand words people type that most database names leave out ("Totem Acoustic
+// Bison" vs "Totem Bison Monitor"); retried without them when nothing matches.
+const SG_GENERIC=/^(acoustics?|audio|labs?|hi-?fi|electronics|sound|speakers?|loudspeakers?)$/i;
+async function sgLookup(q){
+  let names=await sgSearch(q);
+  if(names.length)return {names,relaxed:false};
+  // Nothing as typed: retry without generic brand words, then with the other
+  // number-sign spellings. Results from a retry are always offered, never added.
+  const words=q.split(/\s+/),kept=words.filter(w=>!SG_GENERIC.test(w));
+  const base=kept.length&&kept.join('').length>=3?kept.join(' '):q;
+  const tries=[base];
+  if(new RegExp(SG_NUM.source,'i').test(base))tries.push(base.replace(SG_NUM,'$1N°'),base.replace(SG_NUM,'$1No. '));
+  for(const t of tries){
+    if(t===q)continue;
+    names=await sgSearch(t);
+    if(names.length)return {names,relaxed:true};
+  }
+  return {names:[],relaxed:false};
+}
+function sgSearch(q){
+  const cats=DB_CATS[st.cat]||[];
+  const key=st.cat+'|'+q.toLowerCase();
+  if(_sgCache.has(key))return _sgCache.get(key);
+  const url='/.netlify/functions/spec-search?q='+encodeURIComponent(q)+(cats.length===1?'&category='+encodeURIComponent(cats[0]):'');
+  const p=Promise.race([
+    fetch(url).then(r=>{if(!r.ok)throw new Error('search '+r.status);return r.json();}),
+    new Promise((_,rej)=>setTimeout(()=>rej(new Error('search timeout')),3000))
+  ]).then(j=>(j.results||[]).filter(x=>!cats.length||cats.includes(x.category)).map(x=>x.name));
+  _sgCache.set(key,p);
+  p.catch(()=>_sgCache.delete(key));
+  return p;
+}
+function attachSuggest(inp,add){
+  const wrap=document.createElement('div');wrap.className='sugg-wrap';
+  inp.parentNode.insertBefore(wrap,inp);wrap.appendChild(inp);
+  const box=document.createElement('div');box.className='sugg';box.setAttribute('role','listbox');box.hidden=true;
+  wrap.appendChild(box);
+  let opts=[],idx=-1,timer=null,seq=0;
+  const hide=()=>{box.hidden=true;opts=[];idx=-1;};
+  const choose=o=>{hide();seq++;add(o.name);};
+  function render(names,ask,typed,relaxed){
+    box.textContent='';opts=[];idx=-1;
+    if(ask){
+      const hd=document.createElement('div');hd.className='sugg-hd';
+      hd.textContent=relaxed
+        ?`No database model is named exactly “${typed}”. Did you mean one of these?`
+        :names.length>SG_MAX
+        ?`${names.length}+ models match “${typed}”. Pick one, or keep typing to narrow it down.`
+        :`${names.length} models match “${typed}”. Which one?`;
+      box.appendChild(hd);
+    }
+    names.slice(0,SG_MAX).forEach(n=>opts.push({name:n,label:n,db:true}));
+    if(ask)opts.push({name:typed,label:`Use “${typed}” as typed`,typed:true});
+    opts.forEach((o,i)=>{
+      const b=document.createElement('button');b.type='button';b.className='sugg-opt'+(o.typed?' sugg-typed':'');
+      b.setAttribute('role','option');b.textContent=o.label;
+      if(o.db){const s=document.createElement('span');s.className='sugg-db';s.textContent='✓ in database';b.appendChild(s);}
+      b.addEventListener('mousedown',e=>e.preventDefault());
+      b.addEventListener('click',()=>choose(o));
+      b.addEventListener('mouseenter',()=>mark(i));
+      box.appendChild(b);
+    });
+    box.hidden=!opts.length;
+  }
+  function mark(i){
+    idx=i;
+    [...box.querySelectorAll('.sugg-opt')].forEach((b,j)=>b.classList.toggle('on',j===i));
+    const on=box.querySelectorAll('.sugg-opt')[i];if(on)on.scrollIntoView({block:'nearest'});
+  }
+  inp.addEventListener('input',()=>{
+    clearTimeout(timer);
+    const q=inp.value.trim();
+    if(q.length<3){seq++;hide();return;}
+    timer=setTimeout(()=>{
+      const my=++seq;
+      sgLookup(q).then(({names})=>{
+        if(my!==seq||inp.value.trim()!==q)return;
+        if(!names.length||(names.length===1&&sgNorm(names[0])===sgNorm(q))){hide();return;}
+        render(names,false,q);
+      }).catch(()=>{if(my===seq)hide();});
+    },220);
+  });
+  async function submit(){
+    const q=inp.value.trim();
+    if(!q)return;
+    clearTimeout(timer);
+    const my=++seq;
+    let names=[],relaxed=false;
+    try{({names,relaxed}=await sgLookup(q));}catch(_){}
+    if(my!==seq||inp.value.trim()!==q)return;
+    // sgNorm treats "No. 3" and "N°3" alike, so a retry can still find the exact model.
+    const exact=names.find(n=>sgNorm(n)===sgNorm(q));
+    if(exact){hide();add(exact);return;}
+    if(names.length>=2||(relaxed&&names.length)){render(names,true,q,relaxed);return;}
+    hide();add(q);
+  }
+  inp.addEventListener('keydown',e=>{
+    const open=!box.hidden&&opts.length;
+    if(e.key==='ArrowDown'&&open){e.preventDefault();mark((idx+1)%opts.length);}
+    else if(e.key==='ArrowUp'&&open){e.preventDefault();mark((idx-1+opts.length)%opts.length);}
+    else if(e.key==='Escape'&&open){e.preventDefault();hide();}
+    else if(e.key==='Enter'){e.preventDefault();if(open&&idx>=0)choose(opts[idx]);else submit();}
+  });
+  inp.addEventListener('blur',()=>setTimeout(hide,150));
+  return {submit,hide};
 }
 function removeComp(uid){
   st.items=st.items.filter(i=>i.id!==uid);
@@ -732,9 +862,6 @@ async function runComparison(){
   document.getElementById('loading').style.display='none';
   refreshAddMore();
   document.getElementById('res-cta').classList.remove('hidden');
-  // bind Enter key on add-more input
-  const ampInp=document.getElementById('amp-inp');
-  if(ampInp) ampInp.onkeydown=e=>{if(e.key==='Enter')addToResults()};
 }
 
 // Random id for this page load only (memory, never stored) so the usage log
@@ -847,11 +974,11 @@ function renderCards(){
 }
 
 // ── Add component to existing results ──
-async function addToResults(){
+async function addToResults(name){
   if(st.running)return;
   const inp=document.getElementById('amp-inp');
   if(!inp)return;
-  const v=inp.value.trim();
+  const v=(typeof name==='string'?name:inp.value).trim();
   if(!v||st.items.length>=6)return;
 
   // Add to state as loading
