@@ -11440,6 +11440,391 @@
    "recMin": null,
    "recMax": null
   },
+  "Totem Arro": {
+   "sensitivity": 87,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 80
+  },
+  "Totem Bison Center": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 150
+  },
+  "Totem Bison Monitor": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 150
+  },
+  "Totem Bison Tower": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 150
+  },
+  "Totem Bison Twin Tower": {
+   "sensitivity": 90,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 200
+  },
+  "Totem Element Fire V2": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 250
+  },
+  "Totem Element Metal V2": {
+   "sensitivity": 91,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 300
+  },
+  "Totem Element Wood V2": {
+   "sensitivity": 92,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Totem Forest": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": 6.4,
+   "recMin": 50,
+   "recMax": 200
+  },
+  "Totem Forest Signature": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": 6.4,
+   "recMin": 50,
+   "recMax": 225
+  },
+  "Totem Hawk": {
+   "sensitivity": 88,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 120
+  },
+  "Totem KIN AIC6 Slim": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 100
+  },
+  "Totem KIN Architectural AIC": {
+   "sensitivity": 91,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 120
+  },
+  "Totem KIN Architectural IW": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 120
+  },
+  "Totem KIN Architectural LCR": {
+   "sensitivity": 91,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 120
+  },
+  "Totem KIN Flex": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Totem KIN Force": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Totem KIN IC6": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 90
+  },
+  "Totem KIN IC6 Slim": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 100
+  },
+  "Totem KIN IC6 Ultra Slim": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 100
+  },
+  "Totem KIN IC61": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 90
+  },
+  "Totem KIN IC62": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 110
+  },
+  "Totem KIN IC62 SST": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 100
+  },
+  "Totem KIN IC8": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 120
+  },
+  "Totem KIN IC8 Slim": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 125
+  },
+  "Totem KIN IC8 Ultra Slim": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 125
+  },
+  "Totem KIN IC81": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 120
+  },
+  "Totem KIN IC82": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 150
+  },
+  "Totem KIN In-Ceiling Angled": {
+   "sensitivity": 92,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 110
+  },
+  "Totem KIN IW6 Slim": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 100
+  },
+  "Totem KIN IW6C": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 125
+  },
+  "Totem KIN IW8 Slim": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 125
+  },
+  "Totem KIN ONE": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Totem KIN Side/Center": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 110
+  },
+  "Totem KIN Solo": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Totem LOON Monitor": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 110
+  },
+  "Totem Rainmaker": {
+   "sensitivity": 87.5,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 100
+  },
+  "Totem Rainmaker Center": {
+   "sensitivity": 87.5,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 120
+  },
+  "Totem Signature One": {
+   "sensitivity": 87.5,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 200
+  },
+  "Totem Tribe Architectural AIC": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 140
+  },
+  "Totem Tribe Architectural IW": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 140
+  },
+  "Totem Tribe Architectural LCR": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 140
+  },
+  "Totem Tribe Duo": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 120
+  },
+  "Totem Tribe I": {
+   "sensitivity": 88,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 110
+  },
+  "Totem Tribe II": {
+   "sensitivity": 88,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 110
+  },
+  "Totem Tribe III": {
+   "sensitivity": 89,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 200
+  },
+  "Totem Tribe In-Ceiling Angled": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 120
+  },
+  "Totem Tribe In-Wall": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 120
+  },
+  "Totem Tribe On-Wall": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 130
+  },
+  "Totem Tribe Side/Center In-Wall": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 120
+  },
+  "Totem Tribe Tower": {
+   "sensitivity": 89,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 200
+  },
+  "Totem Tribe Tower Thunderbird": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 200
+  },
+  "Totem Tribe Trio": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 150
+  },
+  "Totem Tribe V": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 200
+  },
+  "Totem Wind": {
+   "sensitivity": 87,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 80,
+   "recMax": 250
+  },
   "Unison Research Malibran": {
    "sensitivity": 89,
    "nominal": 4,
