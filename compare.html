@@ -770,7 +770,7 @@ function attachSuggest(inp,add){
     if(my!==seq||inp.value.trim()!==q)return;
     const exact=names.find(n=>sgNorm(n)===sgNorm(q));
     if(exact){hide();add(exact);return;}
-    if(names.length>=2){render(names,true,q);mark(0);return;}
+    if(names.length>=2){render(names,true,q);return;}
     hide();add(q);
   }
   inp.addEventListener('keydown',e=>{
