@@ -117,8 +117,12 @@ function findCorrection(name, corrections) {
   name = name.replace(/^\s*trio(?=[\s-])/i, 'Kenwood');
   // Mark suffixes: Roman numerals read as digits, so "MKIII", "Mk III" and "MKⅢ" all match "MK3".
   const mk = s => s.replace(/(?<![a-z])(mk)[\s.\-]*(iv|iii|ii|i|[ⅰ-ⅳⅠ-Ⅳ])(?![a-z])/gi, (m, p, r) => p + ({ i: 1, ii: 2, iii: 3, iv: 4, 'ⅰ': 1, 'ⅱ': 2, 'ⅲ': 3, 'ⅳ': 4, 'Ⅰ': 1, 'Ⅱ': 2, 'Ⅲ': 3, 'Ⅳ': 4 })[/[a-z]/i.test(r) ? r.toLowerCase() : r]);
-  const normalize = s => mk(s).toLowerCase().replace(/[^a-z0-9]/g, '');
-  const tokenize = s => mk(s).toLowerCase().split(/[\s\-_.]+/).map(t => t.replace(/[^a-z0-9]/g,'')).filter(Boolean);
+  // Number signs before a model number read alike, so "No. 3", "No 3", "#3", "Nº3"
+  // and "№3" match "N°3" (Focal) and "N°3" matches "No. 3" (Sumiko). "No" counts
+  // only with a dot or a space, so model codes like "TX-NR1008" are untouched.
+  const num = s => s.replace(/(^|[^a-z0-9])(?:n[°º]|№|no\.|no(?=\s)|#)\s*(?=\d)/gi, '$1N ');
+  const normalize = s => mk(num(s)).toLowerCase().replace(/[^a-z0-9]/g, '');
+  const tokenize = s => mk(num(s)).toLowerCase().split(/[\s\-_.]+/).map(t => t.replace(/[^a-z0-9]/g,'')).filter(Boolean);
   const digits = s => (s.match(/[0-9]/g) || []).join('');
   const n = normalize(name);
   const nd = digits(n);
