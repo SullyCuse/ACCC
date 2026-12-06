@@ -10126,6 +10126,139 @@
    "recMin": 100,
    "recMax": null
   },
+  "Spendor A1.2": {
+   "sensitivity": 83,
+   "nominal": 8,
+   "minimum": 6.4,
+   "recMin": 25,
+   "recMax": 100
+  },
+  "Spendor A2.2": {
+   "sensitivity": 83,
+   "nominal": 8,
+   "minimum": 6.4,
+   "recMin": 25,
+   "recMax": 125
+  },
+  "Spendor A4.2": {
+   "sensitivity": 85,
+   "nominal": 6.75,
+   "minimum": 5.4,
+   "recMin": 25,
+   "recMax": 150
+  },
+  "Spendor A7.2": {
+   "sensitivity": 85,
+   "nominal": 6.75,
+   "minimum": 5.4,
+   "recMin": 25,
+   "recMax": 200
+  },
+  "Spendor AC1": {
+   "sensitivity": 84,
+   "nominal": 8,
+   "minimum": 6.6,
+   "recMin": 25,
+   "recMax": 100
+  },
+  "Spendor AC2": {
+   "sensitivity": 86,
+   "nominal": 8,
+   "minimum": 6.6,
+   "recMin": 25,
+   "recMax": 125
+  },
+  "Spendor AW1": {
+   "sensitivity": 84,
+   "nominal": 8,
+   "minimum": 6.6,
+   "recMin": 25,
+   "recMax": 100
+  },
+  "Spendor Classic 1/2": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": 4,
+   "recMin": 25,
+   "recMax": 200
+  },
+  "Spendor Classic 100": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": 4.7,
+   "recMin": 25,
+   "recMax": 250
+  },
+  "Spendor Classic 100Ti": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": 4.7,
+   "recMin": 25,
+   "recMax": 250
+  },
+  "Spendor Classic 2/3": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": 6.8,
+   "recMin": 25,
+   "recMax": 200
+  },
+  "Spendor Classic 200": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": 6,
+   "recMin": 25,
+   "recMax": 300
+  },
+  "Spendor Classic 200Ti": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": 6,
+   "recMin": 25,
+   "recMax": 300
+  },
+  "Spendor Classic 3/1": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": 5.9,
+   "recMin": 25,
+   "recMax": 150
+  },
+  "Spendor Classic 4/5": {
+   "sensitivity": 84,
+   "nominal": 8,
+   "minimum": 6.6,
+   "recMin": 25,
+   "recMax": 100
+  },
+  "Spendor D7.2": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": 5,
+   "recMin": 25,
+   "recMax": 200
+  },
+  "Spendor D9.2": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": 4.6,
+   "recMin": 25,
+   "recMax": 250
+  },
+  "Spendor DC1": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": 4.1,
+   "recMin": 25,
+   "recMax": 200
+  },
+  "Spendor DS1": {
+   "sensitivity": 86,
+   "nominal": 8,
+   "minimum": 5.8,
+   "recMin": 25,
+   "recMax": 100
+  },
   "SVS Prime Bookshelf": {
    "sensitivity": 87,
    "nominal": 8,
