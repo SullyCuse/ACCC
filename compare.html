@@ -698,16 +698,28 @@ function addComp(name){
 const DB_CATS={amplifier:['amplifier'],preamplifier:['amplifier'],phono_preamp:['phono-stage'],turntable:['turntable'],tonearm:['tonearm'],cartridge:['cartridge'],dac:['dac'],streamer:['streamer'],cd_player:['cd-player'],tuner:['tuner'],cassette_deck:['cassette-deck'],recorder:['recorder'],speakers:['speaker','subwoofer'],headphones:['headphone']};
 const SG_MAX=8;
 const _sgCache=new Map();
-const sgNorm=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
+// A number sign before a model number: N°3, Nº3, №3, No. 3, No 3, #3 (not the
+// "NR" in model codes like TX-NR1008). Focal names use N°, Sumiko uses "No.".
+const SG_NUM=/(^|[^a-z0-9])(?:n[°º]|№|no\.|no(?=\s)|#)\s*(?=\d)/gi;
+const sgNorm=s=>String(s).replace(SG_NUM,'$1N').toLowerCase().replace(/[^a-z0-9]/g,'');
 // Brand words people type that most database names leave out ("Totem Acoustic
 // Bison" vs "Totem Bison Monitor"); retried without them when nothing matches.
 const SG_GENERIC=/^(acoustics?|audio|labs?|hi-?fi|electronics|sound|speakers?|loudspeakers?)$/i;
 async function sgLookup(q){
-  const names=await sgSearch(q);
+  let names=await sgSearch(q);
   if(names.length)return {names,relaxed:false};
+  // Nothing as typed: retry without generic brand words, then with the other
+  // number-sign spellings. Results from a retry are always offered, never added.
   const words=q.split(/\s+/),kept=words.filter(w=>!SG_GENERIC.test(w));
-  if(kept.length===words.length||!kept.length||kept.join('').length<3)return {names,relaxed:false};
-  return {names:await sgSearch(kept.join(' ')),relaxed:true};
+  const base=kept.length&&kept.join('').length>=3?kept.join(' '):q;
+  const tries=[base];
+  if(new RegExp(SG_NUM.source,'i').test(base))tries.push(base.replace(SG_NUM,'$1N°'),base.replace(SG_NUM,'$1No. '));
+  for(const t of tries){
+    if(t===q)continue;
+    names=await sgSearch(t);
+    if(names.length)return {names,relaxed:true};
+  }
+  return {names:[],relaxed:false};
 }
 function sgSearch(q){
   const cats=DB_CATS[st.cat]||[];
@@ -780,7 +792,8 @@ function attachSuggest(inp,add){
     let names=[],relaxed=false;
     try{({names,relaxed}=await sgLookup(q));}catch(_){}
     if(my!==seq||inp.value.trim()!==q)return;
-    const exact=!relaxed&&names.find(n=>sgNorm(n)===sgNorm(q));
+    // sgNorm treats "No. 3" and "N°3" alike, so a retry can still find the exact model.
+    const exact=names.find(n=>sgNorm(n)===sgNorm(q));
     if(exact){hide();add(exact);return;}
     if(names.length>=2||(relaxed&&names.length)){render(names,true,q,relaxed);return;}
     hide();add(q);
