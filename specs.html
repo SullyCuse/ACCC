@@ -93,6 +93,8 @@ a:hover{color:var(--blue-dk);}
 .result-btn:hover,.result-btn:focus{border-color:var(--blue);background:var(--blue-lt);outline:none;}
 .result-cat{flex:0 0 auto;font-size:12px;color:var(--text-3);}
 .result-note{font-size:13px;color:var(--text-2);padding:8px 2px;line-height:1.6;}
+.ai-ask{margin-top:10px;}
+.sheet-actions[hidden]{display:none;}
 .browse-row{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px;margin-top:12px;}
 .browse-row label{font-size:14px;font-weight:600;color:var(--text-2);}
 @media(max-width:560px){.browse-row{grid-template-columns:1fr;gap:6px;}}
@@ -282,7 +284,7 @@ a:hover{color:var(--blue-dk);}
   var VISIT_ID = (function(){try{var a=new Uint8Array(8);crypto.getRandomValues(a);return Array.from(a,function(b){return(b<16?'0':'')+b.toString(16)}).join('')}catch(e){return null}})();
 
   var $ = function (id) { return document.getElementById(id); };
-  var q = $('q'), cat = $('cat'), results = $('results'), zone = $('sheet-zone'), sheet = $('sheet');
+  var q = $('q'), cat = $('cat'), results = $('results'), zone = $('sheet-zone'), sheet = $('sheet'), actions = document.querySelector('.sheet-actions');
   var current = null, timer = null, seq = 0;
 
   function esc(s) {
@@ -320,7 +322,9 @@ a:hover{color:var(--blue-dk);}
         if (my !== seq) return;
         var rows = d.results || [];
         if (!rows.length) {
-          results.innerHTML = '<div class="result-note">No match in the database. Try fewer words or just the model number, or look it up on <a href="/compare">Compare<\/a> (estimated specs, not from the manufacturer).<\/div>';
+          results.innerHTML = '<div class="result-note"><strong>' + esc(text) + '<\/strong> is not in our database. Try fewer words or just the model number, or ask AI to look it up. AI figures are estimates, not checked against the manufacturer.' +
+            '<div class="ai-ask"><button type="button" class="btn btn-p" id="ai-btn">Look it up with AI<\/button><\/div><\/div>';
+          $('ai-btn').onclick = function () { aiLookup(text); };
           return;
         }
         results.innerHTML = rows.map(function (r, i) {
@@ -397,8 +401,48 @@ a:hover{color:var(--blue-dk);}
   brandSel.addEventListener('change', function () { browse(brandSel.value); });
 
   // ── Spec sheet ──
-  function openSheet(name, scroll) {
+  // ── AI lookup for a model not in the database (compare.js, Sonnet) ──
+  var aiSeq = 0;
+  function aiLookup(name) {
+    var my = ++aiSeq, c = cat.value;
+    current = null;
     zone.hidden = false;
+    actions.hidden = true;
+    sheet.innerHTML = '<p class="result-note">Looking up ' + esc(name) + ' with AI&hellip; this takes about 10 seconds.<\/p>';
+    zone.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    fetch('/.netlify/functions/compare', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: name, category: c ? cat.options[cat.selectedIndex].text : 'Hi-fi component', visit: VISIT_ID })
+    })
+      .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+      .then(function (d) { if (my === aiSeq) renderAiSheet(d, name, c); })
+      .catch(function () { if (my === aiSeq) sheet.innerHTML = '<p class="result-note">Sorry, the AI lookup failed. Please try again in a moment.<\/p>'; });
+  }
+  function renderAiSheet(d, name, c) {
+    var specs = Object.assign({}, d.specs || {}), dim = d.dimensions || {};
+    ['width', 'height', 'depth', 'weight'].forEach(function (k) {
+      if (dim[k] && dim[k] !== 'N/A') specs[k.charAt(0).toUpperCase() + k.slice(1)] = dim[k];
+    });
+    var rows = Object.keys(specs).map(function (k) {
+      return '<tr><th scope="row">' + esc(k) + '<\/th><td>' + esc(specs[k]) + '<\/td><\/tr>';
+    }).join('');
+    sheet.innerHTML =
+      '<div class="sheet-brand">AudioChainHiFi.com &middot; AI estimate<\/div>' +
+      '<h2>' + esc(d.fullName || name) + '<\/h2>' +
+      '<div class="sheet-tags">' + (c ? '<span class="tag">' + esc(CAT_LABEL[c] || c) + '<\/span>' : '') +
+        (d.verified ? '<span class="verified-badge">&#10003; Reported<\/span>' : '<span class="tag">Not in our database<\/span>') + '<\/div>' +
+      (rows ? '<table class="spec-tbl"><tbody>' + rows + '<\/tbody><\/table>' : '<p class="result-note">The AI found no spec values for this model.<\/p>') +
+      (d.summary ? '<p class="result-note">' + esc(d.summary) + '<\/p>' : '') +
+      '<div class="sheet-foot">' + (d.verified
+        ? 'Based on the reported specs for ' + esc(d.verifiedName || d.fullName || name) + ' in our database.'
+        : 'Estimated by AI from published sources. These figures are not checked against a manufacturer spec sheet and may be wrong.') + '<\/div>' +
+      '<div class="sheet-links"><a href="/compare">Compare with other models &#8594;<\/a><\/div>';
+  }
+
+  function openSheet(name, scroll) {
+    aiSeq++;
+    zone.hidden = false;
+    actions.hidden = false;
     sheet.innerHTML = '<p class="result-note">Loading specs&hellip;<\/p>';
     fetch(FN + '?name=' + encodeURIComponent(name) + (VISIT_ID ? '&visit=' + VISIT_ID : ''))
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
