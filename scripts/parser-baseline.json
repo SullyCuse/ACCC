@@ -1322,6 +1322,561 @@
    "power4": 165
   },
   "Loxjie P20": null,
+  "Marantz AF01": null,
+  "Marantz AMP 10": {
+   "power8": 200,
+   "power4": 400
+  },
+  "Marantz AMP 20": {
+   "power8": 200,
+   "power4": 400
+  },
+  "Marantz AMP 30": {
+   "power8": 200,
+   "power4": 400
+  },
+  "Marantz AV 10": null,
+  "Marantz AV 20": null,
+  "Marantz AV500": null,
+  "Marantz AV7706": null,
+  "Marantz Cinema 30": {
+   "power8": 140,
+   "power4": null
+  },
+  "Marantz Cinema 40": {
+   "power8": 125,
+   "power4": null
+  },
+  "Marantz Cinema 50": {
+   "power8": 110,
+   "power4": null
+  },
+  "Marantz Cinema 60": {
+   "power8": 100,
+   "power4": null
+  },
+  "Marantz Cinema 70s": {
+   "power8": 50,
+   "power4": null
+  },
+  "Marantz DAC-1": null,
+  "Marantz DMA-1": {
+   "power8": 50,
+   "power4": null
+  },
+  "Marantz MA-23": {
+   "power8": 50,
+   "power4": null
+  },
+  "Marantz MA-5": {
+   "power8": 120,
+   "power4": 150
+  },
+  "Marantz MA-7": {
+   "power8": 120,
+   "power4": null
+  },
+  "Marantz MA-7A": {
+   "power8": 30,
+   "power4": null
+  },
+  "Marantz MA-9S1": {
+   "power8": 300,
+   "power4": 600
+  },
+  "Marantz MA500": {
+   "power8": 130,
+   "power4": null
+  },
+  "Marantz MM7025": null,
+  "Marantz MM7055": null,
+  "Marantz Model 1030": {
+   "power8": 15,
+   "power4": null
+  },
+  "Marantz Model 1040": {
+   "power8": 25,
+   "power4": null
+  },
+  "Marantz Model 1060": {
+   "power8": 30,
+   "power4": null
+  },
+  "Marantz Model 1070": {
+   "power8": 40,
+   "power4": null
+  },
+  "Marantz Model 1120": {
+   "power8": 60,
+   "power4": null
+  },
+  "Marantz Model 1122": {
+   "power8": 65,
+   "power4": 80
+  },
+  "Marantz Model 1150": {
+   "power8": 80,
+   "power4": null
+  },
+  "Marantz Model 1150mkII": {
+   "power8": 80,
+   "power4": null
+  },
+  "Marantz Model 1152": {
+   "power8": 80,
+   "power4": 100
+  },
+  "Marantz Model 1180": {
+   "power8": 90,
+   "power4": 115
+  },
+  "Marantz Model 1200": {
+   "power8": 125,
+   "power4": null
+  },
+  "Marantz Model 1200B": {
+   "power8": 100,
+   "power4": null
+  },
+  "Marantz Model 1250": {
+   "power8": 130,
+   "power4": null
+  },
+  "Marantz Model 140": {
+   "power8": 80,
+   "power4": 100
+  },
+  "Marantz Model 16": {
+   "power8": 100,
+   "power4": null
+  },
+  "Marantz Model 170DC": {
+   "power8": 90,
+   "power4": 110
+  },
+  "Marantz Model 22J": {
+   "power8": 80,
+   "power4": null
+  },
+  "Marantz Model 240": {
+   "power8": 340,
+   "power4": null
+  },
+  "Marantz Model 24J": null,
+  "Marantz Model 250": {
+   "power8": 340,
+   "power4": null
+  },
+  "Marantz Model 250M": {
+   "power8": 125,
+   "power4": 150
+  },
+  "Marantz Model 26J": {
+   "power8": 28,
+   "power4": null
+  },
+  "Marantz Model 30": {
+   "power8": 100,
+   "power4": 200
+  },
+  "Marantz Model 30 (original)": null,
+  "Marantz Model 32": {
+   "power8": null,
+   "power4": 60
+  },
+  "Marantz Model 3200": null,
+  "Marantz Model 3250": null,
+  "Marantz Model 33": null,
+  "Marantz Model 3300": null,
+  "Marantz Model 3600B": null,
+  "Marantz Model 40n": {
+   "power8": 70,
+   "power4": 100
+  },
+  "Marantz Model 50": {
+   "power8": 70,
+   "power4": 100
+  },
+  "Marantz Model 500": null,
+  "Marantz Model 510M": {
+   "power8": 256,
+   "power4": null
+  },
+  "Marantz Model 60n": {
+   "power8": 60,
+   "power4": 80
+  },
+  "Marantz Model 66": {
+   "power8": null,
+   "power4": 30
+  },
+  "Marantz Model 7 replica": null,
+  "Marantz Model 8B replica": {
+   "power8": 35,
+   "power4": 35
+  },
+  "Marantz Model 9 replica": {
+   "power8": 70,
+   "power4": 70
+  },
+  "Marantz Model M1": {
+   "power8": 100,
+   "power4": 125
+  },
+  "Marantz Model P3600": null,
+  "Marantz Model P510M": {
+   "power8": 256,
+   "power4": 300
+  },
+  "Marantz NR1200": {
+   "power8": 75,
+   "power4": null
+  },
+  "Marantz NR1510": null,
+  "Marantz PA01": {
+   "power8": 100,
+   "power4": 160
+  },
+  "Marantz PA02": {
+   "power8": 180,
+   "power4": 300
+  },
+  "Marantz PM-10": {
+   "power8": 200,
+   "power4": 400
+  },
+  "Marantz PM-11S1": {
+   "power8": 100,
+   "power4": 200
+  },
+  "Marantz PM-14": {
+   "power8": 100,
+   "power4": 200
+  },
+  "Marantz PM-14SA": {
+   "power8": 100,
+   "power4": 200
+  },
+  "Marantz PM-14SA ver.2": {
+   "power8": 100,
+   "power4": 200
+  },
+  "Marantz PM-15": {
+   "power8": 150,
+   "power4": 250
+  },
+  "Marantz PM-16": {
+   "power8": 90,
+   "power4": 150
+  },
+  "Marantz PM-17": {
+   "power8": 60,
+   "power4": 100
+  },
+  "Marantz PM-17SA": {
+   "power8": 60,
+   "power4": 100
+  },
+  "Marantz PM-17SA ver.2": {
+   "power8": 60,
+   "power4": 100
+  },
+  "Marantz PM-19": {
+   "power8": 60,
+   "power4": 100
+  },
+  "Marantz PM-4": {
+   "power8": 60,
+   "power4": null
+  },
+  "Marantz PM-44SE": {
+   "power8": 50,
+   "power4": 70
+  },
+  "Marantz PM-5": {
+   "power8": 80,
+   "power4": null
+  },
+  "Marantz PM-50": {
+   "power8": 80,
+   "power4": 120
+  },
+  "Marantz PM-54": {
+   "power8": 80,
+   "power4": 95
+  },
+  "Marantz PM-54D": {
+   "power8": 80,
+   "power4": null
+  },
+  "Marantz PM-54DS": {
+   "power8": null,
+   "power4": 110
+  },
+  "Marantz PM-57": {
+   "power8": 50,
+   "power4": 70
+  },
+  "Marantz PM-6": {
+   "power8": 120,
+   "power4": null
+  },
+  "Marantz PM-62": {
+   "power8": 80,
+   "power4": 120
+  },
+  "Marantz PM-64": {
+   "power8": 100,
+   "power4": 140
+  },
+  "Marantz PM-64AV": {
+   "power8": null,
+   "power4": 110
+  },
+  "Marantz PM-66SE": {
+   "power8": 50,
+   "power4": 70
+  },
+  "Marantz PM-68": {
+   "power8": 100,
+   "power4": 190
+  },
+  "Marantz PM-6a": {
+   "power8": 120,
+   "power4": null
+  },
+  "Marantz PM-70": {
+   "power8": 80,
+   "power4": null
+  },
+  "Marantz PM-74D": {
+   "power8": 100,
+   "power4": null
+  },
+  "Marantz PM-75": {
+   "power8": 100,
+   "power4": null
+  },
+  "Marantz PM-78": {
+   "power8": 25,
+   "power4": 190
+  },
+  "Marantz PM-8": {
+   "power8": 150,
+   "power4": 190
+  },
+  "Marantz PM-80": {
+   "power8": 100,
+   "power4": 140
+  },
+  "Marantz PM-80a": {
+   "power8": 20,
+   "power4": 35
+  },
+  "Marantz PM-80BL": {
+   "power8": 100,
+   "power4": 140
+  },
+  "Marantz PM-84": {
+   "power8": 120,
+   "power4": 190
+  },
+  "Marantz PM-84D": {
+   "power8": 100,
+   "power4": null
+  },
+  "Marantz PM-88aSE": {
+   "power8": 20,
+   "power4": 140
+  },
+  "Marantz PM-88SE": {
+   "power8": 100,
+   "power4": 140
+  },
+  "Marantz PM-8mkII": {
+   "power8": 150,
+   "power4": 190
+  },
+  "Marantz PM-90": {
+   "power8": 25,
+   "power4": 180
+  },
+  "Marantz PM-94": {
+   "power8": 35,
+   "power4": null
+  },
+  "Marantz PM-94Limited": {
+   "power8": 140,
+   "power4": 220
+  },
+  "Marantz PM-95": {
+   "power8": 30,
+   "power4": 50
+  },
+  "Marantz PM-99SE": {
+   "power8": 30,
+   "power4": 60
+  },
+  "Marantz PM245": {
+   "power8": 30,
+   "power4": null
+  },
+  "Marantz PM4000": {
+   "power8": 30,
+   "power4": 50
+  },
+  "Marantz PM4001": {
+   "power8": 40,
+   "power4": 55
+  },
+  "Marantz PM420": {
+   "power8": 35,
+   "power4": null
+  },
+  "Marantz PM4200": {
+   "power8": 30,
+   "power4": 50
+  },
+  "Marantz PM4400": {
+   "power8": 30,
+   "power4": 50
+  },
+  "Marantz PM520DC": {
+   "power8": 48,
+   "power4": null
+  },
+  "Marantz PM6007": {
+   "power8": 45,
+   "power4": 60
+  },
+  "Marantz PM6100SA": {
+   "power8": 50,
+   "power4": 70
+  },
+  "Marantz PM6100SA ver.2": {
+   "power8": 50,
+   "power4": 70
+  },
+  "Marantz PM700AV": null,
+  "Marantz PM711AV": null,
+  "Marantz PM788AV": null,
+  "Marantz PM8000": {
+   "power8": 100,
+   "power4": null
+  },
+  "Marantz PM8100SA": {
+   "power8": 60,
+   "power4": 90
+  },
+  "Marantz PM8100SA ver.2": {
+   "power8": 60,
+   "power4": 90
+  },
+  "Marantz Project T-1": {
+   "power8": 50,
+   "power4": null
+  },
+  "Marantz PS-17SA": {
+   "power8": 85,
+   "power4": 100
+  },
+  "Marantz PS4500": null,
+  "Marantz PS5200": null,
+  "Marantz PS7200": {
+   "power8": 105,
+   "power4": null
+  },
+  "Marantz PS7300": null,
+  "Marantz PS9200": null,
+  "Marantz SC-11": null,
+  "Marantz SC-23": null,
+  "Marantz SC-5": null,
+  "Marantz SC-50": null,
+  "Marantz SC-5ver2": null,
+  "Marantz SC-6": null,
+  "Marantz SC-7": null,
+  "Marantz SC-7S1": null,
+  "Marantz SC-8": null,
+  "Marantz SC-9": null,
+  "Marantz SC1000": null,
+  "Marantz SH-A20": {
+   "power8": 130,
+   "power4": null
+  },
+  "Marantz SM-10": {
+   "power8": 120,
+   "power4": null
+  },
+  "Marantz SM-11": {
+   "power8": 265,
+   "power4": 300
+  },
+  "Marantz SM-17SA": {
+   "power8": 60,
+   "power4": 100
+  },
+  "Marantz SM-17SA ver.2": {
+   "power8": 60,
+   "power4": 100
+  },
+  "Marantz SM-5": {
+   "power8": 100,
+   "power4": 200
+  },
+  "Marantz SM-50": {
+   "power8": 50,
+   "power4": null
+  },
+  "Marantz SM-5ver2": {
+   "power8": 100,
+   "power4": 200
+  },
+  "Marantz SM-6": null,
+  "Marantz SM-7": {
+   "power8": 150,
+   "power4": 190
+  },
+  "Marantz SM-8": {
+   "power8": 120,
+   "power4": null
+  },
+  "Marantz SM-9": {
+   "power8": 150,
+   "power4": null
+  },
+  "Marantz SM1000": {
+   "power8": 400,
+   "power4": 650
+  },
+  "Marantz SM6100SA": {
+   "power8": 50,
+   "power4": 70
+  },
+  "Marantz SM6100SA ver.2": {
+   "power8": 50,
+   "power4": 70
+  },
+  "Marantz SM700": {
+   "power8": 265,
+   "power4": 450
+  },
+  "Marantz SR-1041": {
+   "power8": 50,
+   "power4": null
+  },
+  "Marantz SR-1100": {
+   "power8": 30,
+   "power4": null
+  },
+  "Marantz SR4300": null,
+  "Marantz SR7015": {
+   "power8": 125,
+   "power4": null
+  },
+  "Marantz Stereo 70s": {
+   "power8": 75,
+   "power4": null
+  },
   "McIntosh 20W 2": null,
   "McIntosh 50W 2": null,
   "McIntosh A116": null,
@@ -8254,6 +8809,289 @@
    "recMin": 25,
    "recMax": 250
   },
+  "Marantz Grand Horizon": null,
+  "Marantz Horizon": null,
+  "Marantz Imperial 8": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz Imperial 9": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz Imperial III": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz LS-10S": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz LS-10V": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz LS-153": {
+   "sensitivity": 87,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz LS-183": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz LS-30V": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz LS-5": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz LS-50": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz LS-5A": {
+   "sensitivity": 84,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz LS-5V": {
+   "sensitivity": 85,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz LS-6": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz LS-60GX": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz LS-60II": {
+   "sensitivity": 92,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz LS-65": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz LS-70": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz LS-70V": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz LS-7V": {
+   "sensitivity": 84,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz LS-7VK": {
+   "sensitivity": 85,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz LS-80": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz LS1040": {
+   "sensitivity": 84,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz LS263": {
+   "sensitivity": 88,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz LS350": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz LS426": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz LS520": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz Marantz4G": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz Marantz5G": {
+   "sensitivity": 86,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz Marantz6G": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz Marantz7": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz Model 4G MkII": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz Model 5G MkII": {
+   "sensitivity": 86,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz Model 6G MkII": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz Model 6G MkIII": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz Model 7 MkII": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz Model 7 MkIII": {
+   "sensitivity": 93,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz Model 900": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz Model 920": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz Model 930": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz Model 940": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Marantz ULS383": null,
   "MartinLogan Foundation B1": {
    "sensitivity": 89,
    "nominal": 5,
@@ -13985,6 +14823,22 @@
    "mcLoadMax": null
   },
   "Kenwood KA-9021": null,
+  "Marantz MC1000": {
+   "hasMC": true,
+   "mmGain": [],
+   "mcGain": [],
+   "mmLoad": null,
+   "mcLoadMin": 3,
+   "mcLoadMax": 40
+  },
+  "Marantz PH-1": {
+   "hasMC": true,
+   "mmGain": [],
+   "mcGain": [],
+   "mmLoad": 47000,
+   "mcLoadMin": 3,
+   "mcLoadMax": 1000
+  },
   "McIntosh MP1100": {
    "hasMC": true,
    "mmGain": [
