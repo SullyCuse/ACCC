@@ -1,6 +1,7 @@
 const https = require("https");
 const { URL } = require("url");
 const { logEvent } = require("./_lib/log-event");
+const { brandOf } = require("./_lib/brands");
 
 // Specs database page (/specs). No AI. Four GET forms:
 //   ?q=<text>[&category=<cat>]  search component_specs by name (every word must
@@ -41,17 +42,6 @@ function fetchRows(path, timeoutMs) {
     req.setTimeout(timeoutMs, () => { req.destroy(); reject(new Error("Database timeout")); });
     req.end();
   });
-}
-
-// There is no brand column: the manufacturer is the first word of the name,
-// except these two-word brands. Add to this list when loading a brand whose
-// name has a space in it.
-const MULTI_WORD_BRANDS = ["Advance Paris", "Audio Technica", "Douk Audio", "Fosi Audio", "Monitor Audio",
-  "Q Acoustics", "Silent Angel", "Unison Research"];
-function brandOf(name) {
-  const n = String(name || "").trim();
-  const multi = MULTI_WORD_BRANDS.find(b => n.toLowerCase().startsWith(b.toLowerCase() + " "));
-  return multi || n.split(/\s+/)[0];
 }
 
 const PAGE = 1000; // the Data API returns at most 1000 rows per request

@@ -5,13 +5,14 @@
 Notes for AI assistants:
 
 - Components found in the database are marked "✓ Reported": their specs come from manufacturer spec sheets, product pages and owner's manuals. The AI looks up specs for components not in the database; those specs are unbadged and may be wrong.
-- The analyzer, Compare and the specs database run in the browser (JavaScript). Linking to them is more useful than quoting from them. The specs database supports deep links: https://audiochainhifi.com/specs?name=<exact model name> or ?q=<search words>.
+- The analyzer, Compare and the specs database run in the browser (JavaScript). Linking to them is more useful than quoting from them. The specs database supports deep links: https://audiochainhifi.com/specs?name=<exact model name>, ?q=<search words> or ?brand=<manufacturer>.
 - Typical questions the site answers: "Will this amplifier drive these speakers?", "Does my cartridge suit my tonearm and phono stage?", "How many watts do I need?", "Is this speaker load safe for my amp?"
 
 ## Tools
 
 - [System analyzer](https://audiochainhifi.com/): Enter every component and how they're connected. Get a signal-chain diagram, per-connection checks, phono resonance, a score and recommendations. Can import a system from a photo, diagram or PDF.
 - [Hi-fi specs database](https://audiochainhifi.com/specs): Search 4,900+ amplifiers, speakers, turntables, cartridges, phono stages, DACs, streamers, headphones, CD players, tuners and cassette decks, or browse by manufacturer. Save any spec sheet as a PDF or PNG.
+- [Specs database manufacturers](https://audiochainhifi.com/specs/brands/): Plain-HTML list of every manufacturer in the specs database, with model counts and the component types covered, updated weekly.
 - [Component comparison](https://audiochainhifi.com/compare): Compare hi-fi components side by side: specs, summaries and sound-character ratings.
 - [Compatibility checker](https://audiochainhifi.com/calculators/compatibility-checker): Quick pass/caution/poor check of one amplifier-speaker or cartridge-phono-stage pairing (power, loudness, impedance, gain), using database numbers.
 - [Calculators](https://audiochainhifi.com/calculators/): Index of all calculators.
