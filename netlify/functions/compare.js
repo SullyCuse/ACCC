@@ -19,9 +19,9 @@
  */
 
 const https = require("https");
-const { URL } = require("url");
 const { logEvent } = require("./_lib/log-event");
 const { brandOf } = require("./_lib/brands");
+const { getCorrections, loadRows } = require("./_lib/spec-db");
 const brandCache = new WeakMap();
 function brandNames(corrections, normalize) {
   let set = brandCache.get(corrections);
@@ -39,84 +39,6 @@ function brandNames(corrections, normalize) {
 
 const MODEL      = "claude-sonnet-5-5";
 const MAX_TOKENS = 2000;
-
-/* ─── Central verified-spec DB (shared with analyze-specs.js) ─── */
-// Module-level cache — persists across warm Lambda invocations (~5 min TTL)
-let _cache = null;
-let _cacheAt = 0;
-let _sources = {};   // DB row name -> source_url, refreshed with _cache
-const CACHE_TTL = 5 * 60 * 1000;
-
-// Page through component_specs: the Data API caps every response at the
-// project's "Max rows" setting (1000), and past that rows would silently
-// drop out of matching. count=exact puts the table total in Content-Range,
-// so paging stops on the real row count whatever the cap is set to.
-const SPEC_PAGE = 1000;
-
-function fetchSpecsPage(offset, timeoutMs) {
-  return new Promise((resolve) => {
-    const { hostname, pathname, search } = new URL(
-      `${process.env.SUPABASE_URL}/rest/v1/component_specs?select=name,specs,source_url&order=name&limit=${SPEC_PAGE}&offset=${offset}`
-    );
-    const req = https.request({
-      hostname, path: pathname + search, method: "GET",
-      headers: {
-        "apikey": process.env.SUPABASE_ANON_KEY,
-        "Authorization": `Bearer ${process.env.SUPABASE_ANON_KEY}`,
-        "Prefer": "count=exact"
-      }
-    }, res => {
-      let d = "";
-      res.setEncoding("utf8");
-      res.on("data", c => d += c);
-      res.on("end", () => {
-        try {
-          const rows = JSON.parse(d);
-          const total = parseInt(String(res.headers["content-range"] || "").split("/")[1], 10);
-          if (Array.isArray(rows) && Number.isFinite(total)) return resolve({ rows, total });
-        } catch {}
-        resolve(null);
-      });
-    });
-    req.on("error", () => resolve(null));
-    req.setTimeout(timeoutMs, () => { req.destroy(); resolve(null); });
-    req.end();
-  });
-}
-
-// One timeout budget covers all pages, so the retry logic in getCorrections()
-// keeps its worst case. The first page gives the row count; the rest are
-// fetched in parallel so the cold-start wait stays near one page as the
-// catalog grows.
-async function fetchSpecs(timeoutMs) {
-  const deadline = Date.now() + timeoutMs;
-  const first = await fetchSpecsPage(0, timeoutMs);
-  if (!first) return { map: null, ok: false };
-  const rows = [...first.rows];
-  if (first.rows.length > 0 && rows.length < first.total) {
-    const left = deadline - Date.now();
-    if (left <= 0) return { map: null, ok: false };
-    const offsets = [];
-    for (let o = first.rows.length; o < first.total; o += first.rows.length) offsets.push(o);
-    const pages = await Promise.all(offsets.map(o => fetchSpecsPage(o, left)));
-    if (pages.some(p => !p)) return { map: null, ok: false };
-    for (const p of pages) rows.push(...p.rows);
-  }
-  // Product-page URLs ride alongside; the client turns affiliate retailers'
-  // pages into "Buy at" links.
-  _sources = Object.fromEntries(rows.filter(r => r.source_url).map(r => [r.name, r.source_url]));
-  return { map: Object.fromEntries(rows.map(r => [r.name, r.specs])), ok: true };
-}
-
-async function getCorrections() {
-  if (_cache && Date.now() - _cacheAt < CACHE_TTL) return _cache;
-  const t0 = Date.now();
-  let res = await fetchSpecs(3500);
-  if (!res.ok && Date.now() - t0 < 1500) res = await fetchSpecs(2500);
-  if (res.ok) { _cache = res.map; _cacheAt = Date.now(); return _cache; }
-  if (_cache) return _cache;
-  return {};
-}
 
 /* ─── Fuzzy match (same algorithm as analyze-specs.js) ─────────── */
 function levenshtein(a, b) {
@@ -262,15 +184,19 @@ exports.handler = async (event) => {
   category = category.trim().replace(/[`\\]/g, '');
 
   try {
-    const corrections = await getCorrections();
-    const match = findCorrection(name, corrections);
+    const { corrections } = await getCorrections();
+    // Match on names, then fetch the matched row's specs.
+    const hit = findCorrection(name, corrections);
+    const rows = hit && await loadRows([hit.name]);
+    const row = rows && rows.get(hit.name);
+    const match = row ? { name: hit.name, specs: row.specs } : null;
     const parsed = await callClaude(buildSpecPrompt(name, category, match), MAX_TOKENS, apiKey);
     parsed.verified = !!match;   // flag so the UI can badge verified components
     // Name the DB row when it differs from what was typed, so a variant match
     // ("Fosi V3" -> "Fosi Audio V3") is visible to the user.
     const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
     if (match && norm(match.name) !== norm(name)) parsed.verifiedName = match.name;
-    if (match && _sources[match.name]) parsed.sourceUrl = _sources[match.name];
+    if (match && row.source_url) parsed.sourceUrl = row.source_url;
     await logEvent(event, 'compare', [{ name, category, verified: !!match, db_name: match ? match.name : null }], null, visit);
     return { statusCode: 200, headers: CORS, body: JSON.stringify(parsed) };
   } catch (err) {
