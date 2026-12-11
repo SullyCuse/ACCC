@@ -49,6 +49,70 @@
    "power4": 110
   },
   "Advance Paris X-P700": null,
+  "AIYIMA A01": {
+   "power8": null,
+   "power4": 100
+  },
+  "AIYIMA A01 Pro": {
+   "power8": null,
+   "power4": 100
+  },
+  "AIYIMA A03": {
+   "power8": null,
+   "power4": 50
+  },
+  "AIYIMA A07 MAX": {
+   "power8": 185,
+   "power4": 250
+  },
+  "AIYIMA A07 Premium": {
+   "power8": 180,
+   "power4": 250
+  },
+  "AIYIMA A07 Pro": {
+   "power8": 180,
+   "power4": 250
+  },
+  "AIYIMA A1001": null,
+  "AIYIMA A20": {
+   "power8": null,
+   "power4": 250
+  },
+  "AIYIMA A3001": {
+   "power8": null,
+   "power4": 300
+  },
+  "AIYIMA A70": {
+   "power8": 105,
+   "power4": 185
+  },
+  "AIYIMA A80": {
+   "power8": null,
+   "power4": 300
+  },
+  "AIYIMA B01": {
+   "power8": null,
+   "power4": 50
+  },
+  "AIYIMA B07 Pro": {
+   "power8": 110,
+   "power4": 200
+  },
+  "AIYIMA D03": {
+   "power8": null,
+   "power4": 150
+  },
+  "AIYIMA H4": null,
+  "AIYIMA T1 Pro": null,
+  "AIYIMA T20": null,
+  "AIYIMA T9": {
+   "power8": null,
+   "power4": 100
+  },
+  "AIYIMA T9 Pro": {
+   "power8": null,
+   "power4": 100
+  },
   "Ampapa D1": {
    "power8": null,
    "power4": 300
@@ -5475,6 +5539,22 @@
   "Vincent SV-737MK": {
    "power8": 180,
    "power4": 300
+  },
+  "WiiM Amp": {
+   "power8": 60,
+   "power4": 120
+  },
+  "WiiM Amp Pro": {
+   "power8": 60,
+   "power4": 120
+  },
+  "WiiM Amp Ultra": {
+   "power8": 100,
+   "power4": 200
+  },
+  "WiiM Vibelink Amp": {
+   "power8": 100,
+   "power4": null
   },
   "Yamaha A-S1000": null,
   "Yamaha A-S1100": null,
@@ -16154,6 +16234,11 @@
    "recMin": 25,
    "recMax": 200
   },
+  "WiiM Bar": null,
+  "WiiM Edition A10 MKII": null,
+  "WiiM Edition C10 MKII": null,
+  "WiiM Sound": null,
+  "WiiM Sound Lite": null,
   "Yamaha NS-2000A": {
    "sensitivity": 88,
    "nominal": 6,
@@ -17528,6 +17613,22 @@
   "Technics SH-90S": null
  },
  "phono": {
+  "AIYIMA T3": {
+   "hasMC": false,
+   "mmGain": [],
+   "mcGain": [],
+   "mmLoad": null,
+   "mcLoadMin": null,
+   "mcLoadMax": null
+  },
+  "AIYIMA T3 Pro": {
+   "hasMC": true,
+   "mmGain": [],
+   "mcGain": [],
+   "mmLoad": null,
+   "mcLoadMin": null,
+   "mcLoadMax": null
+  },
   "Ampapa A1": {
    "hasMC": false,
    "mmGain": [],
