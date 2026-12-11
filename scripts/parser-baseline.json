@@ -1,5 +1,14 @@
 {
  "amp": {
+  "Acoustic Research AR Amplifier": {
+   "power8": 50,
+   "power4": 60
+  },
+  "Acoustic Research Limited Model 2": null,
+  "Acoustic Research Limited Model 200": {
+   "power8": 200,
+   "power4": 350
+  },
   "Advance Paris A-i130 Nova": {
    "power8": 125,
    "power4": 186
@@ -567,6 +576,27 @@
   "Cambridge Audio MXW70": {
    "power8": 70,
    "power4": 125
+  },
+  "Carver C-1": null,
+  "Carver M-200t": {
+   "power8": 110,
+   "power4": null
+  },
+  "Carver M-4.0t": {
+   "power8": 375,
+   "power4": 550
+  },
+  "Cyrus 1": {
+   "power8": 30,
+   "power4": 40
+  },
+  "Cyrus 2": {
+   "power8": 60,
+   "power4": 80
+  },
+  "Cyrus III": {
+   "power8": 50,
+   "power4": 70
   },
   "Denafrips Apollo 12th": {
    "power8": 250,
@@ -2477,6 +2507,11 @@
   "McIntosh Stereotech 1200": {
    "power8": 50,
    "power4": null
+  },
+  "Mission 776": null,
+  "Mission 777": {
+   "power8": 100,
+   "power4": 175
   },
   "Monitor Audio IA125-4": {
    "power8": 125,
@@ -6988,6 +7023,321 @@
   }
  },
  "speaker": {
+  "Acoustic Research 206HO": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Acoustic Research 266HO": {
+   "sensitivity": 93,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Acoustic Research 310HO": {
+   "sensitivity": 95,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Acoustic Research 312HO": {
+   "sensitivity": 97,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Acoustic Research AR-10π": {
+   "sensitivity": 86,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Acoustic Research AR-11": {
+   "sensitivity": 86,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Acoustic Research AR-12": {
+   "sensitivity": 86,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Acoustic Research AR-14": {
+   "sensitivity": 86,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Acoustic Research AR-17": {
+   "sensitivity": 86,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Acoustic Research AR-18": {
+   "sensitivity": 86,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Acoustic Research AR-218V": {
+   "sensitivity": 86,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Acoustic Research AR-25": {
+   "sensitivity": 86,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Acoustic Research AR-2ax": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": null
+  },
+  "Acoustic Research AR-303A": {
+   "sensitivity": 85,
+   "nominal": 6.5,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Acoustic Research AR-338": {
+   "sensitivity": 86,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Acoustic Research AR-3a": {
+   "sensitivity": null,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 25,
+   "recMax": null
+  },
+  "Acoustic Research AR-3a (1989)": {
+   "sensitivity": null,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 25,
+   "recMax": null
+  },
+  "Acoustic Research AR-4x": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Acoustic Research AR-4xa": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Acoustic Research AR-5": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": null
+  },
+  "Acoustic Research AR-6": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": null
+  },
+  "Acoustic Research AR-7": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": null
+  },
+  "Acoustic Research AR-8": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Acoustic Research AR-9": {
+   "sensitivity": 87,
+   "nominal": 4,
+   "minimum": 3.2,
+   "recMin": null,
+   "recMax": null
+  },
+  "Acoustic Research AR-90": {
+   "sensitivity": 87,
+   "nominal": 4,
+   "minimum": 3.2,
+   "recMin": null,
+   "recMax": null
+  },
+  "Acoustic Research AR-91": {
+   "sensitivity": 87,
+   "nominal": 4,
+   "minimum": 3.2,
+   "recMin": null,
+   "recMax": null
+  },
+  "Acoustic Research AR-92": {
+   "sensitivity": 87,
+   "nominal": 4,
+   "minimum": 3.2,
+   "recMin": null,
+   "recMax": null
+  },
+  "Acoustic Research AR-93": {
+   "sensitivity": 87,
+   "nominal": 6,
+   "minimum": 4.5,
+   "recMin": null,
+   "recMax": null
+  },
+  "Acoustic Research AR-94": {
+   "sensitivity": 87,
+   "nominal": 6,
+   "minimum": 5,
+   "recMin": null,
+   "recMax": null
+  },
+  "Acoustic Research AR-LST": {
+   "sensitivity": null,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Acoustic Research AR1": {
+   "sensitivity": 95,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Acoustic Research AR11 (2000)": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Acoustic Research AR17 (2000)": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Acoustic Research AR2C": {
+   "sensitivity": 94,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Acoustic Research AR4C": {
+   "sensitivity": 93,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Acoustic Research AR7 (2000)": {
+   "sensitivity": 94,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Acoustic Research AR9 (2000)": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Acoustic Research CS25HO": {
+   "sensitivity": 94,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Acoustic Research Edge": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Acoustic Research Edge Sequel": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Acoustic Research HC2": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Acoustic Research Limited Model 3": {
+   "sensitivity": 88,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Acoustic Research S20": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Acoustic Research S30": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Acoustic Research SC1": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
   "Arcam Muso 2": {
    "sensitivity": 83,
    "nominal": 4,
@@ -9512,6 +9862,645 @@
   },
   "Fosi Audio SP601": {
    "sensitivity": 86,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Infinity 2000 II": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Infinity Center Channel": {
+   "sensitivity": 96,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Infinity Delta 30": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 100
+  },
+  "Infinity Delta 50": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 25,
+   "recMax": 150
+  },
+  "Infinity Delta 70": {
+   "sensitivity": 91,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 25,
+   "recMax": 250
+  },
+  "Infinity Delta Center": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 100
+  },
+  "Infinity Entra Center": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 125
+  },
+  "Infinity Entra One": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 125
+  },
+  "Infinity Infinitesimal": null,
+  "Infinity Infinitesimal-IV": {
+   "sensitivity": 90,
+   "nominal": null,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Infinity IRS": null,
+  "Infinity IRS Beta": {
+   "sensitivity": null,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Infinity IRS Delta": {
+   "sensitivity": null,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Infinity IRS Epsilon": {
+   "sensitivity": 87,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 150,
+   "recMax": 500
+  },
+  "Infinity IRS Gamma": {
+   "sensitivity": null,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Infinity IRS Omega": {
+   "sensitivity": 85,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 100,
+   "recMax": 500
+  },
+  "Infinity IRS Sigma": {
+   "sensitivity": 87,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 100,
+   "recMax": 500
+  },
+  "Infinity IRS-V": {
+   "sensitivity": null,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Infinity Kappa 100": {
+   "sensitivity": 89,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 400
+  },
+  "Infinity Kappa 200": {
+   "sensitivity": null,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 35,
+   "recMax": 100
+  },
+  "Infinity Kappa 400": {
+   "sensitivity": null,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 35,
+   "recMax": 150
+  },
+  "Infinity Kappa 6.1i": {
+   "sensitivity": 89,
+   "nominal": null,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Infinity Kappa 6.2i": {
+   "sensitivity": 89,
+   "nominal": null,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Infinity Kappa 600": {
+   "sensitivity": null,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 35,
+   "recMax": 200
+  },
+  "Infinity Kappa 7.1i": {
+   "sensitivity": 89,
+   "nominal": null,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Infinity Kappa 7.2i": {
+   "sensitivity": 89,
+   "nominal": null,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Infinity Kappa 70": {
+   "sensitivity": 88,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 200
+  },
+  "Infinity Kappa 8.1i": {
+   "sensitivity": 89,
+   "nominal": null,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Infinity Kappa 8.2i": {
+   "sensitivity": 89,
+   "nominal": null,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Infinity Kappa 80": {
+   "sensitivity": 89,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 25,
+   "recMax": 250
+  },
+  "Infinity Kappa 9.2i": {
+   "sensitivity": 89,
+   "nominal": null,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Infinity Kappa 90": {
+   "sensitivity": 89,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 300
+  },
+  "Infinity Kappa Center": {
+   "sensitivity": null,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 35,
+   "recMax": 100
+  },
+  "Infinity Kappa Center-B": {
+   "sensitivity": 88,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 150
+  },
+  "Infinity Kappa Center-R": {
+   "sensitivity": 88,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 100
+  },
+  "Infinity Kappa Rear": {
+   "sensitivity": 88,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 100
+  },
+  "Infinity Kappa Video": {
+   "sensitivity": 89,
+   "nominal": null,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Infinity Modulus": {
+   "sensitivity": 84,
+   "nominal": null,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Infinity Monitor II": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Infinity Prelude": {
+   "sensitivity": 96,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Infinity Quadrapole": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Infinity Reference 10": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Infinity Reference 100i": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 50
+  },
+  "Infinity Reference 100mkII": {
+   "sensitivity": 87,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 100
+  },
+  "Infinity Reference 10E": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Infinity Reference 11i": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 75
+  },
+  "Infinity Reference 11mkII": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 75
+  },
+  "Infinity Reference 1i": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 50
+  },
+  "Infinity Reference 1mkII": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 60
+  },
+  "Infinity Reference 2000.1": {
+   "sensitivity": 88,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 100
+  },
+  "Infinity Reference 2000.2": {
+   "sensitivity": 89,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 100
+  },
+  "Infinity Reference 2000.3": {
+   "sensitivity": 89,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 125
+  },
+  "Infinity Reference 2000.4": {
+   "sensitivity": 89,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 150
+  },
+  "Infinity Reference 2000.5": {
+   "sensitivity": 90,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 175
+  },
+  "Infinity Reference 2000.6": {
+   "sensitivity": 92,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 200
+  },
+  "Infinity Reference 200mkII": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 60
+  },
+  "Infinity Reference 21": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Infinity Reference 21i": {
+   "sensitivity": 91,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 100
+  },
+  "Infinity Reference 31i": {
+   "sensitivity": 91,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 100
+  },
+  "Infinity Reference 31mkII": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 75
+  },
+  "Infinity Reference 41i": {
+   "sensitivity": 92,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 125
+  },
+  "Infinity Reference 41mkII": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 125
+  },
+  "Infinity Reference 50": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Infinity Reference 51i": {
+   "sensitivity": 92,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 25,
+   "recMax": 150
+  },
+  "Infinity Reference 51mkII": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 150
+  },
+  "Infinity Reference 60": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Infinity Reference 61i": {
+   "sensitivity": 92,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 35,
+   "recMax": 200
+  },
+  "Infinity Reference 61mkII": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 175
+  },
+  "Infinity Reference 81mkII": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 150
+  },
+  "Infinity Reference E-L": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Infinity Reference One": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Infinity Reference Standard 1.5": {
+   "sensitivity": null,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Infinity Reference Standard 2.5": {
+   "sensitivity": null,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Infinity Reference Standard 4.5": {
+   "sensitivity": null,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Infinity Reference Standard IIa": {
+   "sensitivity": 87,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Infinity Renaissance 80": {
+   "sensitivity": 87,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Infinity Renaissance 90": {
+   "sensitivity": 87,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Infinity RS-1 (Reference Standard I)": {
+   "sensitivity": null,
+   "nominal": 3,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Infinity RS-1001": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 8,
+   "recMax": 50
+  },
+  "Infinity RS-2 (Reference Standard II)": {
+   "sensitivity": 87,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Infinity RS-2000": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 75
+  },
+  "Infinity RS-2001": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 75
+  },
+  "Infinity RS-4001": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 25,
+   "recMax": 125
+  },
+  "Infinity RS-5 Kappa": {
+   "sensitivity": 87,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 100
+  },
+  "Infinity RS-5001": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 25,
+   "recMax": 125
+  },
+  "Infinity RS-6 Kappa": {
+   "sensitivity": 88,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 150
+  },
+  "Infinity RS-6001": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 35,
+   "recMax": 200
+  },
+  "Infinity RS-7 Kappa": {
+   "sensitivity": 88,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 40,
+   "recMax": 200
+  },
+  "Infinity RS-8 Kappa": {
+   "sensitivity": 89,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 250
+  },
+  "Infinity RS-9 Kappa": {
+   "sensitivity": 89,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 60,
+   "recMax": 340
+  },
+  "Infinity RS-a": {
+   "sensitivity": 89,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Infinity RS-b": {
+   "sensitivity": 89,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Infinity RS-M": {
+   "sensitivity": 90,
    "nominal": 4,
    "minimum": null,
    "recMin": null,
@@ -13509,6 +14498,83 @@
    "minimum": null,
    "recMin": null,
    "recMax": null
+  },
+  "Mission 70": {
+   "sensitivity": 86,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 75
+  },
+  "Mission 707": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 100
+  },
+  "Mission 737": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 125
+  },
+  "Mission 737 Renaissance": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 120
+  },
+  "Mission 751": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Mission 752": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Mission 753": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Mission 761": {
+   "sensitivity": 87,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Mission 770 Freedom": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 150
+  },
+  "Mission 770S": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 150
+  },
+  "Mission 780 Argonaut": {
+   "sensitivity": 95,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 200
   },
   "Monitor Audio Bronze 300 7G": {
    "sensitivity": 88,
@@ -19777,6 +20843,36 @@
    "outputMv": 5,
    "internalOhms": null,
    "loadOhms": 3300
+  },
+  "Mission 773 Rose": {
+   "type": "MC",
+   "outputMv": 0.2,
+   "internalOhms": null,
+   "loadOhms": 100
+  },
+  "Mission 773HC": {
+   "type": "MC",
+   "outputMv": 1.7,
+   "internalOhms": null,
+   "loadOhms": 47000
+  },
+  "Mission 773LC": {
+   "type": "MC",
+   "outputMv": 0.2,
+   "internalOhms": null,
+   "loadOhms": 100
+  },
+  "Mission 773SM": {
+   "type": "MC",
+   "outputMv": 0.2,
+   "internalOhms": null,
+   "loadOhms": 100
+  },
+  "Mission Solitaire": {
+   "type": "MM",
+   "outputMv": 3,
+   "internalOhms": null,
+   "loadOhms": 47000
   },
   "Pioneer PC-1000II": {
    "type": "MM",
