@@ -4692,9 +4692,17 @@
    "power8": 20,
    "power4": 24
   },
+  "Pioneer SA-740": {
+   "power8": 40,
+   "power4": null
+  },
   "Pioneer SA-7400II": {
    "power8": 35,
    "power4": null
+  },
+  "Pioneer SA-7500": {
+   "power8": 40,
+   "power4": 45
   },
   "Pioneer SA-7600II": {
    "power8": 45,
@@ -4711,6 +4719,10 @@
   "Pioneer SA-810": {
    "power8": 40,
    "power4": 45
+  },
+  "Pioneer SA-8500": {
+   "power8": 60,
+   "power4": 75
   },
   "Pioneer SA-8800": {
    "power8": 40,
@@ -4787,6 +4799,10 @@
    "power4": 90
   },
   "Pioneer SX-100T": null,
+  "Pioneer SX-1250": {
+   "power8": 160,
+   "power4": 200
+  },
   "Pioneer SX-300": {
    "power8": 7,
    "power4": 7
@@ -4810,6 +4826,10 @@
    "power8": 20,
    "power4": 20
   },
+  "Pioneer SX-580": {
+   "power8": 20,
+   "power4": 25
+  },
   "Pioneer SX-60T": null,
   "Pioneer SX-616": {
    "power8": 20,
@@ -4819,6 +4839,10 @@
   "Pioneer SX-717": {
    "power8": 37,
    "power4": 50
+  },
+  "Pioneer SX-737": {
+   "power8": 35,
+   "power4": 40
   },
   "Pioneer SX-757": {
    "power8": 50,
@@ -6947,6 +6971,14 @@
    "power4": null
   },
   "Technics SU-V460": null,
+  "Technics SU-V470": {
+   "power8": 45,
+   "power4": 75
+  },
+  "Technics SU-V4X": {
+   "power8": 65,
+   "power4": 65
+  },
   "Technics SU-V5": {
    "power8": 60,
    "power4": null
@@ -6996,6 +7028,10 @@
   "Technics SU-V90D": null,
   "Technics SU-VX500": null,
   "Technics SU-VX800": null,
+  "Technics SU-VZ220": {
+   "power8": 30,
+   "power4": 45
+  },
   "Technics SU-Z35": {
    "power8": 40,
    "power4": null
@@ -17488,6 +17524,13 @@
    "recMin": null,
    "recMax": null
   },
+  "Pioneer CS-88A": {
+   "sensitivity": 97,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
   "Pioneer CS-8E": {
    "sensitivity": 99,
    "nominal": 16,
@@ -17529,6 +17572,13 @@
    "minimum": null,
    "recMin": 800,
    "recMax": 1000
+  },
+  "Pioneer CS-99A": {
+   "sensitivity": 97,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
   },
   "Pioneer CS-A23": {
    "sensitivity": 98,
