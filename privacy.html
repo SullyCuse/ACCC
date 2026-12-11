@@ -89,9 +89,14 @@ a:hover{text-decoration:underline;}
 .footer-links{display:flex;gap:20px;}
 .footer-links a{font-size:13px;color:rgba(255,255,255,.35);text-decoration:none;transition:color .15s;}
 .footer-links a:hover{color:rgba(255,255,255,.7);}
-.footer-nav-row{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:20px;}
-.footer-nav-row a{font-size:14px;color:rgba(255,255,255,.55);text-decoration:none;font-weight:500;transition:color .15s;}
-.footer-nav-row a:hover{color:#fff;}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+@media(max-width:768px){.footer-grid{grid-template-columns:1fr 1fr;}}
+.footer-logo{font-size:17px;font-weight:700;color:#fff;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.footer-brand p{font-size:13px;color:rgba(255,255,255,.5);line-height:1.7;max-width:240px;}
+.footer-col h4{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:14px;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.footer-col ul li a{font-size:14px;color:rgba(255,255,255,.65);text-decoration:none;transition:color .15s;}
+.footer-col ul li a:hover{color:#fff;}
 
 .cookie-banner{position:fixed;bottom:0;left:0;right:0;background:var(--dark-2);border-top:1px solid rgba(255,255,255,.1);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;z-index:9999;flex-wrap:wrap;}
 .cookie-text{font-size:13px;color:rgba(255,255,255,.75);line-height:1.6;flex:1;}
@@ -266,15 +271,17 @@ a:hover{text-decoration:underline;}
 
 <footer class="footer">
   <div class="container">
-    <div class="footer-nav-row">
-      <a href="/">Analyzer</a>
-      <a href="/calculators/">Calculators</a>
-      <a href="/compare">Compare</a><a href="/about">About</a>
-      <a href="/privacy">Privacy Policy</a><a href="/contact">Contact</a>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo"><svg width="28" height="28" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="17" fill="#1e3a8a"/><circle cx="18" cy="18" r="3" fill="#fff"/><circle cx="18" cy="18" r="1.8" fill="#2563eb"/></svg><span style="font-weight:900;color:#fff;">Audio</span><span style="font-weight:900;color:#60a5fa;">Chain</span><span style="font-weight:900;color:#fff;">HiFi</span></div>
+        <p>Free hi-fi compatibility tools, a specs database of thousands of components, and plain-English guides.</p>
+      </div>
+      <div class="footer-col"><h4>Tools</h4><ul><li><a href="/#analyzer">System Analyzer</a></li><li><a href="/compare">Compare</a></li><li><a href="/calculators/compatibility-checker">Compatibility Checker</a></li><li><a href="/calculators/">Calculators</a></li><li><a href="/specs">Specs Database</a></li></ul></div>
+      <div class="footer-col"><h4>Learn</h4><ul><li><a href="/guides/">All Guides</a></li><li><a href="/guides/first-hifi-system">Beginner&rsquo;s Guide</a></li><li><a href="/glossary">Glossary</a></li><li><a href="/specs/brands/">Manufacturers</a></li></ul></div>
+      <div class="footer-col"><h4>Site</h4><ul><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="/privacy">Privacy Policy</a></li></ul></div>
     </div>
     <div class="footer-bottom">
-      <p class="footer-copy">© 2026 AudioChainHiFi.com · All rights reserved · Written by an enthusiast, not a professional audio engineer &middot; Some links are affiliate links, and we may earn a commission from purchases made through them</p>
-      <div class="footer-links"><a href="/privacy">Privacy</a><a href="/contact">Contact</a></div>
+      <p class="footer-copy">&copy; 2026 AudioChainHiFi.com &middot; All rights reserved &middot; Written by an enthusiast, not a professional audio engineer &middot; Some links are affiliate links, and we may earn a commission from purchases made through them</p>
     </div>
   </div>
 </footer>
