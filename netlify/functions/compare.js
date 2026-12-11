@@ -62,6 +62,9 @@ function findCorrection(name, corrections) {
   name = name.replace(/^\s*(?:b\s*&\s*w|b\s+and\s+w|bw|bowers\s*(?:&|and)?\s*wilkins)(?=[\s-]|$)/i, 'Bowers & Wilkins');
   name = name.replace(/^\s*arc(?=[\s-]|$)/i, 'Audio Research');
   if (/^\s*audio\s*research(?![a-z])/i.test(name)) name = name.replace(/(^|[^a-z])ref(?![a-z])\.?\s*/gi, '$1Reference ');
+  if (/^\s*vandersteen(?![a-z])/i.test(name)) name = name.replace(/(^|\s)model\s+(?=\d+[a-z])/i, '$1').replace(/(?<![a-z])sig(?:nature)?\s*(?:3|iii)(?![a-z0-9])/i, 'Signature III').replace(/(?<![a-z])sig(?:nature)?\s*(?:2|ii)(?![a-z0-9])/i, 'Signature II').replace(/(?<![a-z0-9])2\s+(?=signature)/i, '2Ce ');
+  name = name.replace(/^(\s*onkyo\s+)icon\s+/i, '$1');
+  if (/^\s*klipsch(?![a-z])/i.test(name)) name = name.replace(/(?<![a-z])rp[\s-]*c(\d{3})/i, 'RP-$1C').replace(/(?<![a-z])rp[\s-]*(1[0246])sw(?![a-z])/i, (m, d) => 'RP-' + d + '00SW');
   const mk = s => s.replace(/(?<![a-z])(mk)[\s.\-]*(iv|iii|ii|i|[ⅰ-ⅳⅠ-Ⅳ])(?![a-z])/gi, (m, p, r) => p + ({ i: 1, ii: 2, iii: 3, iv: 4, 'ⅰ': 1, 'ⅱ': 2, 'ⅲ': 3, 'ⅳ': 4, 'Ⅰ': 1, 'Ⅱ': 2, 'Ⅲ': 3, 'Ⅳ': 4 })[/[a-z]/i.test(r) ? r.toLowerCase() : r]);
   const num = s => s.replace(/(^|[^a-z0-9])(?:n[°º]|№|no\.|no(?=\s)|#)\s*(?=\d)/gi, '$1N ');
   // "α" reads as "alpha" (Sansui AU-α607 = "AU-alpha607"); dropping it made
@@ -137,6 +140,15 @@ function findCorrection(name, corrections) {
     const maxDist = Math.min(2, Math.floor(n.length / 6) + 1);
     if (best && !tie && bestDist <= maxDist) key = best;
   }
+  if (!key) {
+    const desc = /\s+(?:integrated\s+|power\s+|stereo\s+)?(?:pre-?\s*amp(?:lifier)?|amp(?:lifier)?|receiver|speakers?|subwoofer|turntable)\s*$/i;
+    const bare = name.replace(desc, '');
+    if (bare !== name && /\d/.test(bare)) {
+      const r = findCorrection(bare, corrections);
+      if (r && !desc.test(r.name)) return r;
+    }
+  }
+
   return key ? { name: key, specs: corrections[key] } : null;
 }
 
