@@ -95,7 +95,9 @@ a:hover{color:var(--blue-dk);}
 .result-note{font-size:13px;color:var(--text-2);padding:8px 2px;line-height:1.6;}
 .ai-ask{margin-top:10px;}
 .sheet-actions[hidden]{display:none;}
-.browse-row{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px;margin-top:12px;}
+.browse-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;margin-top:12px;}
+.browse-all{font-size:14px;font-weight:600;color:var(--blue);text-decoration:none;white-space:nowrap;}
+.browse-all:hover{text-decoration:underline;}
 .browse-row label{font-size:14px;font-weight:600;color:var(--text-2);}
 @media(max-width:560px){.browse-row{grid-template-columns:1fr;gap:6px;}}
 .results.browse{max-height:460px;overflow-y:auto;padding-right:4px;}
@@ -228,6 +230,7 @@ a:hover{color:var(--blue-dk);}
       <select class="sel-input" id="brand">
         <option value="">Choose a manufacturer&hellip;</option>
       </select>
+      <a class="browse-all" href="/specs/brands/">Browse all manufacturers &rarr;</a>
     </div>
     <p class="search-help">Every word you type must appear in the name. Pick a manufacturer to list all of its models, then click one to see its specs. Or see <a href="/specs/brands/">every manufacturer at a glance</a>. Only components in our database are listed, and their specs come from the manufacturer.</p>
     <div class="results" id="results" hidden aria-live="polite"></div>
