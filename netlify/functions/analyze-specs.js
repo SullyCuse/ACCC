@@ -160,6 +160,25 @@ function findCorrection(name, corrections) {
   const np = plusNorm(name);
   let key = Object.keys(corrections).find(k => plusNorm(k) === np);
 
+  // 1b. A typed "+" names the plus model: match whole words with "+" kept as
+  //     part of its token, so "Emotiva A2+" binds to "Emotiva BasX A2+" before
+  //     step 2 can read "a2" as the start of "A2mini". Fewest extra words wins;
+  //     a tie falls through.
+  if (!key && name.includes('+')) {
+    const plusTokens = s => tokenize(s.replace(/\+/g, 'plus'));
+    const want = plusTokens(name);
+    let best = null, bestExtra = Infinity, tie = false;
+    for (const k of Object.keys(corrections)) {
+      if (!k.includes('+')) continue;
+      const have = plusTokens(k);
+      if (digits(normalize(k)) !== nd || !want.every(t => have.includes(t))) continue;
+      const extra = have.length - want.length;
+      if (extra < bestExtra) { bestExtra = extra; best = k; tie = false; }
+      else if (extra === bestExtra) tie = true;
+    }
+    if (best && !tie) key = best;
+  }
+
   // 2. Substring match (handles "Parasound 275" vs "Parasound 275 v1").
   //    Prefer the closest length, so "KEF LS50" binds to "KEF LS50 Meta" rather
   //    than "KEF LS50 Wireless II". Whole-word matches outrank partial ones, so
