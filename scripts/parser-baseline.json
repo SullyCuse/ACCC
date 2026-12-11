@@ -468,6 +468,106 @@
    "power8": 50,
    "power4": 75
   },
+  "Bryston 14B Cubed": {
+   "power8": 600,
+   "power4": 900
+  },
+  "Bryston 14B Cubed 2.0": {
+   "power8": 600,
+   "power4": 900
+  },
+  "Bryston 2.5B Cubed": {
+   "power8": 135,
+   "power4": 180
+  },
+  "Bryston 21B Cubed": {
+   "power8": 600,
+   "power4": 900
+  },
+  "Bryston 28B Cubed": {
+   "power8": 1000,
+   "power4": 1800
+  },
+  "Bryston 28B Cubed 2.0": {
+   "power8": 1000,
+   "power4": 1800
+  },
+  "Bryston 2B-LP Pro": {
+   "power8": 60,
+   "power4": 100
+  },
+  "Bryston 3B Cubed": {
+   "power8": 200,
+   "power4": 300
+  },
+  "Bryston 3B Cubed 2.0": {
+   "power8": 200,
+   "power4": 300
+  },
+  "Bryston 4B Cubed": {
+   "power8": 300,
+   "power4": 500
+  },
+  "Bryston 4B Cubed 2.0": {
+   "power8": 300,
+   "power4": 500
+  },
+  "Bryston 6B SST2": {
+   "power8": 300,
+   "power4": 500
+  },
+  "Bryston 7B Cubed": {
+   "power8": 600,
+   "power4": 900
+  },
+  "Bryston 7B Cubed 2.0": {
+   "power8": 600,
+   "power4": 900
+  },
+  "Bryston 875HT": {
+   "power8": 75,
+   "power4": 100
+  },
+  "Bryston 9B Cubed": {
+   "power8": 200,
+   "power4": 300
+  },
+  "Bryston 9B-THX": {
+   "power8": 120,
+   "power4": 200
+  },
+  "Bryston B135 Cubed": {
+   "power8": 135,
+   "power4": 180
+  },
+  "Bryston B60": {
+   "power8": 60,
+   "power4": 100
+  },
+  "Bryston BD-225 2.0": {
+   "power8": 225,
+   "power4": 450
+  },
+  "Bryston BD-225 2.0 Pro": {
+   "power8": 225,
+   "power4": 450
+  },
+  "Bryston BD-325 2.0": {
+   "power8": 325,
+   "power4": 650
+  },
+  "Bryston BD-325 2.0 Pro": {
+   "power8": 325,
+   "power4": 650
+  },
+  "Bryston BHA-1": null,
+  "Bryston Bi-200": null,
+  "Bryston BP-17 Cubed": null,
+  "Bryston BP-19": null,
+  "Bryston BP-20": null,
+  "Bryston BP-26": null,
+  "Bryston BP-6": null,
+  "Bryston SP-1": null,
   "Burson Funk": {
    "power8": 35,
    "power4": 45
@@ -982,6 +1082,15 @@
    "power4": 600
   },
   "Emotiva XSP-2": null,
+  "FiiO Air Amp": {
+   "power8": 90,
+   "power4": 120
+  },
+  "FiiO Class A": null,
+  "FiiO EA13": {
+   "power8": 18,
+   "power4": 18
+  },
   "Focal Astral 16": null,
   "Fosi Audio BT10A": null,
   "Fosi Audio BT20A": null,
@@ -3793,6 +3902,11 @@
   "Onkyo TX-SR608": {
    "power8": 100,
    "power4": null
+  },
+  "Paradigm SVX-1202": null,
+  "Paradigm X-500 V2": {
+   "power8": 130,
+   "power4": 250
   },
   "Parasound 2125 v.2": {
    "power8": 150,
@@ -6691,6 +6805,7 @@
    "power8": 60,
    "power4": null
   },
+  "Triangle AIO PRO A50": null,
   "Unison Research Absolute 845 SE": null,
   "Unison Research Performance": null,
   "Unison Research Performance Anniversary": null,
@@ -7419,6 +7534,489 @@
    "recMin": 10,
    "recMax": 125
   },
+  "Boston Acoustics A 225C": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 175
+  },
+  "Boston Acoustics A 23": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 150
+  },
+  "Boston Acoustics A 25": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 150
+  },
+  "Boston Acoustics A 250": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 175
+  },
+  "Boston Acoustics A 26": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 150
+  },
+  "Boston Acoustics A 360": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 200
+  },
+  "Boston Acoustics Bravo": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 125
+  },
+  "Boston Acoustics Bravo Center": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Boston Acoustics Bravo II": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 125
+  },
+  "Boston Acoustics BT1": {
+   "sensitivity": 93,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 220
+  },
+  "Boston Acoustics BT2": {
+   "sensitivity": 93,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 400
+  },
+  "Boston Acoustics CR2": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 100
+  },
+  "Boston Acoustics CR4": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 75
+  },
+  "Boston Acoustics CR5": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 75
+  },
+  "Boston Acoustics CR55": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 75
+  },
+  "Boston Acoustics CR6": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 100
+  },
+  "Boston Acoustics CR65": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 100
+  },
+  "Boston Acoustics CR7": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 100
+  },
+  "Boston Acoustics CR75": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 100
+  },
+  "Boston Acoustics CR8": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 125
+  },
+  "Boston Acoustics CR85": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 125
+  },
+  "Boston Acoustics CR9": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 150
+  },
+  "Boston Acoustics CR95": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 125
+  },
+  "Boston Acoustics CRC": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 100
+  },
+  "Boston Acoustics CS 23 II": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 150
+  },
+  "Boston Acoustics CS 25": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 150
+  },
+  "Boston Acoustics CS 26": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 150
+  },
+  "Boston Acoustics CS 26 II": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 150
+  },
+  "Boston Acoustics E-50": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 250
+  },
+  "Boston Acoustics E-70": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 300
+  },
+  "Boston Acoustics MCS-100": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 150
+  },
+  "Boston Acoustics MCS-130 LCR": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 150
+  },
+  "Boston Acoustics MCS-130 Surround": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 150
+  },
+  "Boston Acoustics Micro 80x II": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 100
+  },
+  "Boston Acoustics Micro 90c II": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 125
+  },
+  "Boston Acoustics Micro 90x II": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 125
+  },
+  "Boston Acoustics Micro100x": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 150
+  },
+  "Boston Acoustics Micro120x": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 100
+  },
+  "Boston Acoustics Micro130x": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 100
+  },
+  "Boston Acoustics Micro80c": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 100
+  },
+  "Boston Acoustics P400": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 125
+  },
+  "Boston Acoustics P430": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 125
+  },
+  "Boston Acoustics P442": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 150
+  },
+  "Boston Acoustics P450": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 150
+  },
+  "Boston Acoustics P460": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 200
+  },
+  "Boston Acoustics RS 223": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 150
+  },
+  "Boston Acoustics RS 230": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 150
+  },
+  "Boston Acoustics RS 244C": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 200
+  },
+  "Boston Acoustics RS 260": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 200
+  },
+  "Boston Acoustics RS 334": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 250
+  },
+  "Boston Acoustics SoundWare": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 100
+  },
+  "Boston Acoustics VR-M/EX": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 200
+  },
+  "Boston Acoustics VR-M50": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 150
+  },
+  "Boston Acoustics VR-M60": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 200
+  },
+  "Boston Acoustics VR-M80": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 25,
+   "recMax": 250
+  },
+  "Boston Acoustics VR-M90": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 25,
+   "recMax": 250
+  },
+  "Boston Acoustics VR-MC": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 150
+  },
+  "Boston Acoustics VR-MX": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 200
+  },
+  "Boston Acoustics VR910": {
+   "sensitivity": 89,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 150
+  },
+  "Boston Acoustics VR920": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 250
+  },
+  "Boston Acoustics VR940": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 125
+  },
+  "Boston Acoustics VR950": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 150
+  },
+  "Boston Acoustics VR965": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 200
+  },
+  "Boston Acoustics VR975": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 250
+  },
+  "Boston Acoustics VRS": {
+   "sensitivity": 85,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 100
+  },
+  "Boston Acoustics VRS Micro": {
+   "sensitivity": 86,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 100
+  },
+  "Boston Acoustics VS 240": {
+   "sensitivity": 86,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 100
+  },
+  "Boston Acoustics VS 260": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 250
+  },
+  "Boston Acoustics VS 325C": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 250
+  },
   "Bowers & Wilkins 603 S3": {
    "sensitivity": 90,
    "nominal": 8,
@@ -7963,6 +8561,113 @@
   },
   "Bowers & Wilkins Zeppelin": null,
   "Bowers & Wilkins Zeppelin Pro Edition": null,
+  "Bryston A1": {
+   "sensitivity": 88,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 100,
+   "recMax": 400
+  },
+  "Bryston A2": {
+   "sensitivity": 87,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 100,
+   "recMax": 400
+  },
+  "Bryston A3": {
+   "sensitivity": 86,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 100,
+   "recMax": 250
+  },
+  "Bryston AC-1": {
+   "sensitivity": 92,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 400
+  },
+  "Bryston AC-1 Micro": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 200
+  },
+  "Bryston AC-1 Mini": {
+   "sensitivity": 86,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 250
+  },
+  "Bryston BW2 Mini": null,
+  "Bryston Compact T-10": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 250
+  },
+  "Bryston Middle T": {
+   "sensitivity": 88,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 100,
+   "recMax": 250
+  },
+  "Bryston Mini A": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 175
+  },
+  "Bryston Mini A Wireless": null,
+  "Bryston Mini T": {
+   "sensitivity": 86,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 100,
+   "recMax": 250
+  },
+  "Bryston Mini T-10": {
+   "sensitivity": null,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 250
+  },
+  "Bryston Model T": {
+   "sensitivity": 89,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 100,
+   "recMax": 500
+  },
+  "Bryston TC-1": {
+   "sensitivity": 91,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 500
+  },
+  "Bryston TC-1 Mini": {
+   "sensitivity": 88,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 250
+  },
+  "Bryston Tiny T-10": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 250
+  },
   "Cambridge Audio C155": {
    "sensitivity": null,
    "nominal": 4,
@@ -9605,6 +10310,14 @@
    "nominal": 8,
    "minimum": null,
    "recMin": 100,
+   "recMax": null
+  },
+  "FiiO SA1": null,
+  "FiiO SP3": {
+   "sensitivity": 85,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
    "recMax": null
   },
   "Focal Aria Evo X Center": {
@@ -14825,6 +15538,608 @@
   },
   "Onkyo GX-10DB": null,
   "Onkyo GX-30ARC": null,
+  "Paradigm Atom Monitor v7": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 80
+  },
+  "Paradigm Cinema 200": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 150
+  },
+  "Paradigm Cinema 400": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 200
+  },
+  "Paradigm Decor 1C v2": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 130
+  },
+  "Paradigm Decor 1RS": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 130
+  },
+  "Paradigm Decor 1S v2": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 130
+  },
+  "Paradigm Decor 1SC v2": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 130
+  },
+  "Paradigm Decor 2S v2": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 130
+  },
+  "Paradigm Decor 2SC v2": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 130
+  },
+  "Paradigm Founder 100F": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 350
+  },
+  "Paradigm Founder 120H": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 400
+  },
+  "Paradigm Founder 40B": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 150
+  },
+  "Paradigm Founder 70LCR": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 220
+  },
+  "Paradigm Founder 80F": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 220
+  },
+  "Paradigm Founder 90C": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 260
+  },
+  "Paradigm Inspiration": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 180
+  },
+  "Paradigm Millenia 20": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 150
+  },
+  "Paradigm Millenia 200": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 150
+  },
+  "Paradigm Millenia 30": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 200
+  },
+  "Paradigm Millenia ADP": {
+   "sensitivity": 85,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 200
+  },
+  "Paradigm Millenia LP": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 130
+  },
+  "Paradigm Millenia LP 2": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 130
+  },
+  "Paradigm Millenia LP XL": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 130
+  },
+  "Paradigm MilleniaOne 1.0": {
+   "sensitivity": 86,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 100
+  },
+  "Paradigm Mini Monitor v7": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 100
+  },
+  "Paradigm Monitor 11 v7": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 250
+  },
+  "Paradigm Monitor 7 v7": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 180
+  },
+  "Paradigm Monitor 9 v7": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 200
+  },
+  "Paradigm Monitor Center 1 v7": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 125
+  },
+  "Paradigm Monitor Center 3 v7": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 175
+  },
+  "Paradigm Monitor SE 2000C": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 100
+  },
+  "Paradigm Monitor SE 3000F": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 130
+  },
+  "Paradigm Monitor SE 6000F": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 130
+  },
+  "Paradigm Monitor SE 8000F": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 150
+  },
+  "Paradigm Monitor SE Atom": {
+   "sensitivity": 86,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 100
+  },
+  "Paradigm Monitor Surround 1 v7": {
+   "sensitivity": 85,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 100
+  },
+  "Paradigm Monitor Surround 3 v7": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 175
+  },
+  "Paradigm Persona 3F": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 400
+  },
+  "Paradigm Persona 5F": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 500
+  },
+  "Paradigm Persona 7F": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 500
+  },
+  "Paradigm Persona 9H": {
+   "sensitivity": 93,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 500
+  },
+  "Paradigm Persona B": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 250
+  },
+  "Paradigm Persona C": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 500
+  },
+  "Paradigm Premier 100B": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 130
+  },
+  "Paradigm Premier 120B v2": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 130
+  },
+  "Paradigm Premier 200B": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 130
+  },
+  "Paradigm Premier 220B v2": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 130
+  },
+  "Paradigm Premier 500C": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 120
+  },
+  "Paradigm Premier 520LCR v2": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 120
+  },
+  "Paradigm Premier 600C": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 180
+  },
+  "Paradigm Premier 620C v2": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 180
+  },
+  "Paradigm Premier 700F": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 180
+  },
+  "Paradigm Premier 720F v2": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 220
+  },
+  "Paradigm Premier 800F": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 250
+  },
+  "Paradigm Premier 820F v2": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 250
+  },
+  "Paradigm Prestige 15B": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 150
+  },
+  "Paradigm Prestige 25S": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 180
+  },
+  "Paradigm Prestige 45C": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 220
+  },
+  "Paradigm Prestige 55C": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 260
+  },
+  "Paradigm Prestige 75F": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 220
+  },
+  "Paradigm Prestige 85F": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 350
+  },
+  "Paradigm Prestige 95F": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 450
+  },
+  "Paradigm PW 300": {
+   "sensitivity": 85,
+   "nominal": null,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Paradigm PW 600": {
+   "sensitivity": 88,
+   "nominal": null,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Paradigm PW 800": {
+   "sensitivity": 88,
+   "nominal": null,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Paradigm SE Center": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 130
+  },
+  "Paradigm Signature ADP1": {
+   "sensitivity": 85,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 225
+  },
+  "Paradigm Signature ADP3": {
+   "sensitivity": 86,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 250
+  },
+  "Paradigm Signature C1": {
+   "sensitivity": 85,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 225
+  },
+  "Paradigm Signature C3": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 325
+  },
+  "Paradigm Signature C5": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 500
+  },
+  "Paradigm Signature S1": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 175
+  },
+  "Paradigm Signature S2": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 225
+  },
+  "Paradigm Signature S6": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 400
+  },
+  "Paradigm Signature S8": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 500
+  },
+  "Paradigm Studio 10 v5": {
+   "sensitivity": 86,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 150
+  },
+  "Paradigm Studio 100 v5": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 350
+  },
+  "Paradigm Studio 20 v5": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 180
+  },
+  "Paradigm Studio 60 v5": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 220
+  },
+  "Paradigm Studio ADP-590 v5": {
+   "sensitivity": 85,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 180
+  },
+  "Paradigm Studio CC-490 v5": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 220
+  },
+  "Paradigm Studio CC-590 v5": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 220
+  },
+  "Paradigm Studio CC-690 v5": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 300
+  },
+  "Paradigm Surround 1": {
+   "sensitivity": 86,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 100
+  },
+  "Paradigm Surround 3": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 175
+  },
+  "Paradigm Tribute": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 350
+  },
   "Philharmonic BMR": {
    "sensitivity": 86.5,
    "nominal": 4,
@@ -20272,6 +21587,276 @@
    "recMin": 80,
    "recMax": 250
   },
+  "Triangle Antal 40th": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": 3,
+   "recMin": 60,
+   "recMax": 300
+  },
+  "Triangle Borea BR02": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": 3.6,
+   "recMin": 15,
+   "recMax": 100
+  },
+  "Triangle Borea BR02 Connect": null,
+  "Triangle Borea BR03": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": 4.2,
+   "recMin": 25,
+   "recMax": 130
+  },
+  "Triangle Borea BR03 Connect": null,
+  "Triangle Borea BR04": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": 4.6,
+   "recMin": 25,
+   "recMax": 130
+  },
+  "Triangle Borea BR05": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": 4.7,
+   "recMin": 25,
+   "recMax": 130
+  },
+  "Triangle Borea BR08": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": 3,
+   "recMin": 75,
+   "recMax": 250
+  },
+  "Triangle Borea BR09": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": 3.3,
+   "recMin": 60,
+   "recMax": 300
+  },
+  "Triangle Borea BR10": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": 3,
+   "recMin": 75,
+   "recMax": 350
+  },
+  "Triangle Borea BRA1": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": 4.5,
+   "recMin": null,
+   "recMax": null
+  },
+  "Triangle Borea BRC1": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": 5.3,
+   "recMin": null,
+   "recMax": null
+  },
+  "Triangle Borea BRC2": {
+   "sensitivity": 95,
+   "nominal": 8,
+   "minimum": 6,
+   "recMin": null,
+   "recMax": null
+  },
+  "Triangle Borea BRS1": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": 4.6,
+   "recMin": null,
+   "recMax": null
+  },
+  "Triangle Comete 40th": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": 4.2,
+   "recMin": 25,
+   "recMax": 130
+  },
+  "Triangle Esprit EZ Antal": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": 3,
+   "recMin": 60,
+   "recMax": 200
+  },
+  "Triangle Esprit EZ Australe": {
+   "sensitivity": 92.5,
+   "nominal": 8,
+   "minimum": 3,
+   "recMin": 100,
+   "recMax": 200
+  },
+  "Triangle Esprit EZ Comete": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": 4.2,
+   "recMin": 25,
+   "recMax": 130
+  },
+  "Triangle Esprit EZ Voce": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": 5.3,
+   "recMin": null,
+   "recMax": null
+  },
+  "Triangle Garden 7": {
+   "sensitivity": 86,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Triangle LN01A": null,
+  "Triangle LN05A": null,
+  "Triangle Magellan Cello 40th": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": 3.4,
+   "recMin": 60,
+   "recMax": 500
+  },
+  "Triangle Magellan Duetto 40th": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": 4,
+   "recMin": 30,
+   "recMax": 200
+  },
+  "Triangle Magellan Quatuor 40th": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": 3.4,
+   "recMin": 80,
+   "recMax": 500
+  },
+  "Triangle Magellan Voce 40th": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": 3.6,
+   "recMin": null,
+   "recMax": null
+  },
+  "Triangle Secret EMT7": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": 6.9,
+   "recMin": null,
+   "recMax": null
+  },
+  "Triangle Secret EXT7": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": 7,
+   "recMin": null,
+   "recMax": null
+  },
+  "Triangle Secret ICT4": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": 7,
+   "recMin": null,
+   "recMax": null
+  },
+  "Triangle Secret ICT5": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": 3,
+   "recMin": null,
+   "recMax": null
+  },
+  "Triangle Secret ICT7": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": 6.9,
+   "recMin": null,
+   "recMax": null
+  },
+  "Triangle Secret ICT7+": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": 6.7,
+   "recMin": null,
+   "recMax": null
+  },
+  "Triangle Secret ICT8": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": 3,
+   "recMin": null,
+   "recMax": null
+  },
+  "Triangle Secret IWT7": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": 7.1,
+   "recMin": null,
+   "recMax": null
+  },
+  "Triangle Secret IWT8": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": 7,
+   "recMin": null,
+   "recMax": null
+  },
+  "Triangle Secret LCR7": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": 7.1,
+   "recMin": null,
+   "recMax": null
+  },
+  "Triangle Signature Alpha": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": 3.3,
+   "recMin": 60,
+   "recMax": 500
+  },
+  "Triangle Signature Delta": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": 3.2,
+   "recMin": 60,
+   "recMax": 300
+  },
+  "Triangle Signature Theta": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": 3.4,
+   "recMin": 25,
+   "recMax": 130
+  },
+  "Triangle Solstice 3": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": 5.3,
+   "recMin": 25,
+   "recMax": 130
+  },
+  "Triangle Solstice 8": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": 3.6,
+   "recMin": 60,
+   "recMax": 200
+  },
+  "Triangle Solstice C3": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": 4.5,
+   "recMin": null,
+   "recMax": null
+  },
   "Unison Research Malibran": {
    "sensitivity": 89,
    "nominal": 4,
@@ -22323,6 +23908,8 @@
    "mcLoadMin": 100,
    "mcLoadMax": 330
   },
+  "Bryston BP-3 MC": null,
+  "Bryston BP-3 MM": null,
   "Cambridge Audio Alva Duo": {
    "hasMC": true,
    "mmGain": [
