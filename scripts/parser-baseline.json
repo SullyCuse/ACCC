@@ -796,9 +796,25 @@
    "power8": 50,
    "power4": 90
   },
+  "Emotiva BasX A1": {
+   "power8": 200,
+   "power4": 325
+  },
+  "Emotiva BasX A11": {
+   "power8": 160,
+   "power4": 260
+  },
   "Emotiva basX A2": {
    "power8": 160,
    "power4": 250
+  },
+  "Emotiva BasX A2+": {
+   "power8": 160,
+   "power4": 250
+  },
+  "Emotiva BasX A2L+": {
+   "power8": 50,
+   "power4": 90
   },
   "Emotiva basX A2m": {
    "power8": 50,
@@ -808,11 +824,27 @@
    "power8": 150,
    "power4": 250
   },
+  "Emotiva BasX A3+": {
+   "power8": 150,
+   "power4": 250
+  },
   "Emotiva basX A4": {
    "power8": 100,
    "power4": 175
   },
+  "Emotiva BasX A4+": {
+   "power8": 120,
+   "power4": 175
+  },
   "Emotiva basX A5": {
+   "power8": 120,
+   "power4": 175
+  },
+  "Emotiva BasX A5+": {
+   "power8": 95,
+   "power4": 130
+  },
+  "Emotiva BasX A6": {
    "power8": 120,
    "power4": 175
   },
@@ -820,6 +852,106 @@
    "power8": 120,
    "power4": 175
   },
+  "Emotiva BasX A7+": {
+   "power8": 120,
+   "power4": 175
+  },
+  "Emotiva BasX A8Z": {
+   "power8": 60,
+   "power4": 95
+  },
+  "Emotiva BasX MR1": {
+   "power8": 160,
+   "power4": 260
+  },
+  "Emotiva BasX MR1L": {
+   "power8": 140,
+   "power4": 200
+  },
+  "Emotiva BasX PT1": null,
+  "Emotiva BasX PT2": null,
+  "Emotiva BasX TA1": {
+   "power8": 60,
+   "power4": 100
+  },
+  "Emotiva BasX TA2": {
+   "power8": 135,
+   "power4": 200
+  },
+  "Emotiva BasX TA2+": {
+   "power8": 135,
+   "power4": 250
+  },
+  "Emotiva DRA-1": {
+   "power8": 100,
+   "power4": 130
+  },
+  "Emotiva DRP-1": null,
+  "Emotiva LXP-16": null,
+  "Emotiva LXR-11": {
+   "power8": 140,
+   "power4": 240
+  },
+  "Emotiva RMC-1+": null,
+  "Emotiva RMC-1L+": null,
+  "Emotiva XMC-2+": null,
+  "Emotiva XPA C": {
+   "power8": 300,
+   "power4": 490
+  },
+  "Emotiva XPA HC-1": {
+   "power8": 300,
+   "power4": 600
+  },
+  "Emotiva XPA-1 Gen3": {
+   "power8": 300,
+   "power4": 600
+  },
+  "Emotiva XPA-11 Gen3": {
+   "power8": 300,
+   "power4": 490
+  },
+  "Emotiva XPA-2 Gen3": {
+   "power8": 300,
+   "power4": 490
+  },
+  "Emotiva XPA-3 Gen3": {
+   "power8": 300,
+   "power4": 490
+  },
+  "Emotiva XPA-4 Gen3": {
+   "power8": 300,
+   "power4": 490
+  },
+  "Emotiva XPA-5 Gen3": {
+   "power8": 300,
+   "power4": 490
+  },
+  "Emotiva XPA-6 Gen3": {
+   "power8": 300,
+   "power4": 490
+  },
+  "Emotiva XPA-7 Gen3": {
+   "power8": 300,
+   "power4": 490
+  },
+  "Emotiva XPA-9 Gen3": {
+   "power8": 300,
+   "power4": 490
+  },
+  "Emotiva XPA-DR1": {
+   "power8": 650,
+   "power4": 1000
+  },
+  "Emotiva XPA-DR2": {
+   "power8": 550,
+   "power4": 800
+  },
+  "Emotiva XPA-DR3": {
+   "power8": 450,
+   "power4": 600
+  },
+  "Emotiva XSP-2": null,
   "Focal Astral 16": null,
   "Fosi Audio BT10A": null,
   "Fosi Audio BT20A": null,
@@ -7957,6 +8089,90 @@
    "nominal": 4,
    "minimum": 3.2,
    "recMin": null,
+   "recMax": null
+  },
+  "Emotiva Airmotiv Vaulta ATL-6.5": {
+   "sensitivity": 89,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 200
+  },
+  "Emotiva Airmotiv Vaulta In-Ceiling": {
+   "sensitivity": 85,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Emotiva Airmotiv XA2": {
+   "sensitivity": 86,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 40,
+   "recMax": null
+  },
+  "Emotiva Airmotiv XB1": {
+   "sensitivity": 82,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": null
+  },
+  "Emotiva Airmotiv XB2": {
+   "sensitivity": 86,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": null
+  },
+  "Emotiva Airmotiv XC1": {
+   "sensitivity": 88,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 60,
+   "recMax": null
+  },
+  "Emotiva Airmotiv XC2": {
+   "sensitivity": 89,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 100,
+   "recMax": null
+  },
+  "Emotiva Airmotiv XC3": {
+   "sensitivity": 90,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 100,
+   "recMax": null
+  },
+  "Emotiva Airmotiv XT1": {
+   "sensitivity": 89,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 60,
+   "recMax": null
+  },
+  "Emotiva Airmotiv XT2": {
+   "sensitivity": 90,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 100,
+   "recMax": null
+  },
+  "Emotiva Airmotiv XT3": {
+   "sensitivity": 91,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 100,
+   "recMax": null
+  },
+  "Emotiva Nostala LB12": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 100,
    "recMax": null
   },
   "Focal Aria Evo X Center": {
@@ -17806,6 +18022,30 @@
    "mmLoad": 47000,
    "mcLoadMin": 330,
    "mcLoadMax": 330
+  },
+  "Emotiva PH-1": {
+   "hasMC": true,
+   "mmGain": [
+    40
+   ],
+   "mcGain": [
+    60
+   ],
+   "mmLoad": 47000,
+   "mcLoadMin": 100,
+   "mcLoadMax": 100
+  },
+  "Emotiva XPS-1": {
+   "hasMC": true,
+   "mmGain": [
+    40
+   ],
+   "mcGain": [
+    60
+   ],
+   "mmLoad": 47000,
+   "mcLoadMin": 47,
+   "mcLoadMax": 1000
   },
   "Fosi Audio Box X1": {
    "hasMC": false,
