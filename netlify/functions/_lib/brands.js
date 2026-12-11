@@ -1,0 +1,14 @@
+// There is no brand column in component_specs: the manufacturer is the first
+// word of the name, except these multi-word brands. Add to this list when
+// loading a brand whose name has a space in it. Used by spec-search.js (the
+// /specs manufacturer dropdown) and scripts/build-brands.js (/specs/brands/).
+const MULTI_WORD_BRANDS = ["Advance Paris", "Audio by Van Alstine", "Audio Technica", "Cambridge Audio", "Douk Audio",
+  "Fosi Audio", "Monitor Audio", "Musical Fidelity", "Q Acoustics", "Silent Angel", "Unison Research"];
+
+function brandOf(name) {
+  const n = String(name || "").trim();
+  const multi = MULTI_WORD_BRANDS.find(b => n.toLowerCase().startsWith(b.toLowerCase() + " "));
+  return multi || n.split(/\s+/)[0];
+}
+
+module.exports = { MULTI_WORD_BRANDS, brandOf };

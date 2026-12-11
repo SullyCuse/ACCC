@@ -12508,12 +12508,6 @@
   "Yamaha NX-N500": null
  },
  "cartridge": {
-  "Audio Technica AT-VM740ML": {
-   "type": "MM",
-   "outputMv": 4,
-   "internalOhms": 800,
-   "loadOhms": 47000
-  },
   "Audio-Technica AT-14Sa": {
    "type": "MM",
    "outputMv": 2.7,
@@ -12728,6 +12722,12 @@
    "type": "MM",
    "outputMv": 4.7,
    "internalOhms": 375,
+   "loadOhms": 47000
+  },
+  "Audio-Technica AT-VM740ML": {
+   "type": "MM",
+   "outputMv": 4,
+   "internalOhms": 800,
    "loadOhms": 47000
   },
   "Audio-Technica AT-VM740xML": {
@@ -12998,12 +12998,6 @@
    "type": "MM",
    "outputMv": 3,
    "internalOhms": 400,
-   "loadOhms": 47000
-  },
-  "Audio-Technica VM740ML": {
-   "type": "MM",
-   "outputMv": 4,
-   "internalOhms": 800,
    "loadOhms": 47000
   },
   "Audio-Technica VM750SH": {

@@ -1,0 +1,41 @@
+name: Weekly manufacturer index
+
+# Every Monday, regenerate specs/brands/index.html (the static manufacturer
+# index of the specs database) from component_specs with scripts/build-brands.js,
+# and commit it with its sitemap lastmod to main; Netlify deploys the commit.
+# The script leaves both files alone when the list is unchanged. Run it by hand
+# from the Actions tab after loading a brand. Scheduled runs only fire from the
+# default branch.
+
+on:
+  schedule:
+    - cron: "0 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Regenerate manufacturer index
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: node scripts/build-brands.js
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- specs/brands/index.html sitemap.xml; then
+            echo "No change to the manufacturer index."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add specs/brands/index.html sitemap.xml
+          git commit -m "Update specs manufacturer index"
+          git push
