@@ -3,7 +3,7 @@
 // loading a brand whose name has a space in it. Used by spec-search.js (the
 // /specs manufacturer dropdown) and scripts/build-brands.js (/specs/brands/).
 const MULTI_WORD_BRANDS = ["Acoustic Research", "Advance Paris", "Audio by Van Alstine", "Audio Technica", "Bowers & Wilkins", "Cambridge Audio", "Douk Audio",
-  "Fosi Audio", "Monitor Audio", "Musical Fidelity", "Q Acoustics", "Silent Angel", "Unison Research"];
+  "Fosi Audio", "Monitor Audio", "Musical Fidelity", "Polk Audio", "Q Acoustics", "Silent Angel", "Unison Research"];
 
 function brandOf(name) {
   const n = String(name || "").trim();
