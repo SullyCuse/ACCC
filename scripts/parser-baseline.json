@@ -5775,6 +5775,550 @@
    "recMin": 10,
    "recMax": 125
   },
+  "Bowers & Wilkins 603 S3": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": 3,
+   "recMin": 30,
+   "recMax": 200
+  },
+  "Bowers & Wilkins 606 S3": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": 3.7,
+   "recMin": 30,
+   "recMax": 120
+  },
+  "Bowers & Wilkins 607 S3": {
+   "sensitivity": 84,
+   "nominal": 8,
+   "minimum": 3,
+   "recMin": 30,
+   "recMax": 100
+  },
+  "Bowers & Wilkins 702 S3": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": 3.1,
+   "recMin": 30,
+   "recMax": 300
+  },
+  "Bowers & Wilkins 702 S3 Signature": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": 3.1,
+   "recMin": 30,
+   "recMax": 300
+  },
+  "Bowers & Wilkins 703 S3": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": 3.1,
+   "recMin": 30,
+   "recMax": 200
+  },
+  "Bowers & Wilkins 704 S3": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": 3.1,
+   "recMin": 30,
+   "recMax": 150
+  },
+  "Bowers & Wilkins 705 S3": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": 3.7,
+   "recMin": 30,
+   "recMax": 120
+  },
+  "Bowers & Wilkins 705 S3 Signature": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": 3.7,
+   "recMin": 30,
+   "recMax": 120
+  },
+  "Bowers & Wilkins 706 S3": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": 3.7,
+   "recMin": 30,
+   "recMax": 120
+  },
+  "Bowers & Wilkins 707 S3": {
+   "sensitivity": 84,
+   "nominal": 8,
+   "minimum": 4,
+   "recMin": 30,
+   "recMax": 100
+  },
+  "Bowers & Wilkins 801": {
+   "sensitivity": 85,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Bowers & Wilkins 801 D4": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": 3,
+   "recMin": 50,
+   "recMax": 1000
+  },
+  "Bowers & Wilkins 801 D4 Signature": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": 3,
+   "recMin": 50,
+   "recMax": 1000
+  },
+  "Bowers & Wilkins 801 D5": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": 3,
+   "recMin": 50,
+   "recMax": 1000
+  },
+  "Bowers & Wilkins 801F": {
+   "sensitivity": 85,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Bowers & Wilkins 802 D4": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": 3,
+   "recMin": 50,
+   "recMax": 500
+  },
+  "Bowers & Wilkins 802 D5": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": 3.3,
+   "recMin": 50,
+   "recMax": 500
+  },
+  "Bowers & Wilkins 803 D4": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": 3,
+   "recMin": 50,
+   "recMax": 500
+  },
+  "Bowers & Wilkins 803 D5": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": 3,
+   "recMin": 50,
+   "recMax": 500
+  },
+  "Bowers & Wilkins 804 D4": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": 3,
+   "recMin": 50,
+   "recMax": 200
+  },
+  "Bowers & Wilkins 804 D5": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": 3,
+   "recMin": 50,
+   "recMax": 200
+  },
+  "Bowers & Wilkins 804S": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": 3,
+   "recMin": 50,
+   "recMax": 200
+  },
+  "Bowers & Wilkins 805 D4": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": 4.6,
+   "recMin": 50,
+   "recMax": 120
+  },
+  "Bowers & Wilkins 805 D4 Signature": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": 4.6,
+   "recMin": 50,
+   "recMax": 120
+  },
+  "Bowers & Wilkins 805 D5": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": 4.6,
+   "recMin": 50,
+   "recMax": 120
+  },
+  "Bowers & Wilkins 805S": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": 3.7,
+   "recMin": 50,
+   "recMax": 120
+  },
+  "Bowers & Wilkins 808": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Bowers & Wilkins CDM1NT": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": 4.6,
+   "recMin": 50,
+   "recMax": 120
+  },
+  "Bowers & Wilkins CDM1SE": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 120
+  },
+  "Bowers & Wilkins CDM2SE": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 120
+  },
+  "Bowers & Wilkins CDM7NT": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": 4.6,
+   "recMin": 50,
+   "recMax": 150
+  },
+  "Bowers & Wilkins CDM7SE": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 150
+  },
+  "Bowers & Wilkins CDM9NT": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": 3,
+   "recMin": 50,
+   "recMax": 200
+  },
+  "Bowers & Wilkins CDMCNT": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": 4.6,
+   "recMin": 50,
+   "recMax": 120
+  },
+  "Bowers & Wilkins CDMCSE": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 120
+  },
+  "Bowers & Wilkins CDMSNT": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": 4.8,
+   "recMin": 50,
+   "recMax": 120
+  },
+  "Bowers & Wilkins CM1 Concept 90": {
+   "sensitivity": 85,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 120
+  },
+  "Bowers & Wilkins CM2 Concept 90": {
+   "sensitivity": 85,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 200
+  },
+  "Bowers & Wilkins D-5": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Bowers & Wilkins DM110": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Bowers & Wilkins DM12": {
+   "sensitivity": 85,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Bowers & Wilkins DM17": {
+   "sensitivity": 85,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Bowers & Wilkins DM2": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Bowers & Wilkins DM220": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Bowers & Wilkins DM3": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Bowers & Wilkins DM4": {
+   "sensitivity": 95,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Bowers & Wilkins DM5": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Bowers & Wilkins DM70 Continental": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Bowers & Wilkins Formation Duo": null,
+  "Bowers & Wilkins Formation Flex": null,
+  "Bowers & Wilkins Formation Wedge": null,
+  "Bowers & Wilkins HTM6 S3": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": 4.3,
+   "recMin": 30,
+   "recMax": 120
+  },
+  "Bowers & Wilkins HTM71 S3": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": 3.1,
+   "recMin": 30,
+   "recMax": 200
+  },
+  "Bowers & Wilkins HTM71 S3 Signature": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": 3.1,
+   "recMin": 30,
+   "recMax": 200
+  },
+  "Bowers & Wilkins HTM72 S3": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": 4.3,
+   "recMin": 30,
+   "recMax": 120
+  },
+  "Bowers & Wilkins HTM81 D4": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": 3,
+   "recMin": 50,
+   "recMax": 500
+  },
+  "Bowers & Wilkins HTM81 D5": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": 3,
+   "recMin": 50,
+   "recMax": 500
+  },
+  "Bowers & Wilkins HTM82 D4": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": 3,
+   "recMin": 50,
+   "recMax": 200
+  },
+  "Bowers & Wilkins HTM82 D5": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": 3,
+   "recMin": 50,
+   "recMax": 200
+  },
+  "Bowers & Wilkins LM1": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 25,
+   "recMax": 100
+  },
+  "Bowers & Wilkins LM1 Micro Monitor": {
+   "sensitivity": 81,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Bowers & Wilkins M-1": {
+   "sensitivity": 85,
+   "nominal": 8,
+   "minimum": 4,
+   "recMin": 20,
+   "recMax": 100
+  },
+  "Bowers & Wilkins Matrix 801 Series 3": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Bowers & Wilkins Matrix 802 Series 3": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Bowers & Wilkins Matrix 805H": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Bowers & Wilkins Matrix 805V": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Bowers & Wilkins Matrix HTM": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Bowers & Wilkins Nautilus 800": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": 3,
+   "recMin": 50,
+   "recMax": 1000
+  },
+  "Bowers & Wilkins Nautilus 801": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 1000
+  },
+  "Bowers & Wilkins Nautilus 802": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 500
+  },
+  "Bowers & Wilkins Nautilus 803": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 250
+  },
+  "Bowers & Wilkins Nautilus 804": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 200
+  },
+  "Bowers & Wilkins Nautilus 805": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 120
+  },
+  "Bowers & Wilkins Nautilus HTM1": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 250
+  },
+  "Bowers & Wilkins Nautilus HTM2": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 120
+  },
+  "Bowers & Wilkins Nautilus SCM1": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 120
+  },
+  "Bowers & Wilkins Signature 800": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": 3,
+   "recMin": 50,
+   "recMax": 1000
+  },
+  "Bowers & Wilkins Signature HTM": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": 3,
+   "recMin": 50,
+   "recMax": 250
+  },
+  "Bowers & Wilkins Signature SCM": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": 4.7,
+   "recMin": 50,
+   "recMax": 120
+  },
+  "Bowers & Wilkins Zeppelin": null,
+  "Bowers & Wilkins Zeppelin Pro Edition": null,
   "Cambridge Audio C155": {
    "sensitivity": null,
    "nominal": 4,
