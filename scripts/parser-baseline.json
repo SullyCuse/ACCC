@@ -14545,6 +14545,55 @@
    "recMin": 100,
    "recMax": null
   },
+  "Klipsch CDT-2650-C II": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch CDT-2800-C II": {
+   "sensitivity": 93,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch CDT-3650-C II": {
+   "sensitivity": 93,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch CDT-3800-C II": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch CDT-5650-C II": {
+   "sensitivity": 94,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch CDT-5800-C II": {
+   "sensitivity": 95,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch Cornwall III": {
+   "sensitivity": 102,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
   "Klipsch Cornwall IV": {
    "sensitivity": 102,
    "nominal": 8,
@@ -14559,6 +14608,7 @@
    "recMin": null,
    "recMax": null
   },
+  "Klipsch Flexus Surr 200": null,
   "Klipsch Forte III": {
    "sensitivity": 99,
    "nominal": 8,
@@ -14567,6 +14617,20 @@
    "recMax": null
   },
   "Klipsch Forte IV": {
+   "sensitivity": 99,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch Heresy III": {
+   "sensitivity": 99,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch Heresy III Special Edition": {
    "sensitivity": 99,
    "nominal": 8,
    "minimum": null,
@@ -14587,9 +14651,52 @@
    "recMin": null,
    "recMax": null
   },
+  "Klipsch KD-400": null,
+  "Klipsch KD-51M": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch KD-52C": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
   "Klipsch KHO-7": {
    "sensitivity": 92,
    "nominal": null,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch KL-525-THX": {
+   "sensitivity": 94,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch KL-650-THX": {
+   "sensitivity": 97,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch KL-7800-THX-2": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch Klipschorn (2006)": {
+   "sensitivity": 105,
+   "nominal": 8,
    "minimum": null,
    "recMin": null,
    "recMax": null
@@ -14601,8 +14708,22 @@
    "recMin": null,
    "recMax": null
   },
+  "Klipsch Klipschorn AK6": {
+   "sensitivity": 105,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
   "Klipsch Klipschorn AK7": {
    "sensitivity": 103,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch KS-525-THX": {
+   "sensitivity": 96,
    "nominal": 8,
    "minimum": null,
    "recMin": null,
@@ -14622,6 +14743,20 @@
    "recMin": null,
    "recMax": null
   },
+  "Klipsch La Scala II": {
+   "sensitivity": 105,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch OJAS kO-R1": {
+   "sensitivity": 97.5,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
   "Klipsch OJAS kO-R2": {
    "sensitivity": 97,
    "nominal": 8,
@@ -14629,8 +14764,32 @@
    "recMin": null,
    "recMax": null
   },
+  "Klipsch ProMedia 2.0": null,
   "Klipsch ProMedia 2.1": null,
   "Klipsch ProMedia Heritage 2.1": null,
+  "Klipsch ProMedia Lumina 2.1": null,
+  "Klipsch R-14M": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch R-14PM": null,
+  "Klipsch R-15M": {
+   "sensitivity": 94,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch R-15PM": {
+   "sensitivity": null,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": null
+  },
   "Klipsch R-1650-W": {
    "sensitivity": 88,
    "nominal": 8,
@@ -14645,6 +14804,20 @@
    "recMin": 110,
    "recMax": null
   },
+  "Klipsch R-2650-C II": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch R-2650-CSM II": {
+   "sensitivity": 94,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
   "Klipsch R-2650-W II": {
    "sensitivity": 91,
    "nominal": 8,
@@ -14652,7 +14825,28 @@
    "recMin": 100,
    "recMax": null
   },
+  "Klipsch R-2800-CSM II": {
+   "sensitivity": 94,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch R-28F": {
+   "sensitivity": 98,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
   "Klipsch R-30C": {
+   "sensitivity": 96,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch R-34C": {
    "sensitivity": 96,
    "nominal": 8,
    "minimum": null,
@@ -14688,6 +14882,21 @@
    "recMin": null,
    "recMax": null
   },
+  "Klipsch R-41M": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch R-41PM": null,
+  "Klipsch R-41SA": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
   "Klipsch R-50C": {
    "sensitivity": 96,
    "nominal": 8,
@@ -14705,6 +14914,14 @@
   "Klipsch R-50PM": null,
   "Klipsch R-51M": {
    "sensitivity": 93,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch R-51PM": null,
+  "Klipsch R-52C": {
+   "sensitivity": 95,
    "nominal": 8,
    "minimum": null,
    "recMin": null,
@@ -14752,8 +14969,141 @@
    "recMin": null,
    "recMax": null
   },
+  "Klipsch R-60M": {
+   "sensitivity": 93.5,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
   "Klipsch R-800F": {
    "sensitivity": 98,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RB-10": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RB-15": {
+   "sensitivity": 93,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RB-25": {
+   "sensitivity": 94,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RB-35": {
+   "sensitivity": 96,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RB-510": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RB-5100": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RB-61": {
+   "sensitivity": 95,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RB-75": {
+   "sensitivity": 97,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RB-81": {
+   "sensitivity": 97,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RB-81 II": {
+   "sensitivity": 97,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RC-10": {
+   "sensitivity": 95,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RC-25": {
+   "sensitivity": 95,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RC-35": {
+   "sensitivity": 96,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RC-42 II": {
+   "sensitivity": 95,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RC-52": {
+   "sensitivity": 96,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RC-62": {
+   "sensitivity": 98,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RC-62 II": {
+   "sensitivity": 98,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RC-64": {
+   "sensitivity": 99,
    "nominal": 8,
    "minimum": null,
    "recMin": null,
@@ -14766,8 +15116,92 @@
    "recMin": null,
    "recMax": null
   },
+  "Klipsch RC-7": {
+   "sensitivity": 98,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RCX-3": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RCX-4": {
+   "sensitivity": 94,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
   "Klipsch Rebellion": {
    "sensitivity": 95,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RF-10": {
+   "sensitivity": 95,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RF-15": {
+   "sensitivity": 96,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RF-25": {
+   "sensitivity": 97,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RF-35": {
+   "sensitivity": 98,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RF-5": {
+   "sensitivity": 99,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RF-52": {
+   "sensitivity": 96,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RF-62": {
+   "sensitivity": 97,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RF-63": {
+   "sensitivity": 99,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RF-7": {
+   "sensitivity": 102,
    "nominal": 8,
    "minimum": null,
    "recMin": null,
@@ -14780,8 +15214,106 @@
    "recMin": null,
    "recMax": null
   },
+  "Klipsch RF-82": {
+   "sensitivity": 98,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RF-83": {
+   "sensitivity": 100,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RP-140D": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RP-140WM": {
+   "sensitivity": null,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": null
+  },
+  "Klipsch RP-150M": {
+   "sensitivity": 93,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RP-240D": {
+   "sensitivity": 94,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RP-280FA": {
+   "sensitivity": 98,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RP-400C": {
+   "sensitivity": 95,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RP-400M": {
+   "sensitivity": 93,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RP-402S": {
+   "sensitivity": 93,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RP-404C": {
+   "sensitivity": 97,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
   "Klipsch RP-404C II": {
    "sensitivity": 94,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RP-440WC": {
+   "sensitivity": null,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 125,
+   "recMax": null
+  },
+  "Klipsch RP-450C": {
+   "sensitivity": 97,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RP-5000F": {
+   "sensitivity": 96,
    "nominal": 8,
    "minimum": null,
    "recMin": null,
@@ -14794,8 +15326,22 @@
    "recMin": null,
    "recMax": null
   },
+  "Klipsch RP-500C": {
+   "sensitivity": 96,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
   "Klipsch RP-500C II": {
    "sensitivity": 94,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RP-500M": {
+   "sensitivity": 93,
    "nominal": 8,
    "minimum": null,
    "recMin": null,
@@ -14808,8 +15354,22 @@
    "recMin": null,
    "recMax": null
   },
+  "Klipsch RP-500SA": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
   "Klipsch RP-500SA II": {
    "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RP-502S": {
+   "sensitivity": 95,
    "nominal": 8,
    "minimum": null,
    "recMin": null,
@@ -14822,7 +15382,49 @@
    "recMin": null,
    "recMax": null
   },
+  "Klipsch RP-504C": {
+   "sensitivity": 97,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
   "Klipsch RP-504C II": {
+   "sensitivity": 96,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RP-5103M": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RP-5103SA": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RP-5203C": {
+   "sensitivity": 94,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RP-5203S": {
+   "sensitivity": 94,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RP-5403C": {
    "sensitivity": 96,
    "nominal": 8,
    "minimum": null,
@@ -14836,8 +15438,43 @@
    "recMin": null,
    "recMax": null
   },
+  "Klipsch RP-600C": {
+   "sensitivity": 97,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RP-600M": {
+   "sensitivity": 96,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
   "Klipsch RP-600M II": {
    "sensitivity": 94.5,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RP-6103M": {
+   "sensitivity": 94.5,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RP-640D": {
+   "sensitivity": 94,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RP-8000F": {
+   "sensitivity": 98,
    "nominal": 8,
    "minimum": null,
    "recMin": null,
@@ -14857,10 +15494,112 @@
    "recMin": null,
    "recMax": null
   },
+  "Klipsch RS-10-2": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RS-25": {
+   "sensitivity": 96,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RS-35": {
+   "sensitivity": 97,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RS-42": {
+   "sensitivity": 93,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RS-52": {
+   "sensitivity": 95,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RS-62": {
+   "sensitivity": 97,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RSX-3": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RSX-4": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RSX-5": {
+   "sensitivity": 93,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RVX-42": {
+   "sensitivity": 94,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RVX-54": {
+   "sensitivity": 98,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch RW-34C": null,
   "Klipsch Surround 3": null,
   "Klipsch The Fives": null,
+  "Klipsch The Fives II": null,
   "Klipsch The Nines": null,
+  "Klipsch The Nines II": null,
   "Klipsch The Sevens": null,
+  "Klipsch The Sevens II": null,
+  "Klipsch THX-5000-LCR": {
+   "sensitivity": 94,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch THX-5000-SUR": {
+   "sensitivity": 96,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Klipsch THX-6000-LCR": {
+   "sensitivity": 97,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
   "Leak Sandwich 100": null,
   "Leak Sandwich 150": {
    "sensitivity": 86.5,
