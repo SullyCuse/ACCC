@@ -81,7 +81,7 @@ function render(rows) {
 
   for (const l of keys) {
     out.push(`    <h3 id="${id(l)}">${esc(l)}</h3>
-    <table class="spec-table">
+    <table class="spec-table brand-table">
       <thead><tr><th>Manufacturer</th><th class="num">Models</th><th>Component types</th></tr></thead>
       <tbody>
 ${letters[l].map(n => {
