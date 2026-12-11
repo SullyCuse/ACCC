@@ -42,6 +42,10 @@ function findCorrection(name, corrections) {
   name = name.replace(/^\s*trio(?=[\s-])/i, 'Kenwood');
   // B&W, BW and "Bowers and Wilkins" are stored as "Bowers & Wilkins …".
   name = name.replace(/^\s*(?:b\s*&\s*w|b\s+and\s+w|bw|bowers\s*(?:&|and)?\s*wilkins)(?=[\s-]|$)/i, 'Bowers & Wilkins');
+  // ARC is Audio Research's own abbreviation, and "Ref" its short form for the
+  // Reference series: "ARC Ref 150" = "Audio Research Reference 150".
+  name = name.replace(/^\s*arc(?=[\s-]|$)/i, 'Audio Research');
+  if (/^\s*audio\s*research(?![a-z])/i.test(name)) name = name.replace(/(^|[^a-z])ref(?![a-z])\.?\s*/gi, '$1Reference ');
   // Mark suffixes: Roman numerals read as digits, so "MKIII", "Mk III" and "MKⅢ" all match "MK3".
   const mk = s => s.replace(/(?<![a-z])(mk)[\s.\-]*(iv|iii|ii|i|[ⅰ-ⅳⅠ-Ⅳ])(?![a-z])/gi, (m, p, r) => p + ({ i: 1, ii: 2, iii: 3, iv: 4, 'ⅰ': 1, 'ⅱ': 2, 'ⅲ': 3, 'ⅳ': 4, 'Ⅰ': 1, 'Ⅱ': 2, 'Ⅲ': 3, 'Ⅳ': 4 })[/[a-z]/i.test(r) ? r.toLowerCase() : r]);
   // Number signs before a model number read alike, so "No. 3", "No 3", "#3", "Nº3"

@@ -47,8 +47,8 @@ exports.handler = async (event) => {
   if (!parse) return { statusCode: 400, headers, body: JSON.stringify({ error: "Unknown kind" }) };
 
   // Every word must appear in the name; strip characters PostgREST treats as syntax.
-  const words = String(q || "").replace(/^\s*(?:b\s*&\s*w|b\s+and\s+w|bw|bowers\s*(?:&|and)?\s*wilkins)(?=[\s-]|$)/i, "Bowers Wilkins").replace(/[*,()%\\"]/g, " ").trim().split(/\s+/).filter(Boolean).slice(0, 4)
-    .map(w => /^trio$/i.test(w) ? "Kenwood" : w); // Trio = Kenwood's home-market brand; B&W/BW = Bowers & Wilkins (above)
+  const words = String(q || "").replace(/^\s*(?:b\s*&\s*w|b\s+and\s+w|bw|bowers\s*(?:&|and)?\s*wilkins)(?=[\s-]|$)/i, "Bowers Wilkins").replace(/^\s*arc(?=[\s-]|$)/i, "Audio Research").replace(/[*,()%\\"]/g, " ").trim().split(/\s+/).filter(Boolean).slice(0, 4)
+    .map(w => /^trio$/i.test(w) ? "Kenwood" : w); // Trio = Kenwood's home-market brand; B&W/BW = Bowers & Wilkins, ARC = Audio Research (above)
   if (!words.length || words.join("").length < 2) return { statusCode: 200, headers, body: JSON.stringify({ results: [] }) };
 
   const filter = `and=(${words.map(w => `name.ilike.*${encodeURIComponent(w)}*`).join(",")})`;
