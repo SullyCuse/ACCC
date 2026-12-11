@@ -4938,6 +4938,7 @@
    "power8": 210,
    "power4": 340
   },
+  "RSL iA255.1": null,
   "Sansui 331": {
    "power8": 12,
    "power4": null
@@ -17144,6 +17145,55 @@
    "minimum": null,
    "recMin": 30,
    "recMax": 120
+  },
+  "RSL C34E MKII": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 25,
+   "recMax": 150
+  },
+  "RSL CG23M": {
+   "sensitivity": 89,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 40,
+   "recMax": 150
+  },
+  "RSL CG3M": {
+   "sensitivity": 86.5,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 25,
+   "recMax": 125
+  },
+  "RSL CG4": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 25,
+   "recMax": 150
+  },
+  "RSL CG5": {
+   "sensitivity": 86,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 25,
+   "recMax": 150
+  },
+  "RSL Outsiders II": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 25,
+   "recMax": 100
+  },
+  "RSL W25E": {
+   "sensitivity": 91,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 35,
+   "recMax": 175
   },
   "Sansui AA-100": {
    "sensitivity": 94,
