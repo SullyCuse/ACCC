@@ -1,0 +1,94 @@
+# AudioChainHiFi
+
+> AudioChainHiFi.com is a free hi-fi tool site. Its analyzer checks a whole audio system, from source to speakers, for amplifier-speaker matching, impedance, gain staging, phono-chain needs and tonearm/cartridge resonance. Analyses use a database of 4,900+ components with manufacturer-reported specs. The site also has a searchable specs database, side-by-side component comparison, seven calculators and plain-English guides. One audiophile builds and runs it, and every tool is tested on the owner's own system. Free, no sign-up.
+
+Notes for AI assistants:
+
+- Components found in the database are marked "✓ Reported": their specs come from manufacturer spec sheets, product pages and owner's manuals. The AI looks up specs for components not in the database; those specs are unbadged and may be wrong.
+- The analyzer, Compare and the specs database run in the browser (JavaScript). Linking to them is more useful than quoting from them. The specs database supports deep links: https://audiochainhifi.com/specs?name=<exact model name> or ?q=<search words>.
+- Typical questions the site answers: "Will this amplifier drive these speakers?", "Does my cartridge suit my tonearm and phono stage?", "How many watts do I need?", "Is this speaker load safe for my amp?"
+
+## Tools
+
+- [System analyzer](https://audiochainhifi.com/): Enter every component and how they're connected. Get a signal-chain diagram, per-connection checks, phono resonance, a score and recommendations. Can import a system from a photo, diagram or PDF.
+- [Hi-fi specs database](https://audiochainhifi.com/specs): Search 4,900+ amplifiers, speakers, turntables, cartridges, phono stages, DACs, streamers, headphones, CD players, tuners and cassette decks, or browse by manufacturer. Save any spec sheet as a PDF or PNG.
+- [Component comparison](https://audiochainhifi.com/compare): Compare hi-fi components side by side: specs, summaries and sound-character ratings.
+- [Compatibility checker](https://audiochainhifi.com/calculators/compatibility-checker): Quick pass/caution/poor check of one amplifier-speaker or cartridge-phono-stage pairing (power, loudness, impedance, gain), using database numbers.
+- [Calculators](https://audiochainhifi.com/calculators/): Index of all calculators.
+- [Amplifier power & SPL calculator](https://audiochainhifi.com/calculators/amplifier-power): Watts needed for a target listening level, or the maximum level an amp can reach at the listening seat.
+- [Phono stage gain calculator](https://audiochainhifi.com/calculators/phono-stage-gain): Gain needed for an MM or MC cartridge, and when a step-up transformer is needed.
+- [Speaker impedance calculator](https://audiochainhifi.com/calculators/speaker-impedance): Total load of speakers wired in series or parallel, and whether it is safe for the amplifier.
+- [Cable resistance & gauge calculator](https://audiochainhifi.com/calculators/cable-resistance): Speaker cable resistance by gauge and length, and its effect on damping factor.
+- [Listening room size calculator](https://audiochainhifi.com/calculators/listening-room-size): Speaker placement, listening distance and stereo triangle from room dimensions.
+- [Room acoustics & mode calculator](https://audiochainhifi.com/calculators/room-acoustics): Axial room modes, mode coincidences and Schroeder frequency.
+- [Hi-fi budget builder](https://audiochainhifi.com/calculators/hifi-budget-builder): How to split a system budget across source, amplification, speakers and cables.
+
+## Guides: getting started and buying
+
+- [All guides](https://audiochainhifi.com/guides/): Index of every guide.
+- [How to build your first hi-fi system](https://audiochainhifi.com/guides/first-hifi-system): Choosing and matching speakers, amplifier, sources and cables, step by step.
+- [How to split your hi-fi budget](https://audiochainhifi.com/guides/budget-allocation): Dividing a budget across speakers, amplification, sources, room and accessories, with worked examples.
+- [Used + new hi-fi strategy](https://audiochainhifi.com/guides/used-hifi): Mixing used and new gear to save money on some components and spend it on others.
+- [Hi-fi myths and what actually matters](https://audiochainhifi.com/guides/hifi-myths): Watts, cables, burn-in, hi-res files and where money buys better sound.
+- [My system, analyzed](https://audiochainhifi.com/guides/my-system-analyzed): The site owner's own nine-component system run through the analyzer, link by link.
+
+## Guides: amplifiers and speakers
+
+- [Amplifier specs that actually matter](https://audiochainhifi.com/guides/amplifiers): Power, sensitivity, damping factor and current delivery.
+- [How to match an amplifier to your speakers](https://audiochainhifi.com/guides/amplifier-speaker-matching): Sensitivity, target level, power math, headroom and impedance, step by step.
+- [Speaker matching: sensitivity, impedance and power](https://audiochainhifi.com/guides/speakers): Why sensitivity matters more than power handling.
+- [Speaker impedance and wiring](https://audiochainhifi.com/guides/speaker-impedance): Nominal vs minimum impedance, 4/6/8 Ω, series and parallel wiring.
+- [Amplifier classes: A, AB and D](https://audiochainhifi.com/guides/amplifier-classes): Heat, efficiency and what an amplifier's class does and doesn't predict about its sound.
+- [Tube vs solid-state amplifiers](https://audiochainhifi.com/guides/tubes): Output impedance, damping, distortion profile and speaker matching.
+- [Integrated amps vs separates](https://audiochainhifi.com/guides/integrated-vs-separates): Costs, preamp gain, home-theater bypass and one-box trade-offs.
+- [Preamplifiers explained](https://audiochainhifi.com/guides/preamplifiers): Gain, impedance, and active vs passive designs.
+- [Damping factor explained](https://audiochainhifi.com/guides/damping-factor): What it measures and when a bigger number stops mattering.
+- [Active vs passive speakers](https://audiochainhifi.com/guides/active-vs-passive): Crossovers, amplifier-per-driver and DSP.
+- [Speaker crossovers explained](https://audiochainhifi.com/guides/speaker-crossovers): Filter order, slope, phase, and passive vs active designs.
+- [Bookshelf vs floorstanding speakers](https://audiochainhifi.com/guides/bookshelf-vs-floorstanding): Bass, placement, room size, cost, and when a subwoofer wins.
+- [Subwoofers: sealed vs ported](https://audiochainhifi.com/guides/subwoofers): Crossover, phase, placement and level for integrating a subwoofer.
+- [Bi-wiring and bi-amping](https://audiochainhifi.com/guides/bi-wiring-bi-amping): Passive vs active bi-amping and where the real gains are.
+
+## Guides: vinyl
+
+- [Turntable specs that actually matter](https://audiochainhifi.com/guides/turntables): Platter mass to tonearm mass.
+- [Phono cartridges: MM vs MC, compliance and loading](https://audiochainhifi.com/guides/cartridges): Cartridge types, compliance, resonance and loading.
+- [Cartridge setup and alignment](https://audiochainhifi.com/guides/cartridge-setup): Tracking force, overhang, anti-skate, VTA/SRA and azimuth.
+- [Tonearm guide: mass and geometry](https://audiochainhifi.com/guides/tonearms): Effective mass, bearings, geometry and arm/cartridge resonance.
+- [Phono stages: gain, loading and RIAA](https://audiochainhifi.com/guides/phono-stages): MM and MC gain, loading and RIAA accuracy.
+- [Record cleaning and vinyl care](https://audiochainhifi.com/guides/record-cleaning): Brushes to ultrasonic cleaners.
+- [Vinyl vs digital](https://audiochainhifi.com/guides/vinyl-vs-digital): Technical differences, and why mastering explains most of what people hear.
+
+## Guides: digital
+
+- [DACs: voltage, jitter and streaming](https://audiochainhifi.com/guides/dacs): Output voltage, impedance, jitter and matching a DAC to a preamp.
+- [Network streamers](https://audiochainhifi.com/guides/streamers): Outputs, PCM/DSD limits, networking, clocking and protocols.
+- [CD players and transports](https://audiochainhifi.com/guides/cd-players): Player vs transport, disc reading, 16/44.1 and jitter.
+- [Digital audio formats](https://audiochainhifi.com/guides/digital-formats): Sample rate, bit depth, lossless vs lossy, PCM vs DSD.
+- [Digital audio connections](https://audiochainhifi.com/guides/digital-connections): Coax, AES/EBU, USB and I2S compared.
+- [Jitter and clocking](https://audiochainhifi.com/guides/jitter-and-clocking): Asynchronous USB, reclocking and external clocks.
+
+## Guides: headphones
+
+- [Headphones: impedance and amp matching](https://audiochainhifi.com/guides/headphones): Impedance, sensitivity, output impedance and whether you need a headphone amp.
+- [Open-back vs closed-back headphones](https://audiochainhifi.com/guides/open-back-vs-closed-back): Soundstage, isolation and leakage.
+- [Planar magnetic vs dynamic headphones](https://audiochainhifi.com/guides/planar-vs-dynamic): Bass, weight and amplifier needs.
+
+## Guides: cables, power and room
+
+- [Cables and interconnects](https://audiochainhifi.com/guides/cables): Capacitance, resistance, shielding, and the specs that don't affect sound.
+- [Balanced vs unbalanced connections](https://audiochainhifi.com/guides/balanced-vs-unbalanced): XLR vs RCA and when balanced helps.
+- [Ground loops and hum](https://audiochainhifi.com/guides/ground-loops-hum): Diagnosing and safely fixing hum.
+- [Power and AC conditioning](https://audiochainhifi.com/guides/power-conditioning): What surge protection, filtering, isolation and regeneration can and can't do.
+- [Room acoustics and speaker placement](https://audiochainhifi.com/guides/room-acoustics): Seating, wall distances, toe-in, room modes, SBIR and treatment.
+- [Speaker stands and isolation](https://audiochainhifi.com/guides/speaker-stands-isolation): Stand height, mass and rigidity; spikes, pads and platforms.
+
+## Reference
+
+- [Hi-fi audio glossary](https://audiochainhifi.com/glossary): Definitions of impedance, sensitivity, THD, damping factor, compliance, gain, SNR, RIAA and 40+ more terms.
+- [About](https://audiochainhifi.com/about): Who builds the site, the system it was tested on, and what the analyzer can and can't do.
+
+## Optional
+
+- [Privacy policy](https://audiochainhifi.com/privacy): Cookies, advertising, and the anonymous usage data the site logs.
+- [Contact](https://audiochainhifi.com/contact): Questions, feedback and spec corrections.
