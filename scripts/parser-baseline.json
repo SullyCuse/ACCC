@@ -4901,6 +4901,601 @@
    "power8": 210,
    "power4": 340
   },
+  "Sansui 331": {
+   "power8": 12,
+   "power4": null
+  },
+  "Sansui 441": {
+   "power8": 12,
+   "power4": null
+  },
+  "Sansui 551": {
+   "power8": 17,
+   "power4": null
+  },
+  "Sansui 661": {
+   "power8": 20,
+   "power4": null
+  },
+  "Sansui 771": {
+   "power8": 32,
+   "power4": 55
+  },
+  "Sansui A-α7": {
+   "power8": 50,
+   "power4": null
+  },
+  "Sansui A-α9": {
+   "power8": 50,
+   "power4": null
+  },
+  "Sansui AU-07 Anniversary Model": {
+   "power8": 90,
+   "power4": null
+  },
+  "Sansui AU-10000": {
+   "power8": 110,
+   "power4": null
+  },
+  "Sansui AU-1100": {
+   "power8": 22,
+   "power4": null
+  },
+  "Sansui AU-11000": {
+   "power8": null,
+   "power4": 110
+  },
+  "Sansui AU-111": null,
+  "Sansui AU-111 Vintage (1999)": {
+   "power8": 40,
+   "power4": null
+  },
+  "Sansui AU-2000": {
+   "power8": 20,
+   "power4": null
+  },
+  "Sansui AU-20000": {
+   "power8": 170,
+   "power4": null
+  },
+  "Sansui AU-22": {
+   "power8": 13,
+   "power4": null
+  },
+  "Sansui AU-222": {
+   "power8": 18,
+   "power4": 16
+  },
+  "Sansui AU-3300": {
+   "power8": 35,
+   "power4": null
+  },
+  "Sansui AU-405": {
+   "power8": 60,
+   "power4": null
+  },
+  "Sansui AU-5500": {
+   "power8": 30,
+   "power4": null
+  },
+  "Sansui AU-555": {
+   "power8": 20,
+   "power4": 25
+  },
+  "Sansui AU-555A": {
+   "power8": 25,
+   "power4": 33
+  },
+  "Sansui AU-5900": {
+   "power8": 55,
+   "power4": 45
+  },
+  "Sansui AU-607": {
+   "power8": 65,
+   "power4": null
+  },
+  "Sansui AU-6500": {
+   "power8": 28,
+   "power4": null
+  },
+  "Sansui AU-6600": {
+   "power8": 40,
+   "power4": null
+  },
+  "Sansui AU-666": {
+   "power8": 35,
+   "power4": 45
+  },
+  "Sansui AU-6900": {
+   "power8": 62,
+   "power4": 60
+  },
+  "Sansui AU-70": null,
+  "Sansui AU-707": {
+   "power8": 85,
+   "power4": null
+  },
+  "Sansui AU-7500": {
+   "power8": 32,
+   "power4": null
+  },
+  "Sansui AU-7700": {
+   "power8": 52,
+   "power4": null
+  },
+  "Sansui AU-777": null,
+  "Sansui AU-777D": {
+   "power8": 30,
+   "power4": null
+  },
+  "Sansui AU-7900": {
+   "power8": 80,
+   "power4": 75
+  },
+  "Sansui AU-8500": {
+   "power8": 60,
+   "power4": 90
+  },
+  "Sansui AU-888": {
+   "power8": 45,
+   "power4": 50
+  },
+  "Sansui AU-9500": {
+   "power8": 75,
+   "power4": null
+  },
+  "Sansui AU-9900": {
+   "power8": null,
+   "power4": 80
+  },
+  "Sansui AU-999": {
+   "power8": 80,
+   "power4": 70
+  },
+  "Sansui AU-D507X": {
+   "power8": 85,
+   "power4": 105
+  },
+  "Sansui AU-D55F": {
+   "power8": 50,
+   "power4": null
+  },
+  "Sansui AU-D607": {
+   "power8": 70,
+   "power4": null
+  },
+  "Sansui AU-D607F": {
+   "power8": 75,
+   "power4": null
+  },
+  "Sansui AU-D607F Extra": {
+   "power8": 80,
+   "power4": null
+  },
+  "Sansui AU-D607G Extra": {
+   "power8": 90,
+   "power4": null
+  },
+  "Sansui AU-D607X": {
+   "power8": 100,
+   "power4": 125
+  },
+  "Sansui AU-D607X Decade": {
+   "power8": 90,
+   "power4": null
+  },
+  "Sansui AU-D7": {
+   "power8": 65,
+   "power4": null
+  },
+  "Sansui AU-D707": {
+   "power8": 90,
+   "power4": null
+  },
+  "Sansui AU-D707F": {
+   "power8": 95,
+   "power4": null
+  },
+  "Sansui AU-D707F Extra": {
+   "power8": 100,
+   "power4": null
+  },
+  "Sansui AU-D707G Extra": {
+   "power8": 110,
+   "power4": null
+  },
+  "Sansui AU-D707X": {
+   "power8": 150,
+   "power4": 200
+  },
+  "Sansui AU-D707X Decade": {
+   "power8": 130,
+   "power4": null
+  },
+  "Sansui AU-D707XCD DECADE": {
+   "power8": 130,
+   "power4": null
+  },
+  "Sansui AU-D907": {
+   "power8": 100,
+   "power4": null
+  },
+  "Sansui AU-D907F Extra": {
+   "power8": 130,
+   "power4": null
+  },
+  "Sansui AU-D907G Extra": {
+   "power8": 130,
+   "power4": null
+  },
+  "Sansui AU-D907Limited": {
+   "power8": 100,
+   "power4": null
+  },
+  "Sansui AU-D907X": {
+   "power8": 180,
+   "power4": 250
+  },
+  "Sansui AU-D907X Decade": {
+   "power8": 160,
+   "power4": null
+  },
+  "Sansui AU-V7000": null,
+  "Sansui AU-V7500": null,
+  "Sansui AU-X1": {
+   "power8": 160,
+   "power4": 220
+  },
+  "Sansui AU-X11": {
+   "power8": 160,
+   "power4": null
+  },
+  "Sansui AU-X1111MOS Vintage": {
+   "power8": 110,
+   "power4": null
+  },
+  "Sansui AU-X111MOS Vintage": {
+   "power8": 110,
+   "power4": null
+  },
+  "Sansui AU-α117K": {
+   "power8": 30,
+   "power4": null
+  },
+  "Sansui AU-α205": {
+   "power8": 30,
+   "power4": null
+  },
+  "Sansui AU-α305R": {
+   "power8": 55,
+   "power4": null
+  },
+  "Sansui AU-α305RX": {
+   "power8": 65,
+   "power4": null
+  },
+  "Sansui AU-α307": {
+   "power8": 65,
+   "power4": null
+  },
+  "Sansui AU-α317K": {
+   "power8": 55,
+   "power4": null
+  },
+  "Sansui AU-α505RX": {
+   "power8": 80,
+   "power4": null
+  },
+  "Sansui AU-α507": {
+   "power8": 80,
+   "power4": null
+  },
+  "Sansui AU-α507i": {
+   "power8": 80,
+   "power4": null
+  },
+  "Sansui AU-α507NRA": {
+   "power8": 60,
+   "power4": null
+  },
+  "Sansui AU-α507R": {
+   "power8": 70,
+   "power4": null
+  },
+  "Sansui AU-α507XR": {
+   "power8": 60,
+   "power4": null
+  },
+  "Sansui AU-α555VS": {
+   "power8": 80,
+   "power4": null
+  },
+  "Sansui AU-α607": {
+   "power8": 90,
+   "power4": null
+  },
+  "Sansui AU-α607 Extra": {
+   "power8": 90,
+   "power4": null
+  },
+  "Sansui AU-α607 MOS Limited": {
+   "power8": 50,
+   "power4": null
+  },
+  "Sansui AU-α607 MOS Premium": {
+   "power8": 45,
+   "power4": null
+  },
+  "Sansui AU-α607 NRAII": {
+   "power8": 80,
+   "power4": null
+  },
+  "Sansui AU-α607DR": {
+   "power8": 90,
+   "power4": null
+  },
+  "Sansui AU-α607i": {
+   "power8": 90,
+   "power4": null
+  },
+  "Sansui AU-α607KX": {
+   "power8": 90,
+   "power4": null
+  },
+  "Sansui AU-α607L Extra": {
+   "power8": 90,
+   "power4": null
+  },
+  "Sansui AU-α607MR": {
+   "power8": 90,
+   "power4": null
+  },
+  "Sansui AU-α607NRA": {
+   "power8": 80,
+   "power4": null
+  },
+  "Sansui AU-α607XR": {
+   "power8": 90,
+   "power4": null
+  },
+  "Sansui AU-α707": {
+   "power8": 130,
+   "power4": null
+  },
+  "Sansui AU-α707DR": {
+   "power8": 130,
+   "power4": null
+  },
+  "Sansui AU-α707i": {
+   "power8": 130,
+   "power4": null
+  },
+  "Sansui AU-α707KX": {
+   "power8": 130,
+   "power4": null
+  },
+  "Sansui AU-α707L Extra": {
+   "power8": 130,
+   "power4": null
+  },
+  "Sansui AU-α707MR": {
+   "power8": 130,
+   "power4": null
+  },
+  "Sansui AU-α707NRA": {
+   "power8": 130,
+   "power4": null
+  },
+  "Sansui AU-α707XR": {
+   "power8": 130,
+   "power4": null
+  },
+  "Sansui AU-α777DG": {
+   "power8": 90,
+   "power4": null
+  },
+  "Sansui AU-α907": {
+   "power8": 180,
+   "power4": null
+  },
+  "Sansui AU-α907 Limited": {
+   "power8": 80,
+   "power4": null
+  },
+  "Sansui AU-α907DR": {
+   "power8": 160,
+   "power4": null
+  },
+  "Sansui AU-α907i": {
+   "power8": 160,
+   "power4": null
+  },
+  "Sansui AU-α907i MOS Limited": {
+   "power8": 80,
+   "power4": null
+  },
+  "Sansui AU-α907KX": {
+   "power8": 160,
+   "power4": null
+  },
+  "Sansui AU-α907L Extra": {
+   "power8": 160,
+   "power4": null
+  },
+  "Sansui AU-α907MR": {
+   "power8": 160,
+   "power4": null
+  },
+  "Sansui AU-α907NRA": {
+   "power8": 160,
+   "power4": null
+  },
+  "Sansui AU-α907XR": {
+   "power8": 160,
+   "power4": null
+  },
+  "Sansui AU-α999DG": {
+   "power8": 95,
+   "power4": null
+  },
+  "Sansui AV-9500DSP": null,
+  "Sansui B-209 The Tube": {
+   "power8": null,
+   "power4": 30
+  },
+  "Sansui B-2102 MOS Vintage": {
+   "power8": 110,
+   "power4": null
+  },
+  "Sansui B-2103 MOS Vintage": {
+   "power8": 110,
+   "power4": null
+  },
+  "Sansui B-2105 MOS Vintage": {
+   "power8": 110,
+   "power4": null
+  },
+  "Sansui B-2301 Vintage": {
+   "power8": 300,
+   "power4": 550
+  },
+  "Sansui B-2302 Vintage": {
+   "power8": 300,
+   "power4": null
+  },
+  "Sansui BA-100": {
+   "power8": 30,
+   "power4": null
+  },
+  "Sansui BA-1000": {
+   "power8": 45,
+   "power4": 50
+  },
+  "Sansui BA-150": {
+   "power8": 45,
+   "power4": 65
+  },
+  "Sansui BA-2000": {
+   "power8": 110,
+   "power4": 110
+  },
+  "Sansui BA-202": {
+   "power8": 11,
+   "power4": null
+  },
+  "Sansui BA-303": {
+   "power8": 27,
+   "power4": null
+  },
+  "Sansui BA-5000": {
+   "power8": 300,
+   "power4": 300
+  },
+  "Sansui BA-60": {
+   "power8": 20,
+   "power4": 25
+  },
+  "Sansui BA-90": {
+   "power8": 28,
+   "power4": 32
+  },
+  "Sansui BA-F1": {
+   "power8": 110,
+   "power4": null
+  },
+  "Sansui C-2105 Vintage": null,
+  "Sansui C-2301 Vintage": null,
+  "Sansui C-2302 Vintage": null,
+  "Sansui CA-2000": null,
+  "Sansui CA-3000": null,
+  "Sansui CA-303": null,
+  "Sansui CA-606": null,
+  "Sansui CA-F1": null,
+  "Sansui PM-900": null,
+  "Sansui PR-333": null,
+  "Sansui Q-15": null,
+  "Sansui Q-55": null,
+  "Sansui QA-7000": {
+   "power8": 12,
+   "power4": null
+  },
+  "Sansui QR-1500": {
+   "power8": 15,
+   "power4": 20
+  },
+  "Sansui QR-500": {
+   "power8": 8,
+   "power4": 11
+  },
+  "Sansui QRX-2000": {
+   "power8": 7,
+   "power4": null
+  },
+  "Sansui QRX-3000": {
+   "power8": 8,
+   "power4": null
+  },
+  "Sansui QRX-3500": {
+   "power8": 15,
+   "power4": null
+  },
+  "Sansui QS-10": {
+   "power8": 6,
+   "power4": null
+  },
+  "Sansui QS-100": {
+   "power8": 15,
+   "power4": 18
+  },
+  "Sansui QSC-9050": null,
+  "Sansui SAX-100": null,
+  "Sansui SAX-1000": null,
+  "Sansui SAX-1000X": {
+   "power8": 28,
+   "power4": 35
+  },
+  "Sansui SAX-150": {
+   "power8": 5,
+   "power4": 6.5
+  },
+  "Sansui SAX-200": null,
+  "Sansui SAX-2000": {
+   "power8": 32,
+   "power4": 36
+  },
+  "Sansui SAX-250": {
+   "power8": 14,
+   "power4": 16
+  },
+  "Sansui SAX-300": null,
+  "Sansui SAX-350": {
+   "power8": 18,
+   "power4": null
+  },
+  "Sansui SAX-350D": {
+   "power8": 20,
+   "power4": 22
+  },
+  "Sansui SAX-500": {
+   "power8": 22,
+   "power4": 28
+  },
+  "Sansui SAX-800": {
+   "power8": 22,
+   "power4": 28
+  },
+  "Sansui SEVEN": null,
+  "Sansui SIX": null,
+  "Sansui SM-12A": null,
+  "Sansui SM-32": null,
+  "Sansui SM-34": null,
+  "Sansui SM-35": null,
+  "Sansui SM-90": null,
+  "Sansui TAC-505": {
+   "power8": 18,
+   "power4": 20
+  },
+  "Sansui TC-505": null,
   "Schiit Aegir 2F": {
    "power8": 30,
    "power4": 50
@@ -5057,6 +5652,490 @@
   },
   "SMSL VMV P2": null,
   "SMSL VMV P2 MK2": null,
+  "Sony AVU-1000": null,
+  "Sony AVU-700": null,
+  "Sony Esprit TA-E900": null,
+  "Sony Esprit TA-N9": {
+   "power8": 80,
+   "power4": null
+  },
+  "Sony Esprit TA-N900": null,
+  "Sony Esprit TA-N902": {
+   "power8": 130,
+   "power4": 200
+  },
+  "Sony MU-A22": null,
+  "Sony SBF-77": null,
+  "Sony SQR-6650": null,
+  "Sony STR-202": null,
+  "Sony STR-22": null,
+  "Sony STR-6000": {
+   "power8": 50,
+   "power4": null
+  },
+  "Sony STR-6450": null,
+  "Sony STR-6450A": null,
+  "Sony STR-6500": {
+   "power8": 15,
+   "power4": null
+  },
+  "Sony STR-6550": null,
+  "Sony STR-6550A": null,
+  "Sony STR-7025": {
+   "power8": 20,
+   "power4": 24
+  },
+  "Sony STR-7035": {
+   "power8": 26,
+   "power4": 28
+  },
+  "Sony STR-7055": null,
+  "Sony STR-7065": null,
+  "Sony STR-S3R": null,
+  "Sony STR-V535": null,
+  "Sony STR-V555ES": null,
+  "Sony STR-V626": null,
+  "Sony STR-V737": null,
+  "Sony STR-V818": null,
+  "Sony STR-V828X": null,
+  "Sony STR-V939X": null,
+  "Sony STR-X77": null,
+  "Sony STR-YX50": {
+   "power8": 30,
+   "power4": null
+  },
+  "Sony TA-1000": {
+   "power8": 15,
+   "power4": null
+  },
+  "Sony TA-1055A": null,
+  "Sony TA-1066": null,
+  "Sony TA-1070": {
+   "power8": 20,
+   "power4": null
+  },
+  "Sony TA-1080": {
+   "power8": 30,
+   "power4": null
+  },
+  "Sony TA-1090": {
+   "power8": 20,
+   "power4": null
+  },
+  "Sony TA-1120": {
+   "power8": 50,
+   "power4": null
+  },
+  "Sony TA-1120A": {
+   "power8": 50,
+   "power4": 60
+  },
+  "Sony TA-1120F": null,
+  "Sony TA-1130": null,
+  "Sony TA-1140": null,
+  "Sony TA-1150": null,
+  "Sony TA-1150D": {
+   "power8": 30,
+   "power4": null
+  },
+  "Sony TA-1166": {
+   "power8": 30,
+   "power4": null
+  },
+  "Sony TA-1630": {
+   "power8": 24,
+   "power4": null
+  },
+  "Sony TA-2000": null,
+  "Sony TA-2000F": null,
+  "Sony TA-2650": {
+   "power8": 45,
+   "power4": null
+  },
+  "Sony TA-3060": {
+   "power8": 30,
+   "power4": null
+  },
+  "Sony TA-3120": {
+   "power8": 50,
+   "power4": null
+  },
+  "Sony TA-3120A": null,
+  "Sony TA-3120F": null,
+  "Sony TA-3130F": {
+   "power8": 200,
+   "power4": 220
+  },
+  "Sony TA-3140F": null,
+  "Sony TA-3200F": null,
+  "Sony TA-3650": {
+   "power8": 55,
+   "power4": null
+  },
+  "Sony TA-4650": {
+   "power8": 40,
+   "power4": null
+  },
+  "Sony TA-5650": {
+   "power8": 50,
+   "power4": null
+  },
+  "Sony TA-8650": {
+   "power8": 80,
+   "power4": null
+  },
+  "Sony TA-AV1": null,
+  "Sony TA-AV450": null,
+  "Sony TA-AV500": null,
+  "Sony TA-AV550": null,
+  "Sony TA-AV570": null,
+  "Sony TA-AV590": null,
+  "Sony TA-AV650": null,
+  "Sony TA-AV670": null,
+  "Sony TA-AV790D": null,
+  "Sony TA-AV850D": null,
+  "Sony TA-AV870D": null,
+  "Sony TA-AV900D": null,
+  "Sony TA-AX2": {
+   "power8": 25,
+   "power4": null
+  },
+  "Sony TA-AX200": {
+   "power8": 30,
+   "power4": null
+  },
+  "Sony TA-AX22": {
+   "power8": 30,
+   "power4": null
+  },
+  "Sony TA-AX3": {
+   "power8": 40,
+   "power4": null
+  },
+  "Sony TA-AX300": {
+   "power8": 30,
+   "power4": null
+  },
+  "Sony TA-AX4": {
+   "power8": 55,
+   "power4": null
+  },
+  "Sony TA-AX44": {
+   "power8": 40,
+   "power4": null
+  },
+  "Sony TA-AX5": {
+   "power8": 70,
+   "power4": null
+  },
+  "Sony TA-AX500": {
+   "power8": 80,
+   "power4": null
+  },
+  "Sony TA-AX6": {
+   "power8": 75,
+   "power4": null
+  },
+  "Sony TA-AX7": {
+   "power8": 80,
+   "power4": null
+  },
+  "Sony TA-AX70": {
+   "power8": 75,
+   "power4": null
+  },
+  "Sony TA-AX8": {
+   "power8": 100,
+   "power4": null
+  },
+  "Sony TA-E1": null,
+  "Sony TA-E1000ESD": null,
+  "Sony TA-E2000ESD": null,
+  "Sony TA-E7B": null,
+  "Sony TA-E86": null,
+  "Sony TA-E88": null,
+  "Sony TA-E9000ES": null,
+  "Sony TA-ER1": null,
+  "Sony TA-F2": {
+   "power8": 24,
+   "power4": null
+  },
+  "Sony TA-F222ESA": {
+   "power8": 90,
+   "power4": 120
+  },
+  "Sony TA-F222ESJ": {
+   "power8": 80,
+   "power4": 100
+  },
+  "Sony TA-F222ESR": {
+   "power8": 90,
+   "power4": 120
+  },
+  "Sony TA-F222ESX": {
+   "power8": 80,
+   "power4": 110
+  },
+  "Sony TA-F3": {
+   "power8": 50,
+   "power4": null
+  },
+  "Sony TA-F3000": {
+   "power8": 40,
+   "power4": 60
+  },
+  "Sony TA-F303ESD": {
+   "power8": 90,
+   "power4": 120
+  },
+  "Sony TA-F333ES": {
+   "power8": null,
+   "power4": 140
+  },
+  "Sony TA-F333ESA": {
+   "power8": 100,
+   "power4": 140
+  },
+  "Sony TA-F333ESG": {
+   "power8": 105,
+   "power4": 140
+  },
+  "Sony TA-F333ESJ": {
+   "power8": 100,
+   "power4": 140
+  },
+  "Sony TA-F333ESL": {
+   "power8": 100,
+   "power4": 140
+  },
+  "Sony TA-F333ESR": {
+   "power8": 105,
+   "power4": 140
+  },
+  "Sony TA-F333ESX": {
+   "power8": 105,
+   "power4": 140
+  },
+  "Sony TA-F333ESXII": {
+   "power8": 105,
+   "power4": 140
+  },
+  "Sony TA-F35": {
+   "power8": 40,
+   "power4": null
+  },
+  "Sony TA-F37R": null,
+  "Sony TA-F4": {
+   "power8": 55,
+   "power4": null
+  },
+  "Sony TA-F40": {
+   "power8": 50,
+   "power4": null
+  },
+  "Sony TA-F45": {
+   "power8": 55,
+   "power4": null
+  },
+  "Sony TA-F5": {
+   "power8": 70,
+   "power4": null
+  },
+  "Sony TA-F50": {
+   "power8": 75,
+   "power4": null
+  },
+  "Sony TA-F500": {
+   "power8": 60,
+   "power4": 80
+  },
+  "Sony TA-F5000": {
+   "power8": null,
+   "power4": 45
+  },
+  "Sony TA-F505ESD": {
+   "power8": 105,
+   "power4": 140
+  },
+  "Sony TA-F510R": {
+   "power8": null,
+   "power4": 90
+  },
+  "Sony TA-F55": null,
+  "Sony TA-F555ES": {
+   "power8": null,
+   "power4": 100
+  },
+  "Sony TA-F555ESA": {
+   "power8": 120,
+   "power4": 170
+  },
+  "Sony TA-F555ESG": {
+   "power8": 120,
+   "power4": 180
+  },
+  "Sony TA-F555ESII": {
+   "power8": null,
+   "power4": 180
+  },
+  "Sony TA-F555ESJ": {
+   "power8": 120,
+   "power4": 170
+  },
+  "Sony TA-F555ESL": {
+   "power8": 120,
+   "power4": 170
+  },
+  "Sony TA-F555ESR": {
+   "power8": 120,
+   "power4": 180
+  },
+  "Sony TA-F555ESX": {
+   "power8": 120,
+   "power4": 180
+  },
+  "Sony TA-F555ESXII": {
+   "power8": 120,
+   "power4": 180
+  },
+  "Sony TA-F60": {
+   "power8": 75,
+   "power4": null
+  },
+  "Sony TA-F6B": {
+   "power8": 100,
+   "power4": null
+  },
+  "Sony TA-F70": {
+   "power8": 90,
+   "power4": null
+  },
+  "Sony TA-F777ES": {
+   "power8": null,
+   "power4": 180
+  },
+  "Sony TA-F7B": {
+   "power8": 70,
+   "power4": null
+  },
+  "Sony TA-F80": {
+   "power8": 120,
+   "power4": null
+  },
+  "Sony TA-FA33ES": {
+   "power8": 65,
+   "power4": 90
+  },
+  "Sony TA-FA3ES": {
+   "power8": 60,
+   "power4": 80
+  },
+  "Sony TA-FA50ES": {
+   "power8": 80,
+   "power4": 110
+  },
+  "Sony TA-FA5ES": {
+   "power8": 80,
+   "power4": 110
+  },
+  "Sony TA-FA70ES": {
+   "power8": 80,
+   "power4": 120
+  },
+  "Sony TA-FA777ES": {
+   "power8": 80,
+   "power4": 120
+  },
+  "Sony TA-FA7ES": {
+   "power8": 80,
+   "power4": 120
+  },
+  "Sony TA-FB720R": {
+   "power8": 50,
+   "power4": 100
+  },
+  "Sony TA-FB9": {
+   "power8": 70,
+   "power4": 100
+  },
+  "Sony TA-FE400R": null,
+  "Sony TA-N1": {
+   "power8": 200,
+   "power4": 400
+  },
+  "Sony TA-N110": null,
+  "Sony TA-N220": null,
+  "Sony TA-N330ES": {
+   "power8": 110,
+   "power4": 150
+  },
+  "Sony TA-N7B": {
+   "power8": 100,
+   "power4": null
+  },
+  "Sony TA-N86": {
+   "power8": 200,
+   "power4": null
+  },
+  "Sony TA-N88": {
+   "power8": 160,
+   "power4": null
+  },
+  "Sony TA-N9000ES": null,
+  "Sony TA-NR1": {
+   "power8": 100,
+   "power4": 200
+  },
+  "Sony TA-NR10": {
+   "power8": 100,
+   "power4": 200
+  },
+  "Sony TA-P7F": {
+   "power8": 50,
+   "power4": null
+  },
+  "Sony TA-P9000ES": null,
+  "Sony TA-S2": null,
+  "Sony TA-SR310": null,
+  "Sony TA-V3": null,
+  "Sony TA-V5": null,
+  "Sony TA-V55ES": null,
+  "Sony TA-V606": null,
+  "Sony TA-V7": null,
+  "Sony TA-V777ES": null,
+  "Sony TA-V88ES": null,
+  "Sony TA-V909": null,
+  "Sony TA-VA8ES": null,
+  "Sony TA-VE100": null,
+  "Sony TA-VE150": null,
+  "Sony TA-VE700": null,
+  "Sony TA-YX5F": {
+   "power8": 25,
+   "power4": null
+  },
+  "Sony TA-YX7F": {
+   "power8": 50,
+   "power4": null
+  },
+  "Sony TAE-5450": null,
+  "Sony TAE-8450": null,
+  "Sony TAE-S1": null,
+  "Sony TAN-5550": {
+   "power8": 50,
+   "power4": 50
+  },
+  "Sony TAN-8250": {
+   "power8": 180,
+   "power4": 200
+  },
+  "Sony TAN-8550": {
+   "power8": 100,
+   "power4": 110
+  },
+  "Sony XO-1001": null,
+  "Sony XO-3": null,
+  "Sony XO-5": null,
+  "Sony XO-7": null,
   "Technics EAA-2006": null,
   "Technics EAA-2007": null,
   "Technics RS-G800": {
@@ -14310,11 +15389,1382 @@
    "recMin": 30,
    "recMax": 120
   },
+  "Sansui AA-100": {
+   "sensitivity": 94,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui AA-200": {
+   "sensitivity": 93,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui J11": {
+   "sensitivity": 85,
+   "nominal": 5,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui J33": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui LM011": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui LM022": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui LM033": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui Monitor 2115": {
+   "sensitivity": 92.5,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui Monitor 2120": {
+   "sensitivity": 99,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui Monitor 2130": {
+   "sensitivity": 101,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui S-7XV": {
+   "sensitivity": 86,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui S-α7": {
+   "sensitivity": 87,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui S-α9": {
+   "sensitivity": 87,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SF-1": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SL-5": {
+   "sensitivity": 96,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SL-7": {
+   "sensitivity": 98,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-10": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-100": {
+   "sensitivity": 100,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-1000": {
+   "sensitivity": 88,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-1001": {
+   "sensitivity": 100,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-1005": {
+   "sensitivity": 94,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-100i": {
+   "sensitivity": 88,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-1010": {
+   "sensitivity": 88,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-150": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-200": {
+   "sensitivity": 100,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-2000": {
+   "sensitivity": 101,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-2002": {
+   "sensitivity": 100,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-2005": {
+   "sensitivity": 96,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-25": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-30": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-300": {
+   "sensitivity": 104,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-3005": {
+   "sensitivity": 96,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-300S": {
+   "sensitivity": 87,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-301": {
+   "sensitivity": 93,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-35": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-4000": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-50": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-505J": {
+   "sensitivity": 98,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-6000": {
+   "sensitivity": 93,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-65": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-70": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-707J": {
+   "sensitivity": 100,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-95": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-G200": {
+   "sensitivity": 93,
+   "nominal": null,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-G300": {
+   "sensitivity": 95,
+   "nominal": null,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-G300II": {
+   "sensitivity": 95,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-G88": {
+   "sensitivity": 91,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-K1": {
+   "sensitivity": 88,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-L100": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-L150": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-L250": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-LE8T": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-LE8TmkII": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-V100": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-XI": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-XII": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sansui SP-α2000": {
+   "sensitivity": 88,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
   "SMSL Tabebuia": {
    "sensitivity": 88,
    "nominal": 4,
    "minimum": null,
    "recMin": 100,
+   "recMax": null
+  },
+  "Sony APM-007AV": null,
+  "Sony APM-090": {
+   "sensitivity": 86,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony APM-100AV": {
+   "sensitivity": 88,
+   "nominal": null,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony APM-20AV": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony APM-22ES": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony APM-22ESAV": {
+   "sensitivity": 91,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony APM-33W": {
+   "sensitivity": 91,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony APM-500": {
+   "sensitivity": 88,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony APM-550AV": {
+   "sensitivity": 89,
+   "nominal": null,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony APM-55W": {
+   "sensitivity": 91,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony APM-66ES": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony APM-700": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony APM-707AV": {
+   "sensitivity": 89,
+   "nominal": null,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony APM-750AV": {
+   "sensitivity": 89,
+   "nominal": null,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony APM-77": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony APM-910AV": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony Esprit APM-4": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony Esprit APM-6 Monitor": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony Esprit APM-8": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony MU-S11": null,
+  "Sony MU-S22": null,
+  "Sony MU-S33": null,
+  "Sony SA-55": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SA-IF70": null,
+  "Sony SA-S1": null,
+  "Sony SA-W30": null,
+  "Sony SRS-20": null,
+  "Sony SRS-F20": null,
+  "Sony SRS-N100": {
+   "sensitivity": 84,
+   "nominal": null,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-1010": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-125": {
+   "sensitivity": 93,
+   "nominal": null,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-1250": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-1800": {
+   "sensitivity": 99,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-1ED": {
+   "sensitivity": 86,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-2121": null,
+  "Sony SS-2250": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-22XR1": null,
+  "Sony SS-260": {
+   "sensitivity": 90,
+   "nominal": null,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-2800": {
+   "sensitivity": 97,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-3150": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-3300": {
+   "sensitivity": 98,
+   "nominal": 16,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-3800": {
+   "sensitivity": 98,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-3GX": {
+   "sensitivity": 85,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-4050": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-460": {
+   "sensitivity": 90,
+   "nominal": null,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-5050": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-5050II": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-505AV": {
+   "sensitivity": 90,
+   "nominal": null,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-550": {
+   "sensitivity": 98,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-555": {
+   "sensitivity": 91,
+   "nominal": null,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-5GX": {
+   "sensitivity": 86,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-7010 ULM10": {
+   "sensitivity": 87,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-7050": {
+   "sensitivity": 87,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-7070": {
+   "sensitivity": 87,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-7090": {
+   "sensitivity": 88.5,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-7100 ULM1": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-7110 ULM11": {
+   "sensitivity": 87,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-7200 ULM2": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-7220 ULM22": {
+   "sensitivity": 88,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-7220A": {
+   "sensitivity": 88,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-7300 ULM3": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-7330 ULM33": {
+   "sensitivity": 88,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-7330A": {
+   "sensitivity": 88,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-7400 ULM4": {
+   "sensitivity": 91,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-74F": {
+   "sensitivity": 90,
+   "nominal": null,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-7600 ULM6": {
+   "sensitivity": 92,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-7660 ULM66": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-8150": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-86E": {
+   "sensitivity": 85,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-90": {
+   "sensitivity": 90,
+   "nominal": 3.2,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-91": {
+   "sensitivity": 89,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-92": {
+   "sensitivity": 92,
+   "nominal": null,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-93": {
+   "sensitivity": 90,
+   "nominal": null,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-9300": {
+   "sensitivity": 88,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-9500": {
+   "sensitivity": 92,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-97": {
+   "sensitivity": 87,
+   "nominal": null,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-98": {
+   "sensitivity": 89,
+   "nominal": null,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-999": {
+   "sensitivity": 91,
+   "nominal": null,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-A3(J/B) La Voce": {
+   "sensitivity": 86,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-A5 La Voce": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-A5S La Voce": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-A7 La Voce": {
+   "sensitivity": 86,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-AL3": {
+   "sensitivity": 86,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-AL5": {
+   "sensitivity": 86,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-AL5mkII": {
+   "sensitivity": 86,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-CN15": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-CN17": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-CN3": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-CN35": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-CN55": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-G22": {
+   "sensitivity": 87,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-G3": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-G33": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-G333ES": {
+   "sensitivity": 91,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-G4": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-G5": {
+   "sensitivity": 93,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-G55": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-G5a": {
+   "sensitivity": 93,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-G7": {
+   "sensitivity": 94,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-G777ES": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-G7a": {
+   "sensitivity": 94,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-G9": {
+   "sensitivity": 94,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-GR1": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-GT55": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-GT550": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-GT66": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-GT77": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-GT88": {
+   "sensitivity": 85,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-GT880": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-GX3": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-GX5": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-L150A": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-L200": null,
+  "Sony SS-L500": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-R1": {
+   "sensitivity": 91,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-R10": {
+   "sensitivity": 80,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 100,
+   "recMax": null
+  },
+  "Sony SS-R3": {
+   "sensitivity": 91,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-R5": {
+   "sensitivity": 93,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-R55": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-RX3": {
+   "sensitivity": 91,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-RX5": {
+   "sensitivity": 92,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-RX7": {
+   "sensitivity": 93,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-S10": {
+   "sensitivity": 91,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-S11": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-S2": {
+   "sensitivity": 86,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-S30": {
+   "sensitivity": 92,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-S440": {
+   "sensitivity": 92,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-S50": {
+   "sensitivity": 92,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-S550": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-SR15": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-SR17": {
+   "sensitivity": 84,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-SR3": {
+   "sensitivity": 87,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-SR35": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-SR55": {
+   "sensitivity": 87,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-T505": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-T70ES": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-V2": {
+   "sensitivity": 94,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-V4": {
+   "sensitivity": 94,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-V95AV": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-WM20": null,
+  "Sony SS-X1": {
+   "sensitivity": 84,
+   "nominal": null,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-X100": {
+   "sensitivity": 88,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-X10A": {
+   "sensitivity": 89,
+   "nominal": null,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-X120": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-X170": {
+   "sensitivity": 90,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-X1A": {
+   "sensitivity": 84,
+   "nominal": null,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-X200": {
+   "sensitivity": 91,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-X2A": {
+   "sensitivity": 88,
+   "nominal": null,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-X3": {
+   "sensitivity": 86,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Sony SS-X300": {
+   "sensitivity": 89,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": null,
    "recMax": null
   },
   "Spendor A1.2": {
@@ -17496,6 +19946,120 @@
    "internalOhms": null,
    "loadOhms": null
   },
+  "Sony VC-8E": {
+   "type": "MC",
+   "outputMv": 4,
+   "internalOhms": 40,
+   "loadOhms": 40
+  },
+  "Sony XL-15": {
+   "type": "MM",
+   "outputMv": 4,
+   "internalOhms": null,
+   "loadOhms": 50000
+  },
+  "Sony XL-25": {
+   "type": "MM",
+   "outputMv": 4,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Sony XL-30": {
+   "type": "MM",
+   "outputMv": 3,
+   "internalOhms": 3500,
+   "loadOhms": 50000
+  },
+  "Sony XL-35": {
+   "type": "MM",
+   "outputMv": 3,
+   "internalOhms": null,
+   "loadOhms": 50000
+  },
+  "Sony XL-40": {
+   "type": "MM",
+   "outputMv": 2.5,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Sony XL-44": {
+   "type": "MC",
+   "outputMv": 0.25,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Sony XL-44L": {
+   "type": "MC",
+   "outputMv": 0.3,
+   "internalOhms": 40,
+   "loadOhms": 40
+  },
+  "Sony XL-45": {
+   "type": "MM",
+   "outputMv": 3,
+   "internalOhms": null,
+   "loadOhms": 50000
+  },
+  "Sony XL-45E": {
+   "type": "MM",
+   "outputMv": 3,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Sony XL-45II": {
+   "type": "MM",
+   "outputMv": 2.5,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Sony XL-50": {
+   "type": "MM",
+   "outputMv": 2,
+   "internalOhms": null,
+   "loadOhms": null
+  },
+  "Sony XL-55": {
+   "type": "MC",
+   "outputMv": 0.2,
+   "internalOhms": 40,
+   "loadOhms": 40
+  },
+  "Sony XL-55pro": {
+   "type": "MC",
+   "outputMv": 0.2,
+   "internalOhms": 40,
+   "loadOhms": null
+  },
+  "Sony XL-70": {
+   "type": "MM",
+   "outputMv": 2,
+   "internalOhms": 400,
+   "loadOhms": 47000
+  },
+  "Sony XL-88": {
+   "type": "MC",
+   "outputMv": 0.4,
+   "internalOhms": 40,
+   "loadOhms": 40
+  },
+  "Sony XL-88D": {
+   "type": "MC",
+   "outputMv": 0.4,
+   "internalOhms": 40,
+   "loadOhms": 40
+  },
+  "Sony XL-MC1": {
+   "type": "MC",
+   "outputMv": 0.2,
+   "internalOhms": 40,
+   "loadOhms": null
+  },
+  "Sony XL-MC3SL": {
+   "type": "MC",
+   "outputMv": 0.2,
+   "internalOhms": null,
+   "loadOhms": null
+  },
   "Sumiko Amethyst": {
    "type": "MM",
    "outputMv": 2.5,
@@ -18549,6 +21113,76 @@
     46
    ],
    "mcGain": [],
+   "mmLoad": null,
+   "mcLoadMin": null,
+   "mcLoadMax": null
+  },
+  "Sony HA-50": {
+   "hasMC": false,
+   "mmGain": [
+    26
+   ],
+   "mcGain": [],
+   "mmLoad": null,
+   "mcLoadMin": null,
+   "mcLoadMax": null
+  },
+  "Sony HA-55": {
+   "hasMC": false,
+   "mmGain": [
+    27
+   ],
+   "mcGain": [],
+   "mmLoad": null,
+   "mcLoadMin": 25,
+   "mcLoadMax": 100
+  },
+  "Sony HA-T1": {
+   "hasMC": true,
+   "mmGain": [
+    26,
+    33
+   ],
+   "mcGain": [
+    26,
+    33
+   ],
+   "mmLoad": null,
+   "mcLoadMin": 3,
+   "mcLoadMax": 40
+  },
+  "Sony HA-T10": {
+   "hasMC": true,
+   "mmGain": [
+    26
+   ],
+   "mcGain": [
+    26
+   ],
+   "mmLoad": 47000,
+   "mcLoadMin": 3,
+   "mcLoadMax": 40
+  },
+  "Sony HA-T30": {
+   "hasMC": true,
+   "mmGain": [
+    26
+   ],
+   "mcGain": [
+    26
+   ],
+   "mmLoad": null,
+   "mcLoadMin": null,
+   "mcLoadMax": null
+  },
+  "Sony HA-T50": {
+   "hasMC": true,
+   "mmGain": [
+    26
+   ],
+   "mcGain": [
+    26
+   ],
    "mmLoad": null,
    "mcLoadMin": null,
    "mcLoadMax": null
