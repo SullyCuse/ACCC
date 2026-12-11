@@ -4561,6 +4561,8 @@
   "Pioneer VSX-09": null,
   "Pioneer VSX-D3": null,
   "Pioneer VSX-D710S": null,
+  "Polk Audio Omni A1": null,
+  "Polk Audio SWA500": null,
   "Quad 909": {
    "power8": 140,
    "power4": 200
@@ -16264,6 +16266,694 @@
   },
   "Pioneer WS-20": null,
   "Pioneer WS-23": null,
+  "Polk Audio 255C-LS": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 150
+  },
+  "Polk Audio 255C-RT": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 150
+  },
+  "Polk Audio 265-LS": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 200
+  },
+  "Polk Audio 265-RT": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 200
+  },
+  "Polk Audio 500-LS": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 125
+  },
+  "Polk Audio 625-RT": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 100
+  },
+  "Polk Audio 65-RT": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 125
+  },
+  "Polk Audio 70-RT": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 125
+  },
+  "Polk Audio 700-LS": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 150
+  },
+  "Polk Audio 80 F/X-LS": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 125
+  },
+  "Polk Audio 90-RT": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 125
+  },
+  "Polk Audio 900-LS": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 150
+  },
+  "Polk Audio Atrium 4": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 80
+  },
+  "Polk Audio Atrium 5": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 100
+  },
+  "Polk Audio Atrium 6": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 100
+  },
+  "Polk Audio Atrium 8 SDI": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Polk Audio Atrium Sat300": {
+   "sensitivity": 83,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 100
+  },
+  "Polk Audio CS10": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Polk Audio CSI A4": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 180
+  },
+  "Polk Audio CSI A6": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 200
+  },
+  "Polk Audio FXI A4": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 150
+  },
+  "Polk Audio Legend L100": {
+   "sensitivity": 85.5,
+   "nominal": 4,
+   "minimum": 3,
+   "recMin": null,
+   "recMax": null
+  },
+  "Polk Audio Legend L200": {
+   "sensitivity": 85.5,
+   "nominal": 4,
+   "minimum": 3.6,
+   "recMin": null,
+   "recMax": null
+  },
+  "Polk Audio Legend L400": {
+   "sensitivity": 87.5,
+   "nominal": 4,
+   "minimum": 3.4,
+   "recMin": null,
+   "recMax": null
+  },
+  "Polk Audio Legend L600": {
+   "sensitivity": 86,
+   "nominal": 4,
+   "minimum": 3.3,
+   "recMin": null,
+   "recMax": null
+  },
+  "Polk Audio Legend L800": {
+   "sensitivity": 87,
+   "nominal": 4,
+   "minimum": 2.8,
+   "recMin": 25,
+   "recMax": 300
+  },
+  "Polk Audio LSi M703": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 200
+  },
+  "Polk Audio LSi M704C": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 200
+  },
+  "Polk Audio LSi M706C": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Polk Audio LSi M707": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 300
+  },
+  "Polk Audio MC60": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 100
+  },
+  "Polk Audio MC80": {
+   "sensitivity": 92,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 100
+  },
+  "Polk Audio Monitor 40 II": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Polk Audio Monitor 60 Series II": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Polk Audio Monitor 70 Series II": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 275
+  },
+  "Polk Audio Monitor CS1 II": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 125
+  },
+  "Polk Audio Monitor XT15": {
+   "sensitivity": 86,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 150
+  },
+  "Polk Audio Monitor XT20": {
+   "sensitivity": 87,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 200
+  },
+  "Polk Audio Monitor XT30": {
+   "sensitivity": 89,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 200
+  },
+  "Polk Audio Monitor XT35": {
+   "sensitivity": 87,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 25,
+   "recMax": 200
+  },
+  "Polk Audio Monitor XT60": {
+   "sensitivity": 86,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 25,
+   "recMax": 200
+  },
+  "Polk Audio Monitor XT70": {
+   "sensitivity": 89,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 25,
+   "recMax": 200
+  },
+  "Polk Audio Monitor XT90": {
+   "sensitivity": 89,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 100
+  },
+  "Polk Audio OWM3": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 100
+  },
+  "Polk Audio OWM5": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 150
+  },
+  "Polk Audio Patio 200": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Polk Audio RC55i": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Polk Audio RC65i": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 100
+  },
+  "Polk Audio Reserve R100": {
+   "sensitivity": 86,
+   "nominal": null,
+   "minimum": 3.6,
+   "recMin": 30,
+   "recMax": 150
+  },
+  "Polk Audio Reserve R200": {
+   "sensitivity": 86,
+   "nominal": null,
+   "minimum": 3.8,
+   "recMin": 30,
+   "recMax": 200
+  },
+  "Polk Audio Reserve R200AE": {
+   "sensitivity": 86,
+   "nominal": null,
+   "minimum": 3.8,
+   "recMin": 30,
+   "recMax": 200
+  },
+  "Polk Audio Reserve R300": {
+   "sensitivity": 86.5,
+   "nominal": null,
+   "minimum": 3.8,
+   "recMin": 30,
+   "recMax": 200
+  },
+  "Polk Audio Reserve R350": {
+   "sensitivity": 87,
+   "nominal": null,
+   "minimum": 3.9,
+   "recMin": 25,
+   "recMax": 200
+  },
+  "Polk Audio Reserve R400": {
+   "sensitivity": 89,
+   "nominal": null,
+   "minimum": 4.1,
+   "recMin": 20,
+   "recMax": 200
+  },
+  "Polk Audio Reserve R500": {
+   "sensitivity": 87,
+   "nominal": null,
+   "minimum": 3.9,
+   "recMin": 25,
+   "recMax": 200
+  },
+  "Polk Audio Reserve R600": {
+   "sensitivity": 87.5,
+   "nominal": null,
+   "minimum": 4,
+   "recMin": 25,
+   "recMax": 200
+  },
+  "Polk Audio Reserve R700": {
+   "sensitivity": 88,
+   "nominal": null,
+   "minimum": 3.6,
+   "recMin": 50,
+   "recMax": 300
+  },
+  "Polk Audio Reserve R900": {
+   "sensitivity": 85.5,
+   "nominal": null,
+   "minimum": 4.2,
+   "recMin": 45,
+   "recMax": 100
+  },
+  "Polk Audio RTi A1": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 125
+  },
+  "Polk Audio RTi A3": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 150
+  },
+  "Polk Audio RTi A5": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 250
+  },
+  "Polk Audio RTi A7": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 300
+  },
+  "Polk Audio RTi A9": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 500
+  },
+  "Polk Audio Signature Elite ES10": {
+   "sensitivity": 84,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 100
+  },
+  "Polk Audio Signature Elite ES15": {
+   "sensitivity": 85,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 100
+  },
+  "Polk Audio Signature Elite ES20": {
+   "sensitivity": 86,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 125
+  },
+  "Polk Audio Signature Elite ES30": {
+   "sensitivity": 88,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 125
+  },
+  "Polk Audio Signature Elite ES35": {
+   "sensitivity": 89,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 150
+  },
+  "Polk Audio Signature Elite ES50": {
+   "sensitivity": 88,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 40,
+   "recMax": 200
+  },
+  "Polk Audio Signature Elite ES55": {
+   "sensitivity": 89,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 40,
+   "recMax": 200
+  },
+  "Polk Audio Signature Elite ES60": {
+   "sensitivity": 90,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 300
+  },
+  "Polk Audio Signature Elite ES90": {
+   "sensitivity": 85,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 150
+  },
+  "Polk Audio Signature S10": {
+   "sensitivity": 87,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 100
+  },
+  "Polk Audio Signature S15": null,
+  "Polk Audio Signature S20": {
+   "sensitivity": null,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 125
+  },
+  "Polk Audio Signature S30": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 125
+  },
+  "Polk Audio Signature S35": null,
+  "Polk Audio Signature S50": {
+   "sensitivity": 89,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 150
+  },
+  "Polk Audio Signature S55": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Polk Audio Signature S60": {
+   "sensitivity": 90,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 300
+  },
+  "Polk Audio T15": {
+   "sensitivity": 89,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 100
+  },
+  "Polk Audio T30": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Polk Audio T50": {
+   "sensitivity": 89,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 25,
+   "recMax": 200
+  },
+  "Polk Audio TL1": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 100
+  },
+  "Polk Audio TL1 Center": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 125
+  },
+  "Polk Audio TL2": {
+   "sensitivity": null,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Polk Audio TL3": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Polk Audio TL3 Center": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Polk Audio TSi100": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Polk Audio TSi200": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 150
+  },
+  "Polk Audio TSi300": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 20,
+   "recMax": 150
+  },
+  "Polk Audio TSi400": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Polk Audio TSi500": {
+   "sensitivity": 91,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Polk Audio V60": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 100
+  },
+  "Polk Audio V60 Slim": {
+   "sensitivity": 88,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 100
+  },
+  "Polk Audio V65": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 125
+  },
+  "Polk Audio V6S": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Polk Audio V80": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 100
+  },
+  "Polk Audio V85": {
+   "sensitivity": 90,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 125
+  },
+  "Polk Audio VT60": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
   "Q Acoustics 3010c": {
    "sensitivity": 85,
    "nominal": 6,
