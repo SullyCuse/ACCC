@@ -1317,6 +1317,26 @@
    "power4": 600
   },
   "Emotiva XSP-2": null,
+  "Eversolo AMP-F10": {
+   "power8": 200,
+   "power4": 320
+  },
+  "Eversolo AMP-F2": {
+   "power8": 145,
+   "power4": 250
+  },
+  "Eversolo AMP-F8": {
+   "power8": 180,
+   "power4": 280
+  },
+  "Eversolo Play": {
+   "power8": 60,
+   "power4": 110
+  },
+  "Eversolo Play Power": {
+   "power8": 150,
+   "power4": 300
+  },
   "FiiO Air Amp": {
    "power8": 90,
    "power4": 120
@@ -10687,6 +10707,13 @@
    "minimum": null,
    "recMin": 100,
    "recMax": null
+  },
+  "Eversolo SE100": {
+   "sensitivity": 88,
+   "nominal": 4,
+   "minimum": 3.2,
+   "recMin": 20,
+   "recMax": 100
   },
   "FiiO SA1": null,
   "FiiO SP3": {
