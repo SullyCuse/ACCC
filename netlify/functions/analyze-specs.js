@@ -1,9 +1,9 @@
 const https = require("https");
-const { URL } = require("url");
 const crypto = require("crypto");
 const { logEvent } = require("./_lib/log-event");
 const CONN_TYPES = require("./_lib/conn-types");
 const { brandOf } = require("./_lib/brands");
+const { getCorrections, loadRows } = require("./_lib/spec-db");
 // Every brand in the catalogue, normalized, plus the first word of each multi-word
 // brand ("Fosi" for "Fosi Audio"); built once per catalogue object.
 const brandCache = new WeakMap();
@@ -19,98 +19,6 @@ function brandNames(corrections, normalize) {
     brandCache.set(corrections, set);
   }
   return set;
-}
-
-// Module-level cache — persists across warm Lambda invocations (~5 min TTL)
-let _cache = null;
-let _cacheAt = 0;
-let _sources = {};   // DB row name -> source_url, refreshed with _cache
-const CACHE_TTL = 5 * 60 * 1000;
-
-// Page through component_specs: the Data API caps every response at the
-// project's "Max rows" setting (1000), and past that rows would silently
-// drop out of matching. count=exact puts the table total in Content-Range,
-// so paging stops on the real row count whatever the cap is set to.
-const SPEC_PAGE = 1000;
-
-function fetchSpecsPage(offset, timeoutMs) {
-  return new Promise((resolve) => {
-    const { hostname, pathname, search } = new URL(
-      `${process.env.SUPABASE_URL}/rest/v1/component_specs?select=name,specs,source_url&order=name&limit=${SPEC_PAGE}&offset=${offset}`
-    );
-    const req = https.request({
-      hostname, path: pathname + search, method: "GET",
-      headers: {
-        "apikey": process.env.SUPABASE_ANON_KEY,
-        "Authorization": `Bearer ${process.env.SUPABASE_ANON_KEY}`,
-        "Prefer": "count=exact"
-      }
-    }, res => {
-      let d = "";
-      res.setEncoding("utf8");
-      res.on("data", c => d += c);
-      res.on("end", () => {
-        try {
-          const rows = JSON.parse(d);
-          const total = parseInt(String(res.headers["content-range"] || "").split("/")[1], 10);
-          if (Array.isArray(rows) && Number.isFinite(total)) return resolve({ rows, total });
-        } catch {}
-        resolve(null); // HTTP error body, non-array payload, missing count, or parse failure
-      });
-    });
-    req.on("error", () => resolve(null));
-    req.setTimeout(timeoutMs, () => { req.destroy(); resolve(null); });
-    req.end();
-  });
-}
-
-// One timeout budget covers all pages, so the retry logic in getCorrections()
-// keeps its worst case. The first page gives the row count; the rest are
-// fetched in parallel so the cold-start wait stays near one page as the
-// catalog grows.
-async function fetchSpecs(timeoutMs) {
-  const deadline = Date.now() + timeoutMs;
-  const first = await fetchSpecsPage(0, timeoutMs);
-  if (!first) return { map: null, ok: false };
-  const rows = [...first.rows];
-  if (first.rows.length > 0 && rows.length < first.total) {
-    const left = deadline - Date.now();
-    if (left <= 0) return { map: null, ok: false };
-    const offsets = [];
-    for (let o = first.rows.length; o < first.total; o += first.rows.length) offsets.push(o);
-    const pages = await Promise.all(offsets.map(o => fetchSpecsPage(o, left)));
-    if (pages.some(p => !p)) return { map: null, ok: false };
-    for (const p of pages) rows.push(...p.rows);
-  }
-  // Product-page URLs ride alongside; the client turns affiliate retailers'
-  // pages into "Buy at" links.
-  _sources = Object.fromEntries(rows.filter(r => r.source_url).map(r => [r.name, r.source_url]));
-  return { map: Object.fromEntries(rows.map(r => [r.name, r.specs])), ok: true };
-}
-
-// Returns { corrections, ok }. ok=false means the verified-spec DB could not be
-// reached AND no cached copy exists — so every component falls back to an AI
-// estimate and the response should be flagged as unverified.
-async function getCorrections() {
-  if (_cache && Date.now() - _cacheAt < CACHE_TTL) return { corrections: _cache, ok: true };
-
-  // Real failures (paused DB, auth/HTTP errors) return fast, so one retry is cheap
-  // and recovers transient blips. Only retry when the first attempt failed quickly,
-  // so two slow waits can never stack and blow the 10s function budget shared with
-  // the Sonnet call.
-  const t0 = Date.now();
-  let res = await fetchSpecs(3500);
-  if (!res.ok && Date.now() - t0 < 1500) res = await fetchSpecs(2500);
-
-  if (res.ok) {
-    _cache = res.map;
-    _cacheAt = Date.now();
-    return { corrections: _cache, ok: true };
-  }
-  // Fetch failed: a stale cache is still real data and beats guessing; only signal
-  // unavailability when we have nothing verified to offer.
-  if (_cache) return { corrections: _cache, ok: true };
-  return { corrections: {}, ok: false };
 }
 
 function levenshtein(a, b) {
@@ -282,7 +190,11 @@ exports.handler = async (event) => {
       other:     "key electrical specs"
     };
 
-    const { corrections, ok: dbOk } = await getCorrections();
+    let { corrections, ok: dbOk } = await getCorrections();
+    // Match on names, then fetch the matched rows' specs in one query.
+    const matches = components.map(c => findCorrection(c.name, corrections));
+    const rows = await loadRows(matches.filter(Boolean).map(m => m.name));
+    if (!rows) dbOk = false;
     const correctedBlocks = [];
     const needsAI = [];
     const verifiedNames = [];   // components whose specs came from the reported DB (not AI)
@@ -293,14 +205,15 @@ exports.handler = async (event) => {
     const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 
     components.forEach((c, i) => {
-      const corrected = findCorrection(c.name, corrections);
+      const row = matches[i] && rows && rows.get(matches[i].name);
+      const corrected = row && { name: matches[i].name, specs: row.specs };
       if (corrected) {
         correctedBlocks.push(formatCorrectedSpecs(c.name, typeLabels[c.type] || c.type, corrected.specs));
         verifiedNames.push(c.name);
         dbNames[c.name] = corrected.name;
         specHashes[c.name] = crypto.createHash("sha1").update(JSON.stringify(corrected.specs)).digest("hex").slice(0, 12);
         if (norm(corrected.name) !== norm(c.name)) verifiedAs[c.name] = corrected.name;
-        if (_sources[corrected.name]) sourceUrls[c.name] = _sources[corrected.name];
+        if (row.source_url) sourceUrls[c.name] = row.source_url;
       } else {
         needsAI.push({ index: i, component: c });
       }
