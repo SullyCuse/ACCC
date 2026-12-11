@@ -46,6 +46,13 @@ function findCorrection(name, corrections) {
   // Reference series: "ARC Ref 150" = "Audio Research Reference 150".
   name = name.replace(/^\s*arc(?=[\s-]|$)/i, 'Audio Research');
   if (/^\s*audio\s*research(?![a-z])/i.test(name)) name = name.replace(/(^|[^a-z])ref(?![a-z])\.?\s*/gi, '$1Reference ');
+  // Vandersteen: "sig3" / "Signature 3" = "Signature III", a bare "2" before
+  // Signature is the 2Ce (its only Signature model), and "Model 2Ci" = "2Ci".
+  if (/^\s*vandersteen(?![a-z])/i.test(name)) name = name.replace(/(^|\s)model\s+(?=\d+[a-z])/i, '$1').replace(/(?<![a-z])sig(?:nature)?\s*(?:3|iii)(?![a-z0-9])/i, 'Signature III').replace(/(?<![a-z])sig(?:nature)?\s*(?:2|ii)(?![a-z0-9])/i, 'Signature II').replace(/(?<![a-z0-9])2\s+(?=signature)/i, '2Ce ');
+  // Onkyo sold the M-80 and P-80 as its "Icon" series; the DB names omit it.
+  name = name.replace(/^(\s*onkyo\s+)icon\s+/i, '$1');
+  // Klipsch: "RP c504" = "RP-504C", and "RP-14SW" is shorthand for "RP-1400SW".
+  if (/^\s*klipsch(?![a-z])/i.test(name)) name = name.replace(/(?<![a-z])rp[\s-]*c(\d{3})/i, 'RP-$1C').replace(/(?<![a-z])rp[\s-]*(1[0246])sw(?![a-z])/i, (m, d) => 'RP-' + d + '00SW');
   // Mark suffixes: Roman numerals read as digits, so "MKIII", "Mk III" and "MKⅢ" all match "MK3".
   const mk = s => s.replace(/(?<![a-z])(mk)[\s.\-]*(iv|iii|ii|i|[ⅰ-ⅳⅠ-Ⅳ])(?![a-z])/gi, (m, p, r) => p + ({ i: 1, ii: 2, iii: 3, iv: 4, 'ⅰ': 1, 'ⅱ': 2, 'ⅲ': 3, 'ⅳ': 4, 'Ⅰ': 1, 'Ⅱ': 2, 'Ⅲ': 3, 'Ⅳ': 4 })[/[a-z]/i.test(r) ? r.toLowerCase() : r]);
   // Number signs before a model number read alike, so "No. 3", "No 3", "#3", "Nº3"
@@ -151,6 +158,19 @@ function findCorrection(name, corrections) {
     }
     const maxDist = Math.min(2, Math.floor(n.length / 6) + 1);
     if (best && !tie && bestDist <= maxDist) key = best;
+  }
+
+  // A trailing product word ("Emotiva PT2 Pre-Amplifier") can keep a name from
+  // matching: retry without it, but never accept a row named for a different
+  // kind of product ("A5" + "Integrated Amplifier" must not become "A5 Preamplifier").
+  // What is left must still hold a model number, or it names only a brand.
+  if (!key) {
+    const desc = /\s+(?:integrated\s+|power\s+|stereo\s+)?(?:pre-?\s*amp(?:lifier)?|amp(?:lifier)?|receiver|speakers?|subwoofer|turntable)\s*$/i;
+    const bare = name.replace(desc, '');
+    if (bare !== name && /\d/.test(bare)) {
+      const r = findCorrection(bare, corrections);
+      if (r && !desc.test(r.name)) return r;
+    }
   }
 
   return key ? { name: key, specs: corrections[key] } : null;
