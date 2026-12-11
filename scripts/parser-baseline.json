@@ -7583,6 +7583,13 @@
    "recMin": 15,
    "recMax": 125
   },
+  "Boston Acoustics Bravo 20": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 125
+  },
   "Boston Acoustics Bravo Center": {
    "sensitivity": 89,
    "nominal": 8,
@@ -7702,6 +7709,13 @@
    "recMin": 15,
    "recMax": 100
   },
+  "Boston Acoustics CS 225C II": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 175
+  },
   "Boston Acoustics CS 23 II": {
    "sensitivity": 89,
    "nominal": 8,
@@ -7730,6 +7744,13 @@
    "recMin": 10,
    "recMax": 150
   },
+  "Boston Acoustics CS 260 II": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 15,
+   "recMax": 250
+  },
   "Boston Acoustics E-50": {
    "sensitivity": 89,
    "nominal": 8,
@@ -7743,6 +7764,48 @@
    "minimum": null,
    "recMin": 50,
    "recMax": 300
+  },
+  "Boston Acoustics M Center": {
+   "sensitivity": 87,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 200
+  },
+  "Boston Acoustics M Surround": {
+   "sensitivity": 86,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 150
+  },
+  "Boston Acoustics M25": {
+   "sensitivity": 86,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 200
+  },
+  "Boston Acoustics M250": {
+   "sensitivity": 88,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 250
+  },
+  "Boston Acoustics M340": {
+   "sensitivity": 88,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 350
+  },
+  "Boston Acoustics M350": {
+   "sensitivity": 90,
+   "nominal": null,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 500
   },
   "Boston Acoustics MCS-100": {
    "sensitivity": 88,
@@ -7877,6 +7940,13 @@
    "recMin": 10,
    "recMax": 200
   },
+  "Boston Acoustics RS 326": {
+   "sensitivity": 89,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 250
+  },
   "Boston Acoustics RS 334": {
    "sensitivity": 89,
    "nominal": 8,
@@ -7889,6 +7959,13 @@
    "nominal": 8,
    "minimum": null,
    "recMin": 15,
+   "recMax": 100
+  },
+  "Boston Acoustics SoundWare S Satellite": {
+   "sensitivity": 85,
+   "nominal": 8,
+   "minimum": null,
+   "recMin": 10,
    "recMax": 100
   },
   "Boston Acoustics VR-M/EX": {
