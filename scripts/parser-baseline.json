@@ -410,6 +410,209 @@
   },
   "Audio by Van Alstine (AVA) Transcendence 10 RB Preamplifier": null,
   "Audio by Van Alstine (AVA) Vision SLR Preamplifier": null,
+  "Audio Research 100.2": {
+   "power8": 100,
+   "power4": 200
+  },
+  "Audio Research 150.2": {
+   "power8": 150,
+   "power4": 300
+  },
+  "Audio Research 300.2": {
+   "power8": 300,
+   "power4": 500
+  },
+  "Audio Research BL1": null,
+  "Audio Research BL2": null,
+  "Audio Research CA50": null,
+  "Audio Research Classic 120": null,
+  "Audio Research Classic 150": {
+   "power8": 140,
+   "power4": null
+  },
+  "Audio Research Classic 30": null,
+  "Audio Research Classic 60": null,
+  "Audio Research D-80": null,
+  "Audio Research D115": null,
+  "Audio Research D115 Mk II": null,
+  "Audio Research D125": null,
+  "Audio Research D130": {
+   "power8": 130,
+   "power4": 200
+  },
+  "Audio Research D160": null,
+  "Audio Research D200": {
+   "power8": 110,
+   "power4": 200
+  },
+  "Audio Research D240": {
+   "power8": 120,
+   "power4": 240
+  },
+  "Audio Research D240 Mk II": {
+   "power8": 120,
+   "power4": 240
+  },
+  "Audio Research D250": null,
+  "Audio Research D250 Mk II": null,
+  "Audio Research D250 Mk II Servo": null,
+  "Audio Research D300": {
+   "power8": 160,
+   "power4": 300
+  },
+  "Audio Research D40": null,
+  "Audio Research D400": {
+   "power8": 200,
+   "power4": 400
+  },
+  "Audio Research D400 Mk II": {
+   "power8": 200,
+   "power4": 400
+  },
+  "Audio Research D70": null,
+  "Audio Research D70 Mk II": null,
+  "Audio Research D79": null,
+  "Audio Research D79B": null,
+  "Audio Research D79C": null,
+  "Audio Research D90": null,
+  "Audio Research D90B": null,
+  "Audio Research DS225": {
+   "power8": 225,
+   "power4": 360
+  },
+  "Audio Research DS450": {
+   "power8": 450,
+   "power4": 550
+  },
+  "Audio Research DS450M": {
+   "power8": 450,
+   "power4": 650
+  },
+  "Audio Research DSi200": {
+   "power8": 200,
+   "power4": 300
+  },
+  "Audio Research DSPre": null,
+  "Audio Research GS150": null,
+  "Audio Research GSi75": null,
+  "Audio Research GSPre": null,
+  "Audio Research HD220": {
+   "power8": 220,
+   "power4": 380
+  },
+  "Audio Research I/50": null,
+  "Audio Research I/55": null,
+  "Audio Research I/70": null,
+  "Audio Research LP1": null,
+  "Audio Research LS-2": null,
+  "Audio Research LS-3": null,
+  "Audio Research LS1": null,
+  "Audio Research LS10": null,
+  "Audio Research LS12": null,
+  "Audio Research LS15": null,
+  "Audio Research LS16": null,
+  "Audio Research LS2": null,
+  "Audio Research LS2 Mk II": null,
+  "Audio Research LS22": null,
+  "Audio Research LS25": null,
+  "Audio Research LS26": null,
+  "Audio Research LS27": null,
+  "Audio Research LS28SE": null,
+  "Audio Research LS3": null,
+  "Audio Research LS5": null,
+  "Audio Research LS5 Mk II": null,
+  "Audio Research LS5 Mk III": null,
+  "Audio Research LS7": null,
+  "Audio Research LS8": null,
+  "Audio Research LS9": null,
+  "Audio Research M100": null,
+  "Audio Research M300": {
+   "power8": 300,
+   "power4": null
+  },
+  "Audio Research MP1": null,
+  "Audio Research Reference 10": null,
+  "Audio Research Reference 110": null,
+  "Audio Research Reference 150": null,
+  "Audio Research Reference 160M MkII": null,
+  "Audio Research Reference 160S": null,
+  "Audio Research Reference 20": null,
+  "Audio Research Reference 210": null,
+  "Audio Research Reference 250": null,
+  "Audio Research Reference 3": null,
+  "Audio Research Reference 300 Mk II": null,
+  "Audio Research Reference 330M": null,
+  "Audio Research Reference 5": null,
+  "Audio Research Reference 5 SE": null,
+  "Audio Research Reference 6": null,
+  "Audio Research Reference 600": null,
+  "Audio Research Reference 600 Mk II": null,
+  "Audio Research Reference 600 Mk III": null,
+  "Audio Research Reference 610T": null,
+  "Audio Research Reference 6SE": null,
+  "Audio Research Reference 7": null,
+  "Audio Research Reference 75": null,
+  "Audio Research Reference 750": null,
+  "Audio Research Reference 80S": null,
+  "Audio Research Reference Anniversary": null,
+  "Audio Research Reference One": null,
+  "Audio Research Reference Two": null,
+  "Audio Research Reference Two Mk II": null,
+  "Audio Research S-100": {
+   "power8": 100,
+   "power4": 200
+  },
+  "Audio Research S-200": {
+   "power8": 200,
+   "power4": 400
+  },
+  "Audio Research SD135": {
+   "power8": 130,
+   "power4": 230
+  },
+  "Audio Research SDA1": {
+   "power8": 100,
+   "power4": 150
+  },
+  "Audio Research SDP1": null,
+  "Audio Research SP10": null,
+  "Audio Research SP11": null,
+  "Audio Research SP11 Mk II": null,
+  "Audio Research SP12": null,
+  "Audio Research SP14": null,
+  "Audio Research SP15": null,
+  "Audio Research SP16": null,
+  "Audio Research SP17": null,
+  "Audio Research SP20": null,
+  "Audio Research SP6B": null,
+  "Audio Research SP6C": null,
+  "Audio Research SP6E": null,
+  "Audio Research SP7": null,
+  "Audio Research SP8": null,
+  "Audio Research SP9": null,
+  "Audio Research SP9 Mk II": null,
+  "Audio Research SP9 Mk III": null,
+  "Audio Research V35": null,
+  "Audio Research V70": null,
+  "Audio Research VM220": null,
+  "Audio Research VS110": null,
+  "Audio Research VS115": null,
+  "Audio Research VS55": null,
+  "Audio Research VS60": null,
+  "Audio Research VSi55": null,
+  "Audio Research VSi60": null,
+  "Audio Research VT100 Mk II": null,
+  "Audio Research VT100 Mk III": null,
+  "Audio Research VT130SE": null,
+  "Audio Research VT150": null,
+  "Audio Research VT150SE": null,
+  "Audio Research VT200": null,
+  "Audio Research VT200 Mk II": null,
+  "Audio Research VT50": null,
+  "Audio Research VT60": null,
+  "Audio Research VT80 SE": null,
+  "Audio Research VTM120": null,
+  "Audio Research VTM200": null,
   "Audio-Technica AT-BHA100": null,
   "Audioengine N22": {
    "power8": null,
@@ -19732,6 +19935,239 @@
    "recMin": 100,
    "recMax": null
   },
+  "Sonus Faber Aida G2": {
+   "sensitivity": 92,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 100,
+   "recMax": 1000
+  },
+  "Sonus Faber Amati G5": {
+   "sensitivity": 91,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 450
+  },
+  "Sonus Faber Amati Supreme": {
+   "sensitivity": 91,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 600
+  },
+  "Sonus Faber Concertino G4": {
+   "sensitivity": 85,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 150
+  },
+  "Sonus Faber Duetto": null,
+  "Sonus Faber Electa Amator III": {
+   "sensitivity": 88,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 35,
+   "recMax": 125
+  },
+  "Sonus Faber Guarneri G5": {
+   "sensitivity": 86,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 125
+  },
+  "Sonus Faber Il Cremonese": {
+   "sensitivity": 92,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 100,
+   "recMax": 800
+  },
+  "Sonus Faber Il Cremonese EX3ME": {
+   "sensitivity": 92,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 100,
+   "recMax": 800
+  },
+  "Sonus Faber Lilium": {
+   "sensitivity": 92,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 100,
+   "recMax": 800
+  },
+  "Sonus Faber Lumina Center I": {
+   "sensitivity": 87,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 100
+  },
+  "Sonus Faber Lumina I": {
+   "sensitivity": 84,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 100
+  },
+  "Sonus Faber Lumina II": {
+   "sensitivity": 86,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 150
+  },
+  "Sonus Faber Lumina II Amator": {
+   "sensitivity": 86,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 150
+  },
+  "Sonus Faber Lumina III": {
+   "sensitivity": 89,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 250
+  },
+  "Sonus Faber Lumina V": {
+   "sensitivity": 89,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 300
+  },
+  "Sonus Faber Lumina V Amator": {
+   "sensitivity": 89,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 300
+  },
+  "Sonus Faber Maxima Amator": {
+   "sensitivity": 88,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 25,
+   "recMax": 125
+  },
+  "Sonus Faber Olympica Nova Center": {
+   "sensitivity": 90,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 300
+  },
+  "Sonus Faber Olympica Nova I": {
+   "sensitivity": 87,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 250
+  },
+  "Sonus Faber Olympica Nova III": {
+   "sensitivity": 90,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 300
+  },
+  "Sonus Faber Olympica Nova V": {
+   "sensitivity": 90,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 400
+  },
+  "Sonus Faber Olympica Nova W": {
+   "sensitivity": 89,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 200
+  },
+  "Sonus Faber Omnia": null,
+  "Sonus Faber Serafino G2": {
+   "sensitivity": 90,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 300
+  },
+  "Sonus Faber Sonetto Center": {
+   "sensitivity": 88,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 300
+  },
+  "Sonus Faber Sonetto I": {
+   "sensitivity": 86,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 150
+  },
+  "Sonus Faber Sonetto II": {
+   "sensitivity": 87,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 200
+  },
+  "Sonus Faber Sonetto III": {
+   "sensitivity": 88,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 280
+  },
+  "Sonus Faber Sonetto V": {
+   "sensitivity": 89,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 320
+  },
+  "Sonus Faber Sonetto VIII": {
+   "sensitivity": 90,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 400
+  },
+  "Sonus Faber Sonetto Wall": {
+   "sensitivity": 87,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 30,
+   "recMax": 200
+  },
+  "Sonus Faber Stradivari G2": {
+   "sensitivity": 92,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 100,
+   "recMax": 600
+  },
+  "Sonus Faber Suprema": {
+   "sensitivity": 91,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 100,
+   "recMax": 700
+  },
+  "Sonus Faber Vox": {
+   "sensitivity": 90,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 300
+  },
   "Sony APM-007AV": null,
   "Sony APM-090": {
    "sensitivity": 86,
@@ -24678,6 +25114,172 @@
    ],
    "mmLoad": 47000,
    "mcLoadMin": 30,
+   "mcLoadMax": 1000
+  },
+  "Audio Research MCP33": {
+   "hasMC": null,
+   "mmGain": [
+    24
+   ],
+   "mcGain": [],
+   "mmLoad": null,
+   "mcLoadMin": 1,
+   "mcLoadMax": 100
+  },
+  "Audio Research PH1": {
+   "hasMC": true,
+   "mmGain": [],
+   "mcGain": [],
+   "mmLoad": 47000,
+   "mcLoadMin": null,
+   "mcLoadMax": null
+  },
+  "Audio Research PH2": {
+   "hasMC": true,
+   "mmGain": [
+    48
+   ],
+   "mcGain": [
+    48
+   ],
+   "mmLoad": 47000,
+   "mcLoadMin": null,
+   "mcLoadMax": null
+  },
+  "Audio Research PH5": {
+   "hasMC": true,
+   "mmGain": [
+    57.5
+   ],
+   "mcGain": [
+    57.5
+   ],
+   "mmLoad": 47000,
+   "mcLoadMin": 100,
+   "mcLoadMax": 1000
+  },
+  "Audio Research PH6": {
+   "hasMC": true,
+   "mmGain": [
+    58
+   ],
+   "mcGain": [
+    58
+   ],
+   "mmLoad": 47000,
+   "mcLoadMin": 100,
+   "mcLoadMax": 1000
+  },
+  "Audio Research PH7": {
+   "hasMC": true,
+   "mmGain": [
+    57.5
+   ],
+   "mcGain": [
+    57.5
+   ],
+   "mmLoad": 47000,
+   "mcLoadMin": 100,
+   "mcLoadMax": 1000
+  },
+  "Audio Research PH8": {
+   "hasMC": true,
+   "mmGain": [
+    58
+   ],
+   "mcGain": [
+    58
+   ],
+   "mmLoad": 47000,
+   "mcLoadMin": 100,
+   "mcLoadMax": 1000
+  },
+  "Audio Research PH9": {
+   "hasMC": true,
+   "mmGain": [
+    58
+   ],
+   "mcGain": [
+    58
+   ],
+   "mmLoad": 47000,
+   "mcLoadMin": 100,
+   "mcLoadMax": 1000
+  },
+  "Audio Research Reference Phono": {
+   "hasMC": true,
+   "mmGain": [
+    48,
+    69
+   ],
+   "mcGain": [
+    48,
+    69
+   ],
+   "mmLoad": 47000,
+   "mcLoadMin": null,
+   "mcLoadMax": null
+  },
+  "Audio Research Reference Phono 10": {
+   "hasMC": true,
+   "mmGain": [
+    45,
+    51,
+    68,
+    74
+   ],
+   "mcGain": [
+    45,
+    51,
+    68,
+    74
+   ],
+   "mmLoad": 47000,
+   "mcLoadMin": 50,
+   "mcLoadMax": 1000
+  },
+  "Audio Research Reference Phono 2": {
+   "hasMC": true,
+   "mmGain": [
+    45,
+    51,
+    68,
+    74
+   ],
+   "mcGain": [
+    45,
+    51,
+    68,
+    74
+   ],
+   "mmLoad": 47000,
+   "mcLoadMin": 50,
+   "mcLoadMax": 1000
+  },
+  "Audio Research Reference Phono 2 SE": {
+   "hasMC": true,
+   "mmGain": [
+    45,
+    51,
+    68,
+    74
+   ],
+   "mcGain": [
+    45,
+    51,
+    68,
+    74
+   ],
+   "mmLoad": 47000,
+   "mcLoadMin": 50,
+   "mcLoadMax": 1000
+  },
+  "Audio Research Reference Phono 3SE": {
+   "hasMC": true,
+   "mmGain": [],
+   "mcGain": [],
+   "mmLoad": 47000,
+   "mcLoadMin": 50,
    "mcLoadMax": 1000
   },
   "Audio-Technica AT-PEQ30": {
