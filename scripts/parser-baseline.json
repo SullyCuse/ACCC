@@ -816,6 +816,10 @@
    "power8": 200,
    "power4": 350
   },
+  "Cambridge Audio CXA60": {
+   "power8": 60,
+   "power4": 90
+  },
   "Cambridge Audio CXA61": {
    "power8": 60,
    "power4": 90
@@ -881,6 +885,10 @@
    "power4": 125
   },
   "Carver C-1": null,
+  "Carver M-1.0t": {
+   "power8": 200,
+   "power4": 400
+  },
   "Carver M-200t": {
    "power8": 110,
    "power4": null
@@ -888,6 +896,10 @@
   "Carver M-4.0t": {
    "power8": 375,
    "power4": 550
+  },
+  "Carver TFM-15": {
+   "power8": 100,
+   "power4": 140
   },
   "Cyrus 1": {
    "power8": 30,
@@ -919,6 +931,14 @@
   },
   "Denon AVC-A110": {
    "power8": 150,
+   "power4": null
+  },
+  "Denon AVR-1705": {
+   "power8": 75,
+   "power4": null
+  },
+  "Denon AVR-3310CI": {
+   "power8": 130,
    "power4": null
   },
   "Denon AVR-A10H": {
@@ -1227,6 +1247,14 @@
   },
   "Emotiva RMC-1+": null,
   "Emotiva RMC-1L+": null,
+  "Emotiva UPA-1": {
+   "power8": 200,
+   "power4": 350
+  },
+  "Emotiva UPA-2": {
+   "power8": 125,
+   "power4": 185
+  },
   "Emotiva XMC-2+": null,
   "Emotiva XPA C": {
    "power8": 300,
@@ -1255,6 +1283,10 @@
   "Emotiva XPA-4 Gen3": {
    "power8": 300,
    "power4": 490
+  },
+  "Emotiva XPA-5 Gen2": {
+   "power8": 200,
+   "power4": 300
   },
   "Emotiva XPA-5 Gen3": {
    "power8": 300,
@@ -1610,6 +1642,10 @@
    "power8": 55,
    "power4": null
   },
+  "Kenwood KA-5700": {
+   "power8": 40,
+   "power4": null
+  },
   "Kenwood KA-6000": {
    "power8": 70,
    "power4": null
@@ -1955,6 +1991,10 @@
    "power4": 165
   },
   "Loxjie P20": null,
+  "Marantz 2220": {
+   "power8": 20,
+   "power4": 20
+  },
   "Marantz AF01": null,
   "Marantz AMP 10": {
    "power8": 200,
@@ -2502,6 +2542,10 @@
    "power4": null
   },
   "Marantz SR4300": null,
+  "Marantz SR6014": {
+   "power8": 110,
+   "power4": null
+  },
   "Marantz SR7015": {
    "power8": 125,
    "power4": null
@@ -7201,7 +7245,23 @@
    "power4": null
   },
   "Yamaha C-5000": null,
+  "Yamaha CA-1010": {
+   "power8": 90,
+   "power4": 120
+  },
+  "Yamaha CA-410": {
+   "power8": 25,
+   "power4": null
+  },
+  "Yamaha CA-610": {
+   "power8": 40,
+   "power4": 50
+  },
   "Yamaha CX-A5000": null,
+  "Yamaha DSP-A2070": {
+   "power8": 80,
+   "power4": null
+  },
   "Yamaha M-5000": {
    "power8": 100,
    "power4": 200
@@ -13844,6 +13904,13 @@
    "minimum": null,
    "recMin": null,
    "recMax": null
+  },
+  "KEF 104/2": {
+   "sensitivity": null,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 25,
+   "recMax": 200
   },
   "KEF Blade One Meta": {
    "sensitivity": 88,
@@ -25393,6 +25460,16 @@
    "mcLoadMax": 100
   },
   "Cambridge Audio Alva Solo": {
+   "hasMC": false,
+   "mmGain": [
+    39
+   ],
+   "mcGain": [],
+   "mmLoad": 47000,
+   "mcLoadMin": null,
+   "mcLoadMax": null
+  },
+  "Cambridge Audio Azur 551P": {
    "hasMC": false,
    "mmGain": [
     39
