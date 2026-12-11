@@ -3,6 +3,23 @@ const { URL } = require("url");
 const crypto = require("crypto");
 const { logEvent } = require("./_lib/log-event");
 const CONN_TYPES = require("./_lib/conn-types");
+const { brandOf } = require("./_lib/brands");
+// Every brand in the catalogue, normalized, plus the first word of each multi-word
+// brand ("Fosi" for "Fosi Audio"); built once per catalogue object.
+const brandCache = new WeakMap();
+function brandNames(corrections, normalize) {
+  let set = brandCache.get(corrections);
+  if (!set) {
+    set = new Set();
+    for (const k of Object.keys(corrections)) {
+      const b = brandOf(k);
+      set.add(normalize(b));
+      if (b.includes(" ")) set.add(normalize(b.split(" ")[0]));
+    }
+    brandCache.set(corrections, set);
+  }
+  return set;
+}
 
 // Module-level cache — persists across warm Lambda invocations (~5 min TTL)
 let _cache = null;
@@ -129,6 +146,9 @@ function findCorrection(name, corrections) {
   const n = normalize(name);
   const nd = digits(n);
   const userTokens = tokenize(name);
+  // A brand on its own ("marantz") names no product: never bind it to whichever
+  // of that brand's models has the shortest name. No row is named by a brand alone.
+  if (brandNames(corrections, normalize).has(n)) return null;
   // Model code: the tokens containing digits, each joined to a preceding
   // 1–3 letter token that isn't the brand ("NAD C 538" -> "c538", "NAD 3020A" ->
   // "3020a", "Pioneer SX-1250" -> "sx1250", so it never fuzzes to "PL-1250").

@@ -21,6 +21,21 @@
 const https = require("https");
 const { URL } = require("url");
 const { logEvent } = require("./_lib/log-event");
+const { brandOf } = require("./_lib/brands");
+const brandCache = new WeakMap();
+function brandNames(corrections, normalize) {
+  let set = brandCache.get(corrections);
+  if (!set) {
+    set = new Set();
+    for (const k of Object.keys(corrections)) {
+      const b = brandOf(k);
+      set.add(normalize(b));
+      if (b.includes(" ")) set.add(normalize(b.split(" ")[0]));
+    }
+    brandCache.set(corrections, set);
+  }
+  return set;
+}
 
 const MODEL      = "claude-sonnet-5-5";
 const MAX_TOKENS = 2000;
@@ -131,6 +146,7 @@ function findCorrection(name, corrections) {
   const n = normalize(name);
   const nd = digits(n);
   const userTokens = tokenize(name);
+  if (brandNames(corrections, normalize).has(n)) return null;
   const modelCode = s => tokenize(s).map((t, i, a) => /[0-9]/.test(t) ? ((i > 1 && /^[a-z]{1,3}$/.test(a[i - 1])) ? a[i - 1] : '') + t : '').join('');
 
   const plusNorm = s => normalize(s.replace(/\+/g, 'plus'));
