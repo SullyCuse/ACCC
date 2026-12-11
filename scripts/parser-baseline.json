@@ -6874,6 +6874,42 @@
    "recMin": null,
    "recMax": null
   },
+  "Kanto Ora": null,
+  "Kanto Ora4": null,
+  "Kanto Ren": null,
+  "Kanto Tuk": null,
+  "Kanto Tuk Grand": null,
+  "Kanto Tuk Grand Passive": {
+   "sensitivity": null,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Kanto Tuk Passive": {
+   "sensitivity": null,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Kanto Uki": null,
+  "Kanto Yu4": null,
+  "Kanto Yu4 Passive": {
+   "sensitivity": null,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
+  "Kanto Yu6": null,
+  "Kanto Yu6 Passive": {
+   "sensitivity": null,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": null,
+   "recMax": null
+  },
   "KEF Blade One Meta": {
    "sensitivity": 88,
    "nominal": 4,
