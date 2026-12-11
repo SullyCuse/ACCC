@@ -92,8 +92,8 @@ exports.handler = async (event) => {
       return reply(200, r);
     }
 
-    // Same word rules as component-lookup: strip PostgREST syntax, Trio = Kenwood.
-    const words = String(q || "").replace(/[*,()%\\"]/g, " ").trim().split(/\s+/).filter(Boolean).slice(0, 5)
+    // Same word rules as component-lookup: strip PostgREST syntax, Trio = Kenwood, B&W = Bowers & Wilkins.
+    const words = String(q || "").replace(/^\s*(?:b\s*&\s*w|b\s+and\s+w|bw|bowers\s*(?:&|and)?\s*wilkins)(?=[\s-]|$)/i, "Bowers Wilkins").replace(/[*,()%\\"]/g, " ").trim().split(/\s+/).filter(Boolean).slice(0, 5)
       .map(w => /^trio$/i.test(w) ? "Kenwood" : w);
     if (!words.length || words.join("").length < 2) return reply(200, { results: [] }, "public, max-age=300");
     const filter = `and=(${words.map(w => `name.ilike.*${encodeURIComponent(w)}*`).join(",")})`;
