@@ -1,6 +1,6 @@
-name: Weekly manufacturer index
+name: Manufacturer index (Tue/Thu/Sat)
 
-# Every Monday, regenerate specs/brands/index.html (the static manufacturer
+# Every Tuesday, Thursday and Saturday, regenerate specs/brands/index.html (the static manufacturer
 # index of the specs database) from component_specs with scripts/build-brands.js,
 # and commit it with its sitemap lastmod to main; Netlify deploys the commit.
 # The script leaves both files alone when the list is unchanged. Run it by hand
@@ -9,7 +9,7 @@ name: Weekly manufacturer index
 
 on:
   schedule:
-    - cron: "0 7 * * 1"
+    - cron: "0 7 * * 2,4,6"
   workflow_dispatch:
 
 permissions:

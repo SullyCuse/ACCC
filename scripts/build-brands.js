@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Regenerates specs/brands/index.html, the static manufacturer index of the
-// specs database, from component_specs. Run weekly by .github/workflows/brands.yml.
+// specs database, from component_specs. Run Tue/Thu/Sat by .github/workflows/brands.yml.
 //
 //   SUPABASE_URL=... SUPABASE_ANON_KEY=... node scripts/build-brands.js
 //
