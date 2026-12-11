@@ -140,8 +140,11 @@ function findCorrection(name, corrections) {
   // and "№3" match "N°3" (Focal) and "N°3" matches "No. 3" (Sumiko). "No" counts
   // only with a dot or a space, so model codes like "TX-NR1008" are untouched.
   const num = s => s.replace(/(^|[^a-z0-9])(?:n[°º]|№|no\.|no(?=\s)|#)\s*(?=\d)/gi, '$1N ');
-  const normalize = s => mk(num(s)).toLowerCase().replace(/[^a-z0-9]/g, '');
-  const tokenize = s => mk(num(s)).toLowerCase().split(/[\s\-_.]+/).map(t => t.replace(/[^a-z0-9]/g,'')).filter(Boolean);
+  // "α" reads as "alpha" (Sansui AU-α607 = "AU-alpha607"); dropping it made
+  // "AU-α317K" look like a variant of the different "AU-317".
+  const greek = s => s.replace(/[αΑ]/g, 'alpha');
+  const normalize = s => mk(num(greek(s))).toLowerCase().replace(/[^a-z0-9]/g, '');
+  const tokenize = s => mk(num(greek(s))).toLowerCase().split(/[\s\-_.]+/).map(t => t.replace(/[^a-z0-9]/g,'')).filter(Boolean);
   const digits = s => (s.match(/[0-9]/g) || []).join('');
   const n = normalize(name);
   const nd = digits(n);

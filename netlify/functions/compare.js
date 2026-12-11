@@ -140,8 +140,11 @@ function findCorrection(name, corrections) {
   name = name.replace(/^\s*(?:b\s*&\s*w|b\s+and\s+w|bw|bowers\s*(?:&|and)?\s*wilkins)(?=[\s-]|$)/i, 'Bowers & Wilkins');
   const mk = s => s.replace(/(?<![a-z])(mk)[\s.\-]*(iv|iii|ii|i|[ⅰ-ⅳⅠ-Ⅳ])(?![a-z])/gi, (m, p, r) => p + ({ i: 1, ii: 2, iii: 3, iv: 4, 'ⅰ': 1, 'ⅱ': 2, 'ⅲ': 3, 'ⅳ': 4, 'Ⅰ': 1, 'Ⅱ': 2, 'Ⅲ': 3, 'Ⅳ': 4 })[/[a-z]/i.test(r) ? r.toLowerCase() : r]);
   const num = s => s.replace(/(^|[^a-z0-9])(?:n[°º]|№|no\.|no(?=\s)|#)\s*(?=\d)/gi, '$1N ');
-  const normalize = s => mk(num(s)).toLowerCase().replace(/[^a-z0-9]/g, '');
-  const tokenize = s => mk(num(s)).toLowerCase().split(/[\s\-_.]+/).map(t => t.replace(/[^a-z0-9]/g,'')).filter(Boolean);
+  // "α" reads as "alpha" (Sansui AU-α607 = "AU-alpha607"); dropping it made
+  // "AU-α317K" look like a variant of the different "AU-317".
+  const greek = s => s.replace(/[αΑ]/g, 'alpha');
+  const normalize = s => mk(num(greek(s))).toLowerCase().replace(/[^a-z0-9]/g, '');
+  const tokenize = s => mk(num(greek(s))).toLowerCase().split(/[\s\-_.]+/).map(t => t.replace(/[^a-z0-9]/g,'')).filter(Boolean);
   const digits = s => (s.match(/[0-9]/g) || []).join('');
   const n = normalize(name);
   const nd = digits(n);
