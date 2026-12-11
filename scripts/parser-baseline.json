@@ -338,6 +338,14 @@
   "Audio by Van Alstine (AVA) Transcendence 10 RB Preamplifier": null,
   "Audio by Van Alstine (AVA) Vision SLR Preamplifier": null,
   "Audio-Technica AT-BHA100": null,
+  "Audioengine N22": {
+   "power8": null,
+   "power4": 22
+  },
+  "Audioengine N22 Gen 2": {
+   "power8": null,
+   "power4": 50
+  },
   "Audiolab 3000A": {
    "power8": 35,
    "power4": 55
@@ -5087,6 +5095,35 @@
    "minimum": null,
    "recMin": 25,
    "recMax": 150
+  },
+  "Audioengine 512": null,
+  "Audioengine A1": null,
+  "Audioengine A1-MR": null,
+  "Audioengine A2+": null,
+  "Audioengine A2+ Gen 3": null,
+  "Audioengine A2+ Wireless": null,
+  "Audioengine A2+HD": null,
+  "Audioengine A5+ Classic": null,
+  "Audioengine A5+ Wireless": null,
+  "Audioengine B2": null,
+  "Audioengine HD3": null,
+  "Audioengine HD4": null,
+  "Audioengine HD4 Next Gen": null,
+  "Audioengine HD5": null,
+  "Audioengine HD6": null,
+  "Audioengine HDP6": {
+   "sensitivity": null,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 150
+  },
+  "Audioengine P4": {
+   "sensitivity": null,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 10,
+   "recMax": 125
   },
   "Cambridge Audio C155": {
    "sensitivity": null,
