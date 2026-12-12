@@ -24595,6 +24595,18 @@
    "internalOhms": null,
    "loadOhms": 47000
   },
+  "Nagaoka MP-110": {
+   "type": "MM",
+   "outputMv": 5,
+   "internalOhms": null,
+   "loadOhms": 47000
+  },
+  "Nagaoka MP-200": {
+   "type": "MM",
+   "outputMv": 4,
+   "internalOhms": null,
+   "loadOhms": 47000
+  },
   "Pioneer PC-1000II": {
    "type": "MM",
    "outputMv": 2.5,
