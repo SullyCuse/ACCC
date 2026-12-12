@@ -6033,6 +6033,14 @@
    "power8": 200,
    "power4": 400
   },
+  "Shanling CA80": {
+   "power8": 50,
+   "power4": 100
+  },
+  "Shanling EA5 Plus": {
+   "power8": 55,
+   "power4": 100
+  },
   "SMSL A100": {
    "power8": 40,
    "power4": 80
@@ -20161,6 +20169,14 @@
    "recMin": null,
    "recMax": null
   },
+  "Shanling JET": {
+   "sensitivity": 84,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 25,
+   "recMax": 50
+  },
+  "Shanling S0": null,
   "SMSL Tabebuia": {
    "sensitivity": 88,
    "nominal": 4,
