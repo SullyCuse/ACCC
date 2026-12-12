@@ -4973,6 +4973,61 @@
   "Pioneer VSX-D710S": null,
   "Polk Audio Omni A1": null,
   "Polk Audio SWA500": null,
+  "PS Audio BHK Mono 600": {
+   "power8": 600,
+   "power4": 1000
+  },
+  "PS Audio BHK Signature 250": {
+   "power8": 250,
+   "power4": 500
+  },
+  "PS Audio BHK Signature 300": {
+   "power8": 300,
+   "power4": 600
+  },
+  "PS Audio BHK Signature Preamplifier": null,
+  "PS Audio PMG M400": {
+   "power8": 200,
+   "power4": 400
+  },
+  "PS Audio PMG M800": {
+   "power8": 400,
+   "power4": 800
+  },
+  "PS Audio PMG S200": {
+   "power8": 100,
+   "power4": 200
+  },
+  "PS Audio PMG S400": {
+   "power8": 200,
+   "power4": 400
+  },
+  "PS Audio PMG Signature Preamplifier": null,
+  "PS Audio Sprout100": {
+   "power8": 50,
+   "power4": 100
+  },
+  "PS Audio Stellar M1200": {
+   "power8": 600,
+   "power4": 1200
+  },
+  "PS Audio Stellar M700": {
+   "power8": 350,
+   "power4": 700
+  },
+  "PS Audio Stellar S300": {
+   "power8": 140,
+   "power4": 300
+  },
+  "PS Audio Stellar Strata": {
+   "power8": 100,
+   "power4": 150
+  },
+  "PS Audio Stellar Strata MK2": {
+   "power8": 100,
+   "power4": 150
+  },
+  "PS Audio StellarGold Preamplifier": null,
   "Quad 909": {
    "power8": 140,
    "power4": 200
@@ -19439,6 +19494,34 @@
    "recMin": null,
    "recMax": null
   },
+  "PS Audio Aspen FR10": {
+   "sensitivity": 86.5,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 200
+  },
+  "PS Audio Aspen FR20": {
+   "sensitivity": 87,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 300
+  },
+  "PS Audio Aspen FR30": {
+   "sensitivity": 88,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 100,
+   "recMax": 600
+  },
+  "PS Audio Aspen FR5": {
+   "sensitivity": 83.5,
+   "nominal": 6,
+   "minimum": null,
+   "recMin": 50,
+   "recMax": 150
+  },
   "Q Acoustics 3010c": {
    "sensitivity": 85,
    "nominal": 6,
@@ -26048,6 +26131,30 @@
    "mcLoadMax": null
   },
   "Pioneer STP-2": null,
+  "PS Audio PMG Signature Phono Preamplifier": {
+   "hasMC": true,
+   "mmGain": [],
+   "mcGain": [],
+   "mmLoad": 47000,
+   "mcLoadMin": 12,
+   "mcLoadMax": 1000
+  },
+  "PS Audio Stellar Phono Preamplifier": {
+   "hasMC": true,
+   "mmGain": [
+    44,
+    50,
+    56
+   ],
+   "mcGain": [
+    60,
+    66,
+    72
+   ],
+   "mmLoad": 47000,
+   "mcLoadMin": 1,
+   "mcLoadMax": 1000
+  },
   "Rega Aos MC": {
    "hasMC": true,
    "mmGain": [],
