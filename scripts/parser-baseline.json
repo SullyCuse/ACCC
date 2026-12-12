@@ -1426,6 +1426,11 @@
    "power8": 200,
    "power4": 300
   },
+  "iFi iCAN Phantom": null,
+  "iFi iCAN Phantom 1.5": null,
+  "iFi xCAN": null,
+  "iFi ZEN CAN 3": null,
+  "iFi ZEN CAN Signature": null,
   "JBL 6006": null,
   "JBL 6006B": null,
   "JBL 6010": null,
@@ -10986,6 +10991,7 @@
    "recMin": null,
    "recMax": null
   },
+  "iFi Aurora": null,
   "Infinity 2000 II": {
    "sensitivity": null,
    "nominal": 8,
@@ -25643,6 +25649,52 @@
    "mmLoad": null,
    "mcLoadMin": null,
    "mcLoadMax": null
+  },
+  "iFi micro iPhono3 Black Label": {
+   "hasMC": true,
+   "mmGain": [],
+   "mcGain": [],
+   "mmLoad": null,
+   "mcLoadMin": null,
+   "mcLoadMax": null
+  },
+  "iFi ZEN Air Phono": {
+   "hasMC": true,
+   "mmGain": [
+    40
+   ],
+   "mcGain": [
+    64
+   ],
+   "mmLoad": 47000,
+   "mcLoadMin": 1000,
+   "mcLoadMax": 1000
+  },
+  "iFi ZEN Air Phono 2": {
+   "hasMC": true,
+   "mmGain": [
+    40
+   ],
+   "mcGain": [
+    64
+   ],
+   "mmLoad": null,
+   "mcLoadMin": null,
+   "mcLoadMax": null
+  },
+  "iFi ZEN Phono 3": {
+   "hasMC": true,
+   "mmGain": [
+    36
+   ],
+   "mcGain": [
+    48,
+    60,
+    72
+   ],
+   "mmLoad": 47000,
+   "mcLoadMin": 100,
+   "mcLoadMax": 1000
   },
   "Kenwood KA-9021": null,
   "Marantz MC1000": {
