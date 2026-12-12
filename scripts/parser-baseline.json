@@ -1526,6 +1526,12 @@
    "power8": 700,
    "power4": 400
   },
+  "JDS Labs Atom Amp 2": null,
+  "JDS Labs Atom Amp+": null,
+  "JDS Labs CMOYBB": null,
+  "JDS Labs EL Amp": null,
+  "JDS Labs EL Amp II+": null,
+  "JDS Labs Objective2": null,
   "Kenwood 700C": null,
   "Kenwood 700M": {
    "power8": 170,
@@ -6032,6 +6038,14 @@
   "Schiit Wotan": {
    "power8": 200,
    "power4": 400
+  },
+  "Shanling CA80": {
+   "power8": 50,
+   "power4": 100
+  },
+  "Shanling EA5 Plus": {
+   "power8": 55,
+   "power4": 100
   },
   "SMSL A100": {
    "power8": 40,
@@ -20161,6 +20175,14 @@
    "recMin": null,
    "recMax": null
   },
+  "Shanling JET": {
+   "sensitivity": 84,
+   "nominal": 4,
+   "minimum": null,
+   "recMin": 25,
+   "recMax": 50
+  },
+  "Shanling S0": null,
   "SMSL Tabebuia": {
    "sensitivity": 88,
    "nominal": 4,
@@ -25778,6 +25800,27 @@
    "mmLoad": 47000,
    "mcLoadMin": 100,
    "mcLoadMax": 1000
+  },
+  "JDS Labs Atom Phono": {
+   "hasMC": false,
+   "mmGain": [
+    30,
+    40
+   ],
+   "mcGain": [],
+   "mmLoad": 47000,
+   "mcLoadMin": null,
+   "mcLoadMax": null
+  },
+  "JDS Labs PH01": {
+   "hasMC": false,
+   "mmGain": [
+    35
+   ],
+   "mcGain": [],
+   "mmLoad": 47000,
+   "mcLoadMin": null,
+   "mcLoadMax": null
   },
   "Kenwood KA-9021": null,
   "Marantz MC1000": {
