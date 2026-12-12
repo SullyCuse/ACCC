@@ -53,6 +53,10 @@ function findCorrection(name, corrections) {
   name = name.replace(/^(\s*onkyo\s+)icon\s+/i, '$1');
   // Klipsch: "RP c504" = "RP-504C", and "RP-14SW" is shorthand for "RP-1400SW".
   if (/^\s*klipsch(?![a-z])/i.test(name)) name = name.replace(/(?<![a-z])rp[\s-]*c(\d{3})/i, 'RP-$1C').replace(/(?<![a-z])rp[\s-]*(1[0246])sw(?![a-z])/i, (m, d) => 'RP-' + d + '00SW');
+  // PS Audio: "P12" / "Stellar P3" are shorthand for its Power Plants.
+  if (/^\s*ps\s*audio(?![a-z])/i.test(name)) name = name.replace(/(?<![a-z0-9])p(\d{1,2})(?![a-z0-9])/i, 'Power Plant $1');
+  // JDS Labs: "O2" is the Objective2, and "Element 3" the Element III.
+  name = name.replace(/^(\s*jds\s*labs\s+)o2(?![a-z0-9])/i, '$1Objective2').replace(/^(\s*jds\s*labs\s+(?:the\s+)?element\s*)([234])(?![a-z0-9])/i, (m, p, d) => p + ['II', 'III', 'IV'][d - 2]);
   // Mark suffixes: Roman numerals read as digits, so "MKIII", "Mk III" and "MKⅢ" all match "MK3".
   const mk = s => s.replace(/(?<![a-z])(mk)[\s.\-]*(iv|iii|ii|i|[ⅰ-ⅳⅠ-Ⅳ])(?![a-z])/gi, (m, p, r) => p + ({ i: 1, ii: 2, iii: 3, iv: 4, 'ⅰ': 1, 'ⅱ': 2, 'ⅲ': 3, 'ⅳ': 4, 'Ⅰ': 1, 'Ⅱ': 2, 'Ⅲ': 3, 'Ⅳ': 4 })[/[a-z]/i.test(r) ? r.toLowerCase() : r]);
   // Number signs before a model number read alike, so "No. 3", "No 3", "#3", "Nº3"
@@ -62,8 +66,11 @@ function findCorrection(name, corrections) {
   // "α" reads as "alpha" (Sansui AU-α607 = "AU-alpha607"); dropping it made
   // "AU-α317K" look like a variant of the different "AU-317".
   const greek = s => s.replace(/[αΑ]/g, 'alpha');
-  const normalize = s => mk(num(greek(s))).toLowerCase().replace(/[^a-z0-9]/g, '');
-  const tokenize = s => mk(num(greek(s))).toLowerCase().split(/[\s\-_.]+/).map(t => t.replace(/[^a-z0-9]/g,'')).filter(Boolean);
+  // A standalone "II"/"III"/"IV" after a model reads as a mark ("VT100 II" =
+  // "VT100 Mk II"); "PowerPlant" and "Power Plant" are the same words.
+  const roman = s => s.replace(/(?<=[a-z0-9][\s\-]+|\d[a-z]?)(iv|iii|ii)(?![a-z0-9])/gi, r => 'mk' + ({ ii: 2, iii: 3, iv: 4 })[r.toLowerCase()]).replace(/powerplant/gi, 'power plant');
+  const normalize = s => mk(num(greek(roman(s)))).toLowerCase().replace(/[^a-z0-9]/g, '');
+  const tokenize = s => mk(num(greek(roman(s)))).toLowerCase().split(/[\s\-_.]+/).map(t => t.replace(/[^a-z0-9]/g,'')).filter(Boolean);
   const digits = s => (s.match(/[0-9]/g) || []).join('');
   const n = normalize(name);
   const nd = digits(n);
@@ -75,6 +82,31 @@ function findCorrection(name, corrections) {
   // 1–3 letter token that isn't the brand ("NAD C 538" -> "c538", "NAD 3020A" ->
   // "3020a", "Pioneer SX-1250" -> "sx1250", so it never fuzzes to "PL-1250").
   const modelCode = s => tokenize(s).map((t, i, a) => /[0-9]/.test(t) ? ((i > 1 && /^[a-z]{1,3}$/.test(a[i - 1])) ? a[i - 1] : '') + t : '').join('');
+  // A variant word after the shared model name makes a different product of the
+  // series ("UA1" vs "UA1 Pro", "ZEN DAC" vs "ZEN DAC 3", "PB-1000" vs "PB-1000 Pro").
+  // A name-part match that adds one, or drops a typed one, names another model.
+  // Before the model it is a series name ("Polk DSW Pro 440"). A typed one counts
+  // only right after the model name, since typed extras are often ratings
+  // ("607 S3, 8 ohm", "250 W RMS, 500W Max").
+  const VARIANT = /^(?:pro|plus|max|mini|lite|se|le|v\d+|\d+)$/;
+  const clashes = keyTokens =>
+    keyTokens.some((t, i) => !userTokens.includes(t) && VARIANT.test(t) && !keyTokens.slice(i + 1).some(u => userTokens.includes(u))) ||
+    // "Signature" before only a version ("ZEN DAC Signature V2") is a variant too.
+    keyTokens.some((t, i) => t === 'signature' && !userTokens.includes(t) && keyTokens.slice(i + 1).every(u => /^v\d+$/.test(u))) ||
+    userTokens.some((t, i) => i > 0 && !keyTokens.includes(t) && /^(?:pro|plus|max|mini|lite|se|le|v\d+)$/.test(t) && keyTokens.includes(userTokens[i - 1]));
+  // Lowest score wins. A tie is ambiguous and falls through to the next step; a
+  // winner that clashes names another model, so the lookup ends with no match
+  // (VETO) rather than letting a looser step guess. A plus model whose plain twin
+  // is also a candidate drops out first ("Arcam A15 black" -> "A15", not a tie with "A15+").
+  const VETO = {};
+  const glued = s => /[a-z0-9]\+/i.test(s);
+  const pick = cands => {
+    cands = cands.filter(c => !(glued(c.k) && !glued(name) && cands.some(o => !glued(o.k) && normalize(o.k) === normalize(c.k))));
+    const min = Math.min(...cands.map(c => c.score));
+    const top = cands.filter(c => c.score === min);
+    if (top.length !== 1) return undefined;
+    return top[0].clash ? VETO : top[0].k;
+  };
 
   // 1. Exact normalized match. Here alone "+" reads as "plus", so "Halo A23+"
   //    and "Halo A23" stay different products; later steps drop "+" as before.
@@ -103,12 +135,13 @@ function findCorrection(name, corrections) {
 
   // 2. Substring match (handles "Parasound 275" vs "Parasound 275 v1").
   //    Prefer the closest length, so "KEF LS50" binds to "KEF LS50 Meta" rather
-  //    than "KEF LS50 Wireless II". Whole-word matches outrank partial ones, so
-  //    "Schiit Loki" prefers "Schiit Loki Mini+" over "Schiit Lokius". A tie
+  //    than "KEF LS50 Wireless II", but never to a variant (see clashes()).
+  //    Whole-word matches outrank partial ones, so "Schiit Loki" never binds
+  //    to "Schiit Lokius". A tie
   //    falls through to later steps. A partial match must keep the same digits,
   //    so "Pioneer PL-518" never binds to "Pioneer PL-5".
   if (!key) {
-    let best = null, bestDiff = Infinity, tie = false;
+    const cands = [];
     for (const k of Object.keys(corrections)) {
       const nk = normalize(k);
       if (!nk.includes(n) && !n.includes(nk)) continue;
@@ -116,11 +149,10 @@ function findCorrection(name, corrections) {
       const whole = nk.includes(n) ? userTokens.every(t => keyTokens.includes(t))
                                    : keyTokens.every(t => userTokens.includes(t));
       if (!whole && digits(nk) !== nd) continue;
-      const diff = Math.abs(nk.length - n.length) + (whole ? 0 : 1000);
-      if (diff < bestDiff) { bestDiff = diff; best = k; tie = false; }
-      else if (diff === bestDiff) tie = true;
+      cands.push({ k, score: Math.abs(nk.length - n.length) + (whole ? 0 : 1000), clash: whole && clashes(keyTokens) });
     }
-    if (best && !tie) key = best;
+    key = pick(cands);
+    if (key === VETO) return null;
   }
 
   // 3. Token subset match (handles "Wharfedale 5.1" vs "Wharfedale Evo 5.1").
@@ -130,15 +162,14 @@ function findCorrection(name, corrections) {
   //    "Fosi Audio V3" rather than "Fosi Audio V3 Mono"; a tie is ambiguous and
   //    falls through.
   if (!key && userTokens.length > 0) {
-    let best = null, bestExtra = Infinity, tie = false;
+    const cands = [];
     for (const k of Object.keys(corrections)) {
       const keyTokens = tokenize(k);
       if (digits(normalize(k)) !== nd || !userTokens.every(t => keyTokens.includes(t))) continue;
-      const extra = keyTokens.length - userTokens.length;
-      if (extra < bestExtra) { bestExtra = extra; best = k; tie = false; }
-      else if (extra === bestExtra) tie = true;
+      cands.push({ k, score: keyTokens.length - userTokens.length, clash: clashes(keyTokens) });
     }
-    if (best && !tie) key = best;
+    key = pick(cands);
+    if (key === VETO) return null;
   }
 
   // 4. Fuzzy fallback for letter typos (handles "Wharefedale" -> "Wharfedale").

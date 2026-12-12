@@ -65,19 +65,36 @@ function findCorrection(name, corrections) {
   if (/^\s*vandersteen(?![a-z])/i.test(name)) name = name.replace(/(^|\s)model\s+(?=\d+[a-z])/i, '$1').replace(/(?<![a-z])sig(?:nature)?\s*(?:3|iii)(?![a-z0-9])/i, 'Signature III').replace(/(?<![a-z])sig(?:nature)?\s*(?:2|ii)(?![a-z0-9])/i, 'Signature II').replace(/(?<![a-z0-9])2\s+(?=signature)/i, '2Ce ');
   name = name.replace(/^(\s*onkyo\s+)icon\s+/i, '$1');
   if (/^\s*klipsch(?![a-z])/i.test(name)) name = name.replace(/(?<![a-z])rp[\s-]*c(\d{3})/i, 'RP-$1C').replace(/(?<![a-z])rp[\s-]*(1[0246])sw(?![a-z])/i, (m, d) => 'RP-' + d + '00SW');
+  if (/^\s*ps\s*audio(?![a-z])/i.test(name)) name = name.replace(/(?<![a-z0-9])p(\d{1,2})(?![a-z0-9])/i, 'Power Plant $1');
+  name = name.replace(/^(\s*jds\s*labs\s+)o2(?![a-z0-9])/i, '$1Objective2').replace(/^(\s*jds\s*labs\s+(?:the\s+)?element\s*)([234])(?![a-z0-9])/i, (m, p, d) => p + ['II', 'III', 'IV'][d - 2]);
   const mk = s => s.replace(/(?<![a-z])(mk)[\s.\-]*(iv|iii|ii|i|[ⅰ-ⅳⅠ-Ⅳ])(?![a-z])/gi, (m, p, r) => p + ({ i: 1, ii: 2, iii: 3, iv: 4, 'ⅰ': 1, 'ⅱ': 2, 'ⅲ': 3, 'ⅳ': 4, 'Ⅰ': 1, 'Ⅱ': 2, 'Ⅲ': 3, 'Ⅳ': 4 })[/[a-z]/i.test(r) ? r.toLowerCase() : r]);
   const num = s => s.replace(/(^|[^a-z0-9])(?:n[°º]|№|no\.|no(?=\s)|#)\s*(?=\d)/gi, '$1N ');
   // "α" reads as "alpha" (Sansui AU-α607 = "AU-alpha607"); dropping it made
   // "AU-α317K" look like a variant of the different "AU-317".
   const greek = s => s.replace(/[αΑ]/g, 'alpha');
-  const normalize = s => mk(num(greek(s))).toLowerCase().replace(/[^a-z0-9]/g, '');
-  const tokenize = s => mk(num(greek(s))).toLowerCase().split(/[\s\-_.]+/).map(t => t.replace(/[^a-z0-9]/g,'')).filter(Boolean);
+  const roman = s => s.replace(/(?<=[a-z0-9][\s\-]+|\d[a-z]?)(iv|iii|ii)(?![a-z0-9])/gi, r => 'mk' + ({ ii: 2, iii: 3, iv: 4 })[r.toLowerCase()]).replace(/powerplant/gi, 'power plant');
+  const normalize = s => mk(num(greek(roman(s)))).toLowerCase().replace(/[^a-z0-9]/g, '');
+  const tokenize = s => mk(num(greek(roman(s)))).toLowerCase().split(/[\s\-_.]+/).map(t => t.replace(/[^a-z0-9]/g,'')).filter(Boolean);
   const digits = s => (s.match(/[0-9]/g) || []).join('');
   const n = normalize(name);
   const nd = digits(n);
   const userTokens = tokenize(name);
   if (brandNames(corrections, normalize).has(n)) return null;
   const modelCode = s => tokenize(s).map((t, i, a) => /[0-9]/.test(t) ? ((i > 1 && /^[a-z]{1,3}$/.test(a[i - 1])) ? a[i - 1] : '') + t : '').join('');
+  const VARIANT = /^(?:pro|plus|max|mini|lite|se|le|v\d+|\d+)$/;
+  const clashes = keyTokens =>
+    keyTokens.some((t, i) => !userTokens.includes(t) && VARIANT.test(t) && !keyTokens.slice(i + 1).some(u => userTokens.includes(u))) ||
+    keyTokens.some((t, i) => t === 'signature' && !userTokens.includes(t) && keyTokens.slice(i + 1).every(u => /^v\d+$/.test(u))) ||
+    userTokens.some((t, i) => i > 0 && !keyTokens.includes(t) && /^(?:pro|plus|max|mini|lite|se|le|v\d+)$/.test(t) && keyTokens.includes(userTokens[i - 1]));
+  const VETO = {};
+  const glued = s => /[a-z0-9]\+/i.test(s);
+  const pick = cands => {
+    cands = cands.filter(c => !(glued(c.k) && !glued(name) && cands.some(o => !glued(o.k) && normalize(o.k) === normalize(c.k))));
+    const min = Math.min(...cands.map(c => c.score));
+    const top = cands.filter(c => c.score === min);
+    if (top.length !== 1) return undefined;
+    return top[0].clash ? VETO : top[0].k;
+  };
 
   const plusNorm = s => normalize(s.replace(/\+/g, 'plus'));
   const np = plusNorm(name);
@@ -102,7 +119,7 @@ function findCorrection(name, corrections) {
     if (best && !tie) key = best;
   }
   if (!key) {
-    let best = null, bestDiff = Infinity, tie = false;
+    const cands = [];
     for (const k of Object.keys(corrections)) {
       const nk = normalize(k);
       if (!nk.includes(n) && !n.includes(nk)) continue;
@@ -110,22 +127,20 @@ function findCorrection(name, corrections) {
       const whole = nk.includes(n) ? userTokens.every(t => keyTokens.includes(t))
                                    : keyTokens.every(t => userTokens.includes(t));
       if (!whole && digits(nk) !== nd) continue;
-      const diff = Math.abs(nk.length - n.length) + (whole ? 0 : 1000);
-      if (diff < bestDiff) { bestDiff = diff; best = k; tie = false; }
-      else if (diff === bestDiff) tie = true;
+      cands.push({ k, score: Math.abs(nk.length - n.length) + (whole ? 0 : 1000), clash: whole && clashes(keyTokens) });
     }
-    if (best && !tie) key = best;
+    key = pick(cands);
+    if (key === VETO) return null;
   }
   if (!key && userTokens.length > 0) {
-    let best = null, bestExtra = Infinity, tie = false;
+    const cands = [];
     for (const k of Object.keys(corrections)) {
       const keyTokens = tokenize(k);
       if (digits(normalize(k)) !== nd || !userTokens.every(t => keyTokens.includes(t))) continue;
-      const extra = keyTokens.length - userTokens.length;
-      if (extra < bestExtra) { bestExtra = extra; best = k; tie = false; }
-      else if (extra === bestExtra) tie = true;
+      cands.push({ k, score: keyTokens.length - userTokens.length, clash: clashes(keyTokens) });
     }
-    if (best && !tie) key = best;
+    key = pick(cands);
+    if (key === VETO) return null;
   }
   if (!key && n.length >= 5) {
     const um = modelCode(name);
