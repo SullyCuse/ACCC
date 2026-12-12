@@ -1426,6 +1426,13 @@
    "power8": 200,
    "power4": 300
   },
+  "HiFiMan EF1000 Amplifier": {
+   "power8": 50,
+   "power4": null
+  },
+  "HiFiMan GA-10": null,
+  "HiFiMan Prelude": null,
+  "HiFiMan Shangri-La Jr Hybrid Amplifier": null,
   "iFi iCAN Phantom": null,
   "iFi iCAN Phantom 1.5": null,
   "iFi xCAN": null,
