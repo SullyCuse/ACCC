@@ -4,7 +4,7 @@ const { PARSERS, CATEGORIES } = require("./_lib/parse-specs");
 
 // Search component_specs by name for the compatibility checker and return the
 // numbers it needs, parsed from the free-text specs. GET ?kind=amp|speaker|
-// cartridge|phono&q=<text>. Read-only; uses the same anon key as the other functions.
+// cartridge|phono|source|ampin&q=<text>. Read-only; uses the same anon key as the other functions.
 
 const headers = {
   "Content-Type": "application/json",

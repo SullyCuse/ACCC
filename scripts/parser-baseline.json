@@ -26496,5 +26496,9868 @@
    "mcLoadMin": 99,
    "mcLoadMax": 1000
   }
+ },
+ "source": {
+  "Advance Paris ACD APEX": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "Advance Paris UX-1": null,
+  "Advance Paris WTX-1100": null,
+  "Advance Paris WTX-MicroStream": null,
+  "Advance Paris WTX-StreamTubes": null,
+  "Advance Paris X-CD7": null,
+  "Advance Paris X-CD9": null,
+  "AIYIMA D07": {
+   "rca": 2,
+   "xlr": null
+  },
+  "AIYIMA D20": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "AIYIMA DAC-A2": {
+   "rca": 2.3,
+   "xlr": null
+  },
+  "AIYIMA DAC-A2 Pro": {
+   "rca": 1.8,
+   "xlr": null
+  },
+  "AIYIMA DAC-A7": null,
+  "Ampapa Q1": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "Aqua LinQ with HQPlayer Module": null,
+  "Arcam airDAC": {
+   "rca": 2.15,
+   "xlr": null
+  },
+  "Arcam CD25": {
+   "rca": null,
+   "xlr": 4.4
+  },
+  "Arcam CD5": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Arcam CDS50": {
+   "rca": 2.2,
+   "xlr": 4.5
+  },
+  "Arcam DiVA CD192": {
+   "rca": 2.2,
+   "xlr": null
+  },
+  "Arcam DiVA CD62": {
+   "rca": 2.3,
+   "xlr": null
+  },
+  "Arcam DiVA CD72": {
+   "rca": 2.3,
+   "xlr": null
+  },
+  "Arcam DiVA CD73": {
+   "rca": 2.2,
+   "xlr": null
+  },
+  "Arcam DiVA CD82": {
+   "rca": 2.3,
+   "xlr": null
+  },
+  "Arcam DiVA CD92": {
+   "rca": 2.3,
+   "xlr": null
+  },
+  "Arcam DiVA CD93": {
+   "rca": 2.2,
+   "xlr": null
+  },
+  "Arcam FMJ CD17": {
+   "rca": 2.3,
+   "xlr": null
+  },
+  "Arcam FMJ CD23": {
+   "rca": 2.3,
+   "xlr": null
+  },
+  "Arcam FMJ CD33": {
+   "rca": 2.2,
+   "xlr": null
+  },
+  "Arcam FMJ CD36": {
+   "rca": 2.2,
+   "xlr": null
+  },
+  "Arcam FMJ CD37": {
+   "rca": 2.3,
+   "xlr": null
+  },
+  "Arcam FMJ CDS27": {
+   "rca": 2.2,
+   "xlr": null
+  },
+  "Arcam FMJ D33": {
+   "rca": 2.2,
+   "xlr": null
+  },
+  "Arcam irDAC": {
+   "rca": 2.2,
+   "xlr": null
+  },
+  "Arcam irDAC-II": null,
+  "Arcam rBlink": {
+   "rca": 2.15,
+   "xlr": null
+  },
+  "Arcam rDAC": {
+   "rca": 2.1,
+   "xlr": null
+  },
+  "Arcam rLink": {
+   "rca": 2.15,
+   "xlr": null
+  },
+  "Arcam rPAC": {
+   "rca": 2.15,
+   "xlr": null
+  },
+  "Arcam rPlay": {
+   "rca": 2.15,
+   "xlr": null
+  },
+  "Arcam SonLink": {
+   "rca": 2.15,
+   "xlr": null
+  },
+  "Arcam ST25": null,
+  "Arcam ST5": null,
+  "Arcam ST60": {
+   "rca": 2.2,
+   "xlr": 4.5
+  },
+  "Audio by Van Alstine (AVA) DAC 2": {
+   "rca": 1.9798989873223327,
+   "xlr": 3.8890872965260113
+  },
+  "Audio by Van Alstine (AVA) DVA Digital Preamplifier": {
+   "rca": 3.9597979746446654,
+   "xlr": 7.919595949289331
+  },
+  "Audio Research CD1": {
+   "rca": 2.1,
+   "xlr": 4.2
+  },
+  "Audio Research CD2": {
+   "rca": 2.1,
+   "xlr": 4.2
+  },
+  "Audio Research CD3": {
+   "rca": 2.7,
+   "xlr": 5.4
+  },
+  "Audio Research CD5": {
+   "rca": 2.6,
+   "xlr": 5.2
+  },
+  "Audio Research CD6": {
+   "rca": null,
+   "xlr": 5
+  },
+  "Audio Research DAC1": {
+   "rca": 1.75,
+   "xlr": null
+  },
+  "Audio Research DAC2": null,
+  "Audio Research DAC3": null,
+  "Audio Research DAC3 Mk II": null,
+  "Audio Research DAC5": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "Audio Research DAC7": {
+   "rca": 2.6,
+   "xlr": 5.2
+  },
+  "Audio Research DAC9": {
+   "rca": 1.9,
+   "xlr": 3.8
+  },
+  "Audio Research Reference CD7": {
+   "rca": 2.7,
+   "xlr": 5.4
+  },
+  "Audio Research Reference CD8": {
+   "rca": 1.8,
+   "xlr": 3.6
+  },
+  "Audio Research Reference CD9": {
+   "rca": null,
+   "xlr": 5
+  },
+  "Audio Research Reference CD9 SE": {
+   "rca": null,
+   "xlr": 5
+  },
+  "Audio Research Reference DAC": {
+   "rca": null,
+   "xlr": 2
+  },
+  "Audioengine B-Fi": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Audioengine B1": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Audioengine D1": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Audioengine D1P": {
+   "rca": 2.05,
+   "xlr": null
+  },
+  "Audioengine D2": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Audioengine D3": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Audioengine DAC3": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Audioengine HXL": {
+   "rca": 2.06,
+   "xlr": 4.09
+  },
+  "Audiolab 3000CD": {
+   "rca": 2.1,
+   "xlr": 4.2
+  },
+  "Audiolab 6000CDT": null,
+  "Audiolab 6000CDT MkII": null,
+  "Audiolab 6000N Play": null,
+  "Audiolab 7000CDT": null,
+  "Audiolab 7000N Play": {
+   "rca": 2.1,
+   "xlr": null
+  },
+  "Audiolab 8300CD": {
+   "rca": 2.1,
+   "xlr": 4.2
+  },
+  "Audiolab 8300CDQ": {
+   "rca": 2.1,
+   "xlr": 4.2
+  },
+  "Audiolab 9000CDT": null,
+  "Audiolab 9000N": {
+   "rca": 2.05,
+   "xlr": null
+  },
+  "Audiolab D7": {
+   "rca": 2.05,
+   "xlr": 4.1
+  },
+  "Audiolab D9": {
+   "rca": 2.05,
+   "xlr": 4.1
+  },
+  "Audiolab M-DAC MINI": {
+   "rca": 5,
+   "xlr": null
+  },
+  "Audiolab M-DAC nano": null,
+  "Audiolab M-DAC+": {
+   "rca": 2.25,
+   "xlr": 4.5
+  },
+  "Bryston BCD-3": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "Bryston BDA-2": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "Bryston BDA-3": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "Bryston BDA-3.14": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "Burson Conductor GT4": null,
+  "Burson Conductor Stellar": null,
+  "Burson Conductor Voyager": null,
+  "Burson Playmate 3": null,
+  "Cambridge Audio AXC25": null,
+  "Cambridge Audio AXC35": null,
+  "Cambridge Audio AXN10": null,
+  "Cambridge Audio Azur 851C": {
+   "rca": 2.2,
+   "xlr": 2.2
+  },
+  "Cambridge Audio Azur 851D": null,
+  "Cambridge Audio Azur 851N": null,
+  "Cambridge Audio CXC": null,
+  "Cambridge Audio CXC V1": null,
+  "Cambridge Audio CXN V1": null,
+  "Cambridge Audio CXN V2": null,
+  "Cambridge Audio CXN V2 (Series 1)": null,
+  "Cambridge Audio CXN100": null,
+  "Cambridge Audio CXN100 SE": null,
+  "Cambridge Audio CXU": null,
+  "Cambridge Audio CXUHD": null,
+  "Cambridge Audio DacMagic 100": {
+   "rca": 2.3,
+   "xlr": null
+  },
+  "Cambridge Audio DacMagic 200M": {
+   "rca": 2.1,
+   "xlr": 4.2
+  },
+  "Cambridge Audio DacMagic Plus": {
+   "rca": 2.1,
+   "xlr": 4.2
+  },
+  "Cambridge Audio DacMagic XS": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Cambridge Audio Edge NQ": {
+   "rca": 6,
+   "xlr": 6
+  },
+  "Cambridge Audio Evo CD": null,
+  "Cambridge Audio EXN100": null,
+  "Cambridge Audio MXN10": null,
+  "Cambridge Audio NP30": null,
+  "Cambridge Audio Stream Magic 6": null,
+  "Cambridge Audio Stream Magic 6 V2": null,
+  "Cyrus DAD7": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Denafrips Arcas": null,
+  "Denafrips Arce": null,
+  "Denafrips Ares 15th": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "Denafrips Enyo 15th": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "Denafrips Erato": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "Denafrips Gaia 15th": null,
+  "Denafrips Hermes 15th": null,
+  "Denafrips Iris 15th": null,
+  "Denafrips Pontus 15th": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "Denafrips Terminator 15th": {
+   "rca": 2.15,
+   "xlr": 4.3
+  },
+  "Denafrips Terminator Plus 15th": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "Denafrips Venus 15th": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "Denon DCD-1700NE": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Denon DCD-3000NE": {
+   "rca": 2.2,
+   "xlr": null
+  },
+  "Denon DCD-600NE": null,
+  "Denon DCD-900NE": null,
+  "Denon DNP-800NE": null,
+  "Denon HEOS Link HS2": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Douk Audio C100 PRO": {
+   "rca": 2.2,
+   "xlr": null
+  },
+  "Douk Audio DAC-Q11": {
+   "rca": 1.8,
+   "xlr": null
+  },
+  "Douk Audio DAC-T1 PRO": {
+   "rca": 2.4,
+   "xlr": null
+  },
+  "Douk Audio K5": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Douk Audio P1": {
+   "rca": 2.3,
+   "xlr": null
+  },
+  "Douk Audio P1 PLUS": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Douk Audio Q100": {
+   "rca": 2.3,
+   "xlr": 4.5
+  },
+  "Douk Audio Q2PRO": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Douk Audio U2": null,
+  "Douk Audio U2 PRO": null,
+  "Douk Audio U2-PRO-FC": null,
+  "Douk Audio Z1": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Emotiva BasX CD1": {
+   "rca": 2.35,
+   "xlr": null
+  },
+  "Emotiva DRD-1": {
+   "rca": 2.1,
+   "xlr": 4.2
+  },
+  "Emotiva DRS-1": {
+   "rca": 2.1,
+   "xlr": 4.2
+  },
+  "Emotiva ERC-4": null,
+  "Emotiva Little Ego+": {
+   "rca": 1.8,
+   "xlr": null
+  },
+  "Emotiva XDA-3": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "Eversolo DAC-R8": {
+   "rca": 2.5,
+   "xlr": 5
+  },
+  "Eversolo DAC-Z10": {
+   "rca": 2.5,
+   "xlr": 5
+  },
+  "Eversolo DAC-Z6": null,
+  "Eversolo DAC-Z8": null,
+  "Eversolo DMP-A10": {
+   "rca": 2.1,
+   "xlr": 4.2
+  },
+  "Eversolo DMP-A6 Gen 2": {
+   "rca": 2.6,
+   "xlr": 5.2
+  },
+  "Eversolo DMP-A6 Master Edition Gen 2": {
+   "rca": 2.6,
+   "xlr": 5.2
+  },
+  "Eversolo DMP-A8": {
+   "rca": 2.1,
+   "xlr": 4.2
+  },
+  "Eversolo DMP-A8 Gen 2": {
+   "rca": 2.1,
+   "xlr": 4.2
+  },
+  "Eversolo DMP-A8 Master Gen 2": {
+   "rca": 2.1,
+   "xlr": 4.2
+  },
+  "Eversolo T10": null,
+  "Eversolo T8": null,
+  "FiiO BR13": {
+   "rca": 2,
+   "xlr": null
+  },
+  "FiiO BR15 R2R": {
+   "rca": 2.2,
+   "xlr": null
+  },
+  "FiiO DM13": {
+   "rca": 2.5,
+   "xlr": null
+  },
+  "FiiO DM15": {
+   "rca": 2,
+   "xlr": null
+  },
+  "FiiO DM15 R2R": {
+   "rca": 3.3,
+   "xlr": null
+  },
+  "FiiO K11": {
+   "rca": 1.95,
+   "xlr": null
+  },
+  "FiiO K11 R2R": {
+   "rca": 2.7,
+   "xlr": null
+  },
+  "FiiO K13": {
+   "rca": 2.6,
+   "xlr": null
+  },
+  "FiiO K13 R2R": {
+   "rca": 2.6,
+   "xlr": null
+  },
+  "FiiO K15": {
+   "rca": 2.4,
+   "xlr": null
+  },
+  "FiiO K17": {
+   "rca": 2.5,
+   "xlr": null
+  },
+  "FiiO K17 R2R": {
+   "rca": 2.5,
+   "xlr": null
+  },
+  "FiiO K19": {
+   "rca": 2.5,
+   "xlr": null
+  },
+  "FiiO K5 Pro": {
+   "rca": 2,
+   "xlr": null
+  },
+  "FiiO K5 Pro ESS": {
+   "rca": 6.4,
+   "xlr": null
+  },
+  "FiiO K7": {
+   "rca": 2,
+   "xlr": null
+  },
+  "FiiO K9": {
+   "rca": 2.4,
+   "xlr": null
+  },
+  "FiiO K9 AKM": {
+   "rca": 2.3,
+   "xlr": null
+  },
+  "FiiO K9 Pro": {
+   "rca": 2.5,
+   "xlr": null
+  },
+  "FiiO K9 Pro ESS": {
+   "rca": 2.5,
+   "xlr": null
+  },
+  "FiiO R7": {
+   "rca": 2.2,
+   "xlr": null
+  },
+  "FiiO R9": {
+   "rca": 2.4,
+   "xlr": null
+  },
+  "FiiO S15": {
+   "rca": 8.9,
+   "xlr": null
+  },
+  "FiiO SR11": null,
+  "FiiO Warmer R2R": {
+   "rca": 1.8,
+   "xlr": null
+  },
+  "Focal Arche": null,
+  "Fosi Audio C3": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Fosi Audio DISC Nano": null,
+  "Fosi Audio DS1": null,
+  "Fosi Audio DS2": null,
+  "Fosi Audio DS3": null,
+  "Fosi Audio GR40": null,
+  "Fosi Audio K5 Pro": null,
+  "Fosi Audio K7": null,
+  "Fosi Audio MD3": null,
+  "Fosi Audio Merak": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Fosi Audio Q4": {
+   "rca": 2.3,
+   "xlr": null
+  },
+  "Fosi Audio Q6": null,
+  "Fosi Audio S3": null,
+  "Fosi Audio S3 Lite": null,
+  "Fosi Audio SK02": null,
+  "Fosi Audio ZD3": {
+   "rca": 2.5,
+   "xlr": 5
+  },
+  "Fosi Audio ZH1": null,
+  "Fosi Audio ZH3": null,
+  "Geshelli J3": null,
+  "Geshelli TORC": null,
+  "HiFiMan EF1000 DAC": null,
+  "HiFiMan EF400": null,
+  "HiFiMan EF499": null,
+  "HiFiMan EF500": null,
+  "HiFiMan EF600": null,
+  "HiFiMan HM800": null,
+  "HiFiMan Serenade": {
+   "rca": 2.2,
+   "xlr": 4.5
+  },
+  "HiFiMan Serenade Jr": {
+   "rca": 2.2,
+   "xlr": 4.5
+  },
+  "HiFiMan Serenade Wireless": {
+   "rca": 2.2,
+   "xlr": 4.5
+  },
+  "iFi GO bar": null,
+  "iFi GO bar Kensei": null,
+  "iFi GO blu": null,
+  "iFi GO blu Air": null,
+  "iFi GO link": null,
+  "iFi GO link 2": null,
+  "iFi GO link 2 Max": null,
+  "iFi GO link Max": null,
+  "iFi hip-dac 3": null,
+  "iFi iDSD Diablo 2": null,
+  "iFi iDSD GR 2": null,
+  "iFi iDSD GR 2 MT": null,
+  "iFi iDSD Phantom": {
+   "rca": 2.2,
+   "xlr": 4.5
+  },
+  "iFi iDSD Valkyrie": null,
+  "iFi NEO iDSD 2": {
+   "rca": 2.2,
+   "xlr": 4.4
+  },
+  "iFi NEO iDSD 3": {
+   "rca": 2.2,
+   "xlr": 4.4
+  },
+  "iFi NEO Stream 3": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "iFi Pro iDSD Signature": {
+   "rca": 11.7,
+   "xlr": null
+  },
+  "iFi uno": {
+   "rca": 2,
+   "xlr": null
+  },
+  "iFi xDSD Gryphon": {
+   "rca": 3.5,
+   "xlr": 6.7
+  },
+  "iFi ZEN Air Blue": null,
+  "iFi ZEN Air Blue 2": {
+   "rca": 2.1,
+   "xlr": null
+  },
+  "iFi ZEN Air DAC": {
+   "rca": 1,
+   "xlr": null
+  },
+  "iFi ZEN Air DAC 2": {
+   "rca": 2,
+   "xlr": null
+  },
+  "iFi ZEN Blue 3": {
+   "rca": 2.05,
+   "xlr": 4.1
+  },
+  "iFi ZEN DAC 3": null,
+  "iFi ZEN DAC Signature V2": {
+   "rca": 2.1,
+   "xlr": 4.2
+  },
+  "iFi ZEN One Signature": {
+   "rca": 4,
+   "xlr": 2
+  },
+  "iFi Zen Stream": null,
+  "iFi ZEN Stream 3": null,
+  "JDS Labs Atom DAC": {
+   "rca": 2,
+   "xlr": null
+  },
+  "JDS Labs Atom DAC 2": {
+   "rca": 2,
+   "xlr": null
+  },
+  "JDS Labs Atom DAC 2+": {
+   "rca": 2,
+   "xlr": null
+  },
+  "JDS Labs Atom DAC+": {
+   "rca": 2,
+   "xlr": null
+  },
+  "JDS Labs C5D": {
+   "rca": 2,
+   "xlr": null
+  },
+  "JDS Labs EL DAC": {
+   "rca": 2,
+   "xlr": null
+  },
+  "JDS Labs EL DAC II+": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "JDS Labs Element II": null,
+  "JDS Labs Element III MK2": null,
+  "JDS Labs Element IV": null,
+  "JDS Labs Objective2 + ODAC Rev B": {
+   "rca": 2.1,
+   "xlr": null
+  },
+  "JDS Labs ODAC Rev B": {
+   "rca": 2.1,
+   "xlr": null
+  },
+  "JDS Labs OL DAC": {
+   "rca": 2,
+   "xlr": null
+  },
+  "JDS Labs The Element": {
+   "rca": 2.1,
+   "xlr": null
+  },
+  "Kenwood D-3300P": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Kenwood DP-1000": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Kenwood DP-1001G": null,
+  "Kenwood DP-1100": null,
+  "Kenwood DP-2000": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Kenwood DP-2050": null,
+  "Kenwood DP-2080": null,
+  "Kenwood DP-2080D": null,
+  "Kenwood DP-3050": null,
+  "Kenwood DP-3060": null,
+  "Kenwood DP-3080": null,
+  "Kenwood DP-5060": null,
+  "Kenwood DP-5090": null,
+  "Kenwood DP-7050": null,
+  "Kenwood DP-7060": null,
+  "Kenwood DP-7090": null,
+  "Kenwood DP-770": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Kenwood DP-990D": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Kenwood DP-X9010": null,
+  "Kenwood DPF-3010": null,
+  "Kenwood DPF-5002": null,
+  "Kenwood DPF-7002": null,
+  "Kenwood L-03DP": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "Kenwood L-D1": null,
+  "Kenwood LVD-280": null,
+  "Kenwood LVD-320": null,
+  "Kenwood LVD-930R": null,
+  "Leak CDT": null,
+  "Leak TruStream": {
+   "rca": 2.05,
+   "xlr": 4.1
+  },
+  "Loxjie D30 2024": {
+   "rca": 2.5,
+   "xlr": null
+  },
+  "Loxjie D40": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "Loxjie D40 Pro": {
+   "rca": 2.5,
+   "xlr": 5.2
+  },
+  "Loxjie D50": null,
+  "Loxjie D60": {
+   "rca": 2.5,
+   "xlr": 5.2
+  },
+  "Marantz CC-45": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Marantz CC-48": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Marantz CC4000": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Marantz CD 50n": null,
+  "Marantz CD 60": {
+   "rca": 2.2,
+   "xlr": null
+  },
+  "Marantz CD-15": null,
+  "Marantz CD-16": null,
+  "Marantz CD-16D": {
+   "rca": 2.2,
+   "xlr": null
+  },
+  "Marantz CD-16SE": null,
+  "Marantz CD-17": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Marantz CD-17D": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Marantz CD-17Da": {
+   "rca": 2.2,
+   "xlr": null
+  },
+  "Marantz CD-19": {
+   "rca": 2.2,
+   "xlr": null
+  },
+  "Marantz CD-19a": {
+   "rca": 2.2,
+   "xlr": null
+  },
+  "Marantz CD-23": null,
+  "Marantz CD-23Da": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Marantz CD-23DLTD": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Marantz CD-25": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Marantz CD-34": null,
+  "Marantz CD-45": null,
+  "Marantz CD-46": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Marantz CD-50": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Marantz CD-53": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Marantz CD-54": null,
+  "Marantz CD-60": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Marantz CD-63": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Marantz CD-63 (1982)": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "Marantz CD-65": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Marantz CD-67": null,
+  "Marantz CD-67mk2": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Marantz CD-67mk2SE": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Marantz CD-67SE": null,
+  "Marantz CD-7": {
+   "rca": 2.2,
+   "xlr": null
+  },
+  "Marantz CD-72": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Marantz CD-72a": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Marantz CD-73": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Marantz CD-75": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Marantz CD-80": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Marantz CD-84": null,
+  "Marantz CD-94": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Marantz CD-94Limited": null,
+  "Marantz CD-95": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Marantz CD-99DR": null,
+  "Marantz CD-99SE": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Marantz CD4000": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Marantz CD5000": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Marantz CD5001": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Marantz CD5400": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Marantz CD6000OSE": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Marantz CD6007": null,
+  "Marantz CD650": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Marantz CD880J": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Marantz CDA-94": null,
+  "Marantz CDA-94Limited": null,
+  "Marantz CM635": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Marantz DV4300": null,
+  "Marantz DV6200": null,
+  "Marantz DV8300": null,
+  "Marantz DV9500": null,
+  "Marantz DV9600": null,
+  "Marantz LINK 10n": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "Marantz Project D-1": {
+   "rca": 2.5,
+   "xlr": null
+  },
+  "Marantz SA-1": {
+   "rca": 2.2,
+   "xlr": null
+  },
+  "Marantz SA-11S1": {
+   "rca": 2.5,
+   "xlr": null
+  },
+  "Marantz SA-14": {
+   "rca": 2.2,
+   "xlr": null
+  },
+  "Marantz SA7001": {
+   "rca": 2.3,
+   "xlr": null
+  },
+  "Marantz SA8260": {
+   "rca": 2.2,
+   "xlr": null
+  },
+  "Marantz SACD 10": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "Marantz SACD 30n": null,
+  "McIntosh DS200": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "McIntosh MB100": null,
+  "McIntosh MB25": null,
+  "McIntosh MB50": null,
+  "McIntosh MCD1100": {
+   "rca": 6,
+   "xlr": 12
+  },
+  "McIntosh MCD12000": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "McIntosh MCD201": {
+   "rca": 6,
+   "xlr": 12
+  },
+  "McIntosh MCD205": {
+   "rca": 2,
+   "xlr": 2
+  },
+  "McIntosh MCD301": {
+   "rca": 6,
+   "xlr": 12
+  },
+  "McIntosh MCD500": {
+   "rca": 6,
+   "xlr": 12
+  },
+  "McIntosh MCD550": {
+   "rca": 8,
+   "xlr": null
+  },
+  "McIntosh MCD600": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "McIntosh MCD7007": {
+   "rca": 2.5,
+   "xlr": null
+  },
+  "McIntosh MCD7008": null,
+  "McIntosh MCD7009": null,
+  "McIntosh MCD7010": null,
+  "Mission PCM7000": null,
+  "Monitor Audio IMS-4": null,
+  "Musical Fidelity A1 CD": null,
+  "Musical Fidelity A1008 CD PRO": null,
+  "Musical Fidelity A3 CD": null,
+  "Musical Fidelity A3.2 CD": null,
+  "Musical Fidelity A3.5 CD": null,
+  "Musical Fidelity A308CR CD": null,
+  "Musical Fidelity A324": null,
+  "Musical Fidelity A5 CD": null,
+  "Musical Fidelity A5.5 CD": null,
+  "Musical Fidelity AMSCD": null,
+  "Musical Fidelity B1xcd": null,
+  "Musical Fidelity E61": null,
+  "Musical Fidelity kW Transport": null,
+  "Musical Fidelity M1CDT": null,
+  "Musical Fidelity M1DAC": null,
+  "Musical Fidelity M1SDAC": null,
+  "Musical Fidelity M2scd": null,
+  "Musical Fidelity M3CD": null,
+  "Musical Fidelity M3scd": null,
+  "Musical Fidelity M3x DAC": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "Musical Fidelity M6CD": null,
+  "Musical Fidelity M6DAC": null,
+  "Musical Fidelity M6scd": null,
+  "Musical Fidelity M6sR DAC": {
+   "rca": 2.2,
+   "xlr": null
+  },
+  "Musical Fidelity M6x DAC": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "Musical Fidelity M8x DAC": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "Musical Fidelity MX-DAC": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "Musical Fidelity MX-Stream": null,
+  "Musical Fidelity Nu-Vista 3D CD": null,
+  "Musical Fidelity Nu-Vista CD Player": {
+   "rca": 2.2,
+   "xlr": null
+  },
+  "Musical Fidelity Tri-Vista 21 DAC": null,
+  "Musical Fidelity Tri-Vista SACD": null,
+  "Musical Fidelity V-DACII": null,
+  "Musical Fidelity V-LINK192": null,
+  "Musical Fidelity V-LINKII": null,
+  "Musical Fidelity V90-BLU5 HD": null,
+  "Musical Fidelity V90-DAC": null,
+  "Musical Fidelity X-24K": null,
+  "Musical Fidelity X-DACv3": null,
+  "Musical Fidelity X-RAY": null,
+  "Musical Fidelity X-RAYv3": null,
+  "Musical Fidelity X-RAYv8": null,
+  "NAD C 510": {
+   "rca": 2,
+   "xlr": null
+  },
+  "NAD C 515BEE": {
+   "rca": 2.2,
+   "xlr": null
+  },
+  "NAD C 516BEE": {
+   "rca": 2.2,
+   "xlr": null
+  },
+  "NAD C 525BEE": {
+   "rca": 2.2,
+   "xlr": null
+  },
+  "NAD C 538": {
+   "rca": 2.2,
+   "xlr": null
+  },
+  "NAD C 542": {
+   "rca": 2.2,
+   "xlr": null
+  },
+  "NAD C 545BEE": {
+   "rca": 2.2,
+   "xlr": null
+  },
+  "NAD C 546BEE": {
+   "rca": 2.2,
+   "xlr": null
+  },
+  "NAD C 565BEE": null,
+  "NAD C 568": {
+   "rca": 2.2,
+   "xlr": null
+  },
+  "NAD C 589": {
+   "rca": 2.2,
+   "xlr": 4.4
+  },
+  "NAD C 658": null,
+  "NAD CI 580 V2": null,
+  "NAD CI 720 V2": null,
+  "NAD CI S2": null,
+  "NAD CS1": null,
+  "NAD D 1050": {
+   "rca": 2,
+   "xlr": null
+  },
+  "NAD M12": {
+   "rca": 8,
+   "xlr": 2
+  },
+  "NAD M5": {
+   "rca": 2,
+   "xlr": 4.24
+  },
+  "NAD M50": null,
+  "NAD M50.2": null,
+  "NAD M51": {
+   "rca": 2,
+   "xlr": null
+  },
+  "NAD M55": {
+   "rca": 2,
+   "xlr": null
+  },
+  "NAD M56": null,
+  "NAD M66": {
+   "rca": 5,
+   "xlr": null
+  },
+  "NAD MT 2": null,
+  "NAD T 515": {
+   "rca": 2,
+   "xlr": null
+  },
+  "NAD T 517": {
+   "rca": 2,
+   "xlr": null
+  },
+  "NAD T 532": {
+   "rca": 2,
+   "xlr": null
+  },
+  "NAD T 535": null,
+  "NAD T 557": null,
+  "NAD T 567": null,
+  "NAD T 577": null,
+  "NAD T 585": {
+   "rca": 2,
+   "xlr": null
+  },
+  "NAD Wireless USB DAC 2": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Naim CD5 XS": {
+   "rca": 2.1,
+   "xlr": null
+  },
+  "Naim CD5si": {
+   "rca": 2.1,
+   "xlr": null
+  },
+  "Naim DAC": {
+   "rca": 2.2,
+   "xlr": null
+  },
+  "Naim DAC-V1": {
+   "rca": 2.1,
+   "xlr": null
+  },
+  "Naim HDX": {
+   "rca": 2.1,
+   "xlr": null
+  },
+  "Naim NAC-N 172 XS": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Naim NAC-N 272": {
+   "rca": 0.775,
+   "xlr": null
+  },
+  "Naim ND 555": null,
+  "Naim ND5 XS": {
+   "rca": 2.1,
+   "xlr": null
+  },
+  "Naim ND5 XS 2": null,
+  "Naim NDS": {
+   "rca": 2.2,
+   "xlr": null
+  },
+  "Naim NDX": {
+   "rca": 2.1,
+   "xlr": null
+  },
+  "Naim NDX 2": null,
+  "Naim NSC 222": {
+   "rca": 7,
+   "xlr": 7
+  },
+  "Naim NSS 333": {
+   "rca": 2.1,
+   "xlr": 2.1
+  },
+  "Naim Uniti Core": null,
+  "Naim UnitiServe": null,
+  "Nobsound Q3": {
+   "rca": 2.3,
+   "xlr": null
+  },
+  "Nobsound Q4": {
+   "rca": 1.9,
+   "xlr": null
+  },
+  "Onkyo C-30": null,
+  "Onkyo C-7000R": null,
+  "Onkyo C-7030": null,
+  "Onkyo C-7070": null,
+  "Onkyo DX-C390": null,
+  "Parasound CBD2000": null,
+  "Parasound CDC1500": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Parasound CDP1000": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Parasound CDP2000": {
+   "rca": 2.75,
+   "xlr": null
+  },
+  "Parasound DAC1100HD": {
+   "rca": 3,
+   "xlr": null
+  },
+  "Parasound DAC1500": {
+   "rca": 3,
+   "xlr": 6
+  },
+  "Parasound DAC1600HD": {
+   "rca": 3,
+   "xlr": 6
+  },
+  "Parasound DAC2000 Ultra": {
+   "rca": 2.75,
+   "xlr": 5.5
+  },
+  "Parasound DAC800": {
+   "rca": 2.5,
+   "xlr": null
+  },
+  "Parasound Halo CD1": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "Parasound Halo D3": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Parasound NC D200": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Parasound zDAC v2": {
+   "rca": 2.4,
+   "xlr": 4.8
+  },
+  "Parasound ZoneMaster ZM4DAX": {
+   "rca": 3,
+   "xlr": null
+  },
+  "Pioneer DV-AX10": null,
+  "Pioneer P-D1": null,
+  "Pioneer P-D70": null,
+  "Pioneer PD-01": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-01A": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-2000": {
+   "rca": 2.2,
+   "xlr": null
+  },
+  "Pioneer PD-3000": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-313": {
+   "rca": 2.2,
+   "xlr": null
+  },
+  "Pioneer PD-333 Twin": {
+   "rca": 1.8,
+   "xlr": null
+  },
+  "Pioneer PD-335": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-434 Twin": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-5000": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-515": {
+   "rca": 2.2,
+   "xlr": null
+  },
+  "Pioneer PD-535": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-6030": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-6070": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-7030": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-7030LTD": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-7050": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-7070": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-707V": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-717": {
+   "rca": 2.2,
+   "xlr": null
+  },
+  "Pioneer PD-737": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-8030": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-8070": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-9010X": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-AP1": null,
+  "Pioneer PD-F100": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-F1005": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-F1007": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-F25": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-F51": null,
+  "Pioneer PD-F805": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-HL1": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-HL3": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-HL5": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-HL5-PM": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-HS7": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-M50": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-M500": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-M540": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-M560": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-M580": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-M6": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-M70": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-M700": {
+   "rca": 2.2,
+   "xlr": null
+  },
+  "Pioneer PD-M720": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-M760": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-T01": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-T03": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-T04": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-T04S": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-T05": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-T06": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-T07": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-T07A": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-T07HSLimitede": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-T07S": {
+   "rca": 2,
+   "xlr": 2
+  },
+  "Pioneer PD-T09": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-UK3": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-UK5": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-X232 Twin": {
+   "rca": 1.8,
+   "xlr": null
+  },
+  "Pioneer PD-X333": {
+   "rca": 1.8,
+   "xlr": null
+  },
+  "Pioneer PD-X505": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-X707L": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-X737": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Pioneer PD-X909M": {
+   "rca": 2,
+   "xlr": null
+  },
+  "PS Audio AirLens": null,
+  "PS Audio DirectStream": {
+   "rca": 1.414,
+   "xlr": 2.818
+  },
+  "PS Audio DirectStream MK2": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "PS Audio PerfectWave SACD Transport": null,
+  "PS Audio PMG Signature 512 DAC": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "PS Audio PMG Signature SACD Transport": null,
+  "PS Audio Stellar DAC": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "PS Audio Stellar Gain Cell DAC": null,
+  "PS Audio StellarGold DAC": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "Rega DAC-R": {
+   "rca": 2.175,
+   "xlr": null
+  },
+  "Rega Isis": null,
+  "Rega Saturn-R": {
+   "rca": 2.18,
+   "xlr": null
+  },
+  "Rega Valve Isis": null,
+  "Rotel CD11 Tribute": null,
+  "Rotel CD11MKII": null,
+  "Rotel CD14": null,
+  "Rotel CD14MKII": null,
+  "Rotel DT-6000": null,
+  "Rotel Michi Q5": null,
+  "Rotel Q430": null,
+  "Rotel RCC-955": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Rotel RCD-06SE": null,
+  "Rotel RCD-1070": null,
+  "Rotel RCD-12": null,
+  "Rotel RCD-1520": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Rotel RCD-1570": null,
+  "Rotel RCD-1572": null,
+  "Rotel RCD-1572MKII": null,
+  "Rotel RCD-630": null,
+  "Rotel RCD-865BX": {
+   "rca": 1.7,
+   "xlr": null
+  },
+  "Rotel RCD-940BX": null,
+  "Rotel RCD-950": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Rotel RCD-951": null,
+  "Rotel RCD-961": null,
+  "Rotel RCD-970BX": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Rotel RCD-971": null,
+  "Rotel RCD-990": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Rotel RDA-975": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Rotel RDA-980": {
+   "rca": 1.4,
+   "xlr": null
+  },
+  "Rotel RDA-985": null,
+  "Rotel RDA-986": null,
+  "Rotel RDD-1580": null,
+  "Rotel RDD-980": null,
+  "Rotel RDP-980": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Rotel RHCD-10": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sansui AV-5000": null,
+  "Sansui CD-M505": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sansui CD-α205": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sansui CD-α305": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sansui CD-α307": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sansui CD-α317": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sansui CD-α317EX": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sansui CD-α317R": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sansui CD-α507": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sansui CD-α607": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sansui CD-α607i": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sansui CD-α617D Extra": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sansui CD-α617DR": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sansui CD-α7": null,
+  "Sansui CD-α707": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sansui CD-α707i": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sansui CD-α717D Extra": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sansui CD-α717D LTD": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sansui CD-α717DR": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sansui CD-α9": null,
+  "Sansui CD-α907": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sansui CD-α907i": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sansui CD-α917XR": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sansui DA-α607i": null,
+  "Sansui PC-V100": null,
+  "Sansui PC-V1000": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sansui PC-V750": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Schiit Bifrost 2/64": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "Schiit Bifrost 3": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "Schiit Eitr 2": null,
+  "Schiit Fulla E": null,
+  "Schiit Gungnir 2": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "Schiit Gunnr": null,
+  "Schiit Mimir": {
+   "rca": 1.5,
+   "xlr": 3
+  },
+  "Schiit Modi 5": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "Schiit Vestri": null,
+  "Schiit Yggdrasil Less is More (LIM)": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "Schiit Yggdrasil More is Better (MIB)": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "Schiit Yggdrasil Singular": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "Shanling BA1": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Shanling CD-S100 IV": {
+   "rca": 2.1,
+   "xlr": 4.2
+  },
+  "Shanling CD50": {
+   "rca": 2.6,
+   "xlr": null
+  },
+  "Shanling CD80": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Shanling CD80II": {
+   "rca": 2.6,
+   "xlr": null
+  },
+  "Shanling CR60": null,
+  "Shanling CT90": null,
+  "Shanling EC Mini": {
+   "rca": 2.1,
+   "xlr": null
+  },
+  "Shanling EC Zero AKM": {
+   "rca": 2.05,
+   "xlr": 4.1
+  },
+  "Shanling EC Zero T": {
+   "rca": 2.12,
+   "xlr": 4.2
+  },
+  "Shanling EC Zero T MAX": {
+   "rca": 2.12,
+   "xlr": 4.2
+  },
+  "Shanling EC3": {
+   "rca": 2.3,
+   "xlr": null
+  },
+  "Shanling ECPlay": null,
+  "Shanling EH1": {
+   "rca": 2.38,
+   "xlr": null
+  },
+  "Shanling EH2": {
+   "rca": 2.2,
+   "xlr": 4.5
+  },
+  "Shanling EH3": {
+   "rca": 2.15,
+   "xlr": 4.3
+  },
+  "Shanling EH50": {
+   "rca": 2.55,
+   "xlr": 5.1
+  },
+  "Shanling EH90": {
+   "rca": 2.5,
+   "xlr": 5
+  },
+  "Shanling EM5": null,
+  "Shanling EM7": {
+   "rca": 2.2,
+   "xlr": 4.4
+  },
+  "Shanling H2": null,
+  "Shanling H5": null,
+  "Shanling H7": {
+   "rca": 2.4,
+   "xlr": null
+  },
+  "Shanling M30 Pro": {
+   "rca": 2.6,
+   "xlr": 5.2
+  },
+  "Shanling MCD1.3": {
+   "rca": 2.5,
+   "xlr": 5
+  },
+  "Shanling SCD1.3": {
+   "rca": 2.5,
+   "xlr": 5
+  },
+  "Shanling SCD1.3R": {
+   "rca": 2.5,
+   "xlr": 5
+  },
+  "Shanling SCD3.3": {
+   "rca": 2.45,
+   "xlr": 4.9
+  },
+  "Shanling SM1.3": {
+   "rca": 2.36,
+   "xlr": 4.72
+  },
+  "Shanling SM1.3R": {
+   "rca": 2.2,
+   "xlr": 4.4
+  },
+  "Shanling SM1.3R HD": {
+   "rca": 2.2,
+   "xlr": 4.4
+  },
+  "Shanling SM3.3": {
+   "rca": 2.5,
+   "xlr": 5
+  },
+  "Shanling SM50": {
+   "rca": 2.4,
+   "xlr": 4.9
+  },
+  "Shanling SM90": {
+   "rca": 2.24,
+   "xlr": 4.48
+  },
+  "Shanling SM90T": {
+   "rca": 2.35,
+   "xlr": 4.7
+  },
+  "Shanling SMT1.3": null,
+  "Shanling T35": {
+   "rca": 2.3,
+   "xlr": 4.66
+  },
+  "Shanling UA Mini": null,
+  "Shanling UA1": null,
+  "Shanling UA1 II": null,
+  "Shanling UA1 Plus": null,
+  "Shanling UA1s": null,
+  "Shanling UA2": null,
+  "Shanling UA2 Plus": null,
+  "Shanling UA3": null,
+  "Shanling UA4": null,
+  "Shanling UA5": null,
+  "Shanling UA6": null,
+  "Shanling UA6 II": null,
+  "Shanling UA7": null,
+  "Shanling UA7 Cu": null,
+  "Shanling UP2": null,
+  "Shanling UP4": null,
+  "Shanling UP4 (2022)": null,
+  "Shanling UP5": null,
+  "Shanling UP6": null,
+  "Silent Angel B1": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Silent Angel B1T": null,
+  "Silent Angel B2": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Silent Angel H1": {
+   "rca": 2.5,
+   "xlr": 4.5
+  },
+  "Silent Angel M1": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Silent Angel M1T": null,
+  "Silent Angel MU": null,
+  "Silent Angel SL1 Plus": null,
+  "Silent Angel Z1": null,
+  "Silent Angel Z1 Plus": null,
+  "Silent Angel Z1C": null,
+  "Silent Angel ZX": null,
+  "SMSL B100": {
+   "rca": 2,
+   "xlr": null
+  },
+  "SMSL B2": {
+   "rca": 2,
+   "xlr": null
+  },
+  "SMSL B200": {
+   "rca": 2,
+   "xlr": null
+  },
+  "SMSL C100": {
+   "rca": 2,
+   "xlr": null
+  },
+  "SMSL C200": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "SMSL C200 PRO": {
+   "rca": 2.5,
+   "xlr": 5
+  },
+  "SMSL D-6": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "SMSL D-6S": {
+   "rca": 2.5,
+   "xlr": 5
+  },
+  "SMSL D1": {
+   "rca": 2,
+   "xlr": null
+  },
+  "SMSL D10": {
+   "rca": 2,
+   "xlr": null
+  },
+  "SMSL D100": {
+   "rca": 2,
+   "xlr": null
+  },
+  "SMSL D12": {
+   "rca": 2.3,
+   "xlr": null
+  },
+  "SMSL D200": {
+   "rca": 2.5,
+   "xlr": 5
+  },
+  "SMSL D400 MK2": {
+   "rca": 2.5,
+   "xlr": 5
+  },
+  "SMSL DAC Mini": {
+   "rca": 2,
+   "xlr": null
+  },
+  "SMSL DL100": {
+   "rca": 2.5,
+   "xlr": 5.2
+  },
+  "SMSL DL400": {
+   "rca": 2.5,
+   "xlr": 5.2
+  },
+  "SMSL DO100": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "SMSL DO100 Pro": {
+   "rca": 2.5,
+   "xlr": 5.2
+  },
+  "SMSL DO200": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "SMSL DO200 MKII": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "SMSL DO200 Pro": {
+   "rca": 2.5,
+   "xlr": 5.2
+  },
+  "SMSL DO300": {
+   "rca": 2.5,
+   "xlr": 5.2
+  },
+  "SMSL DO300EX": {
+   "rca": 2.5,
+   "xlr": 5
+  },
+  "SMSL DO400": {
+   "rca": 2.5,
+   "xlr": 5.2
+  },
+  "SMSL DP5": {
+   "rca": 2.1,
+   "xlr": 5.2
+  },
+  "SMSL DP5 SE": {
+   "rca": 2.1,
+   "xlr": 5.2
+  },
+  "SMSL DS100": {
+   "rca": 2,
+   "xlr": null
+  },
+  "SMSL DS20": {
+   "rca": 3,
+   "xlr": 6
+  },
+  "SMSL LIN.LIN.LIN DS200": {
+   "rca": 2,
+   "xlr": null
+  },
+  "SMSL LIN.LIN.LIN DS300": {
+   "rca": 2.5,
+   "xlr": 5
+  },
+  "SMSL LIN.LIN.LIN M20 MQA": {
+   "rca": 2.5,
+   "xlr": null
+  },
+  "SMSL M300 SE": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "SMSL M500 MKIII": {
+   "rca": 2,
+   "xlr": 4.1
+  },
+  "SMSL N100": null,
+  "SMSL Nano One": null,
+  "SMSL PL100 Pro": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "SMSL PL150": null,
+  "SMSL PL20": null,
+  "SMSL PL200": null,
+  "SMSL PL200 MK2": null,
+  "SMSL PL200 T": null,
+  "SMSL PO100 2024": null,
+  "SMSL PO100 AK": {
+   "rca": 2,
+   "xlr": null
+  },
+  "SMSL PO100 Pro": null,
+  "SMSL PS100": {
+   "rca": 1.9,
+   "xlr": null
+  },
+  "SMSL PS200": {
+   "rca": 2,
+   "xlr": null
+  },
+  "SMSL PS200 PRO": {
+   "rca": 2,
+   "xlr": null
+  },
+  "SMSL R1": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "SMSL R100": {
+   "rca": 1.75,
+   "xlr": 3.5
+  },
+  "SMSL R3": null,
+  "SMSL RAW Pro-DAC1": {
+   "rca": 2.5,
+   "xlr": 5.2
+  },
+  "SMSL RAW-DAC1": {
+   "rca": 2.5,
+   "xlr": 5
+  },
+  "SMSL RAW-MDA1": {
+   "rca": 2.5,
+   "xlr": 5.2
+  },
+  "SMSL SD-9": null,
+  "SMSL SU-1": {
+   "rca": 2,
+   "xlr": null
+  },
+  "SMSL SU-10": {
+   "rca": 2.6,
+   "xlr": 5.1
+  },
+  "SMSL SU-3": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "SMSL SU-6": null,
+  "SMSL SU-9 Pro": {
+   "rca": 2.5,
+   "xlr": 5.2
+  },
+  "SMSL SU-9 ULTRA": {
+   "rca": 2.5,
+   "xlr": 5
+  },
+  "SMSL SU-X": {
+   "rca": 2.5,
+   "xlr": 5.2
+  },
+  "SMSL VMV D2R MK2": {
+   "rca": 2.5,
+   "xlr": 5
+  },
+  "SMSL VMV D3R": {
+   "rca": 2.5,
+   "xlr": 5.2
+  },
+  "SMSL VMV T2": null,
+  "Sony CDP-101": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-102": null,
+  "Sony CDP-103": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-111": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-11S": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-203": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-222ES": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-227ESD": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-228ESD": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-302ES": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-303ES": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-311": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-315": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-33": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-333ESA": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-333ESD": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-333ESJ": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-337ESD": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-338ESD": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-35": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-391": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-5000S": null,
+  "Sony CDP-501ES": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-502ES": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-510": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-55": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-552ESD": null,
+  "Sony CDP-553ESD": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-555ESA": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-555ESD": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-555ESJ": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-557ESD": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-570": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-590": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-591": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-597": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-611": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-65": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-70": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-701ES": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-710": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-720": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-750": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-770": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-777ESA": {
+   "rca": 2,
+   "xlr": 2
+  },
+  "Sony CDP-777ESJ": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-790": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-911": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-950": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-970": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-990": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-991": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-997": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-A39": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-C10": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-C100": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-C315M": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-C325M": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-C445": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-C500M": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-C50M": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-C535": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-C5M": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-C715": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-C900": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-C910": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-CE37": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-CE505": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-CE515": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-CE535": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-CX100": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-CX100F": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-CX200F": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-CX350": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-K1": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "Sony CDP-K1A": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "Sony CDP-K2EG": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "Sony CDP-K2G": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "Sony CDP-M30": {
+   "rca": 1.8,
+   "xlr": null
+  },
+  "Sony CDP-M51": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-M54": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-M55": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-M57": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-M59": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-M95": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-M97": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-M99": null,
+  "Sony CDP-MS1": {
+   "rca": 2.1,
+   "xlr": null
+  },
+  "Sony CDP-P71": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-P79": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-P91": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-R1": null,
+  "Sony CDP-R10": null,
+  "Sony CDP-R1a": null,
+  "Sony CDP-R3": {
+   "rca": 2.5,
+   "xlr": 5
+  },
+  "Sony CDP-S1": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-S35": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-X3000": {
+   "rca": 2.5,
+   "xlr": null
+  },
+  "Sony CDP-X333ES": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-X33ES": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-X5000": {
+   "rca": 2.5,
+   "xlr": null
+  },
+  "Sony CDP-X555ES": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-X55ES": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-X777ES": {
+   "rca": 2,
+   "xlr": 2
+  },
+  "Sony CDP-X77ES": {
+   "rca": 2,
+   "xlr": 2
+  },
+  "Sony CDP-X7ESD": {
+   "rca": 2,
+   "xlr": 2
+  },
+  "Sony CDP-XA30ES": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-XA3ES": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-XA50ES": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-XA55ES": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-XA5ES": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-XA7ES": {
+   "rca": 2,
+   "xlr": 5
+  },
+  "Sony CDP-XB920": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-XE500": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-XE700": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony CDP-XE900": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony DAS-702ES": null,
+  "Sony DAS-703ES": null,
+  "Sony DAS-R1": {
+   "rca": 2.5,
+   "xlr": null
+  },
+  "Sony DAS-R10": {
+   "rca": 2.5,
+   "xlr": 5
+  },
+  "Sony DAS-R1a": {
+   "rca": 2.5,
+   "xlr": 2.5
+  },
+  "Sony SCD-1": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony SCD-555ES": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony SCD-777ES": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Sony SCD-XB9": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Technics FR-956A": null,
+  "Technics SH-X1000": {
+   "rca": 2.5,
+   "xlr": null
+  },
+  "Technics SL-G700": null,
+  "Technics SL-G700M2": null,
+  "Technics SL-P10": null,
+  "Technics SL-P1000": {
+   "rca": 2.5,
+   "xlr": null
+  },
+  "Technics SL-P120": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Technics SL-P1200": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Technics SL-P1300": {
+   "rca": 2.5,
+   "xlr": null
+  },
+  "Technics SL-P150": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Technics SL-P2000": null,
+  "Technics SL-P210": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Technics SL-P222": null,
+  "Technics SL-P300": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Technics SL-P320": null,
+  "Technics SL-P333": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Technics SL-P500": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Technics SL-P520": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Technics SL-P550": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Technics SL-P555": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Technics SL-P600C": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Technics SL-P7": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Technics SL-P70": null,
+  "Technics SL-P720": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Technics SL-P75": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Technics SL-P770": {
+   "rca": 2.5,
+   "xlr": null
+  },
+  "Technics SL-P777": {
+   "rca": 2.5,
+   "xlr": null
+  },
+  "Technics SL-P8": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Technics SL-P900": null,
+  "Technics SL-P990": {
+   "rca": 2.5,
+   "xlr": null
+  },
+  "Technics SL-P999": {
+   "rca": 2.5,
+   "xlr": null
+  },
+  "Technics SL-PA10": null,
+  "Technics SL-PG100": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Technics SL-PG440": null,
+  "Technics SL-PG460": null,
+  "Technics SL-PG480A": null,
+  "Technics SL-PG5": null,
+  "Technics SL-PJ11": null,
+  "Technics SL-PJ30": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Technics SL-PJ45": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Technics SL-PS30": null,
+  "Technics SL-PS300": null,
+  "Technics SL-PS70": null,
+  "Technics SL-PS700": null,
+  "Technics SL-PS770D": null,
+  "Technics SL-PS840": null,
+  "Technics SL-PS860": null,
+  "Technics SL-Z1000": null,
+  "Triangle AIO C": null,
+  "Unison Research Unico CD Due": null,
+  "Unison Research Unico CD Uno": null,
+  "Unison Research Unico DS": {
+   "rca": 2.5,
+   "xlr": 5
+  },
+  "Vincent CD-200": {
+   "rca": 2.5,
+   "xlr": null
+  },
+  "Vincent CD-600": {
+   "rca": 2.5,
+   "xlr": null
+  },
+  "Vincent CD-S1.2": {
+   "rca": 2.5,
+   "xlr": null
+  },
+  "Vincent CD-S7 DAC": {
+   "rca": 2.5,
+   "xlr": null
+  },
+  "Vincent DAC-1MK": {
+   "rca": 2.5,
+   "xlr": null
+  },
+  "Vincent DAC-700": {
+   "rca": 2.5,
+   "xlr": null
+  },
+  "Waversa WCore3": null,
+  "WiiM Mini": null,
+  "WiiM Pro": null,
+  "WiiM Pro Plus": null,
+  "WiiM Ultra": null,
+  "Yamaha CD-C600": null,
+  "Yamaha CD-C603": null,
+  "Yamaha CD-S1000": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Yamaha CD-S2100": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Yamaha CD-S300": null,
+  "Yamaha CD-S3000": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Yamaha CD-S303": null,
+  "Yamaha CD-S700": null,
+  "Yamaha WXC-50": null,
+  "Yamaha WXC-70A": null
+ },
+ "ampin": {
+  "Acoustic Research AR Amplifier": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Acoustic Research Limited Model 2": null,
+  "Acoustic Research Limited Model 200": null,
+  "Advance Paris A-i130 Nova": null,
+  "Advance Paris A-i190 Nova": null,
+  "Advance Paris A10": null,
+  "Advance Paris A10 APEX": null,
+  "Advance Paris A12": null,
+  "Advance Paris A12 APEX": null,
+  "Advance Paris A8 APEX": null,
+  "Advance Paris MyConnect 250": null,
+  "Advance Paris PlayStream A7": null,
+  "Advance Paris X-A160 EVO": null,
+  "Advance Paris X-A220 EVO": null,
+  "Advance Paris X-i75": null,
+  "Advance Paris X-P700": null,
+  "AIYIMA A01": {
+   "rca": 0.775,
+   "xlr": null
+  },
+  "AIYIMA A01 Pro": {
+   "rca": 0.775,
+   "xlr": null
+  },
+  "AIYIMA A03": null,
+  "AIYIMA A07 MAX": {
+   "rca": 1,
+   "xlr": null
+  },
+  "AIYIMA A07 Premium": null,
+  "AIYIMA A07 Pro": {
+   "rca": 0.8,
+   "xlr": null
+  },
+  "AIYIMA A1001": {
+   "rca": 0.775,
+   "xlr": null
+  },
+  "AIYIMA A20": null,
+  "AIYIMA A3001": {
+   "rca": 0.775,
+   "xlr": null
+  },
+  "AIYIMA A70": {
+   "rca": 1.9,
+   "xlr": 3.8
+  },
+  "AIYIMA A80": null,
+  "AIYIMA B01": {
+   "rca": 0.775,
+   "xlr": null
+  },
+  "AIYIMA B07 Pro": null,
+  "AIYIMA D03": {
+   "rca": 0.775,
+   "xlr": null
+  },
+  "AIYIMA H4": null,
+  "AIYIMA T1 Pro": {
+   "rca": 1,
+   "xlr": null
+  },
+  "AIYIMA T20": null,
+  "AIYIMA T9": null,
+  "AIYIMA T9 Pro": {
+   "rca": 1.4,
+   "xlr": null
+  },
+  "Ampapa D1": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "Ampapa H1": {
+   "rca": 1,
+   "xlr": 2
+  },
+  "Arcam A15": null,
+  "Arcam A15+": null,
+  "Arcam A25": null,
+  "Arcam A25+": null,
+  "Arcam A5": null,
+  "Arcam A5+": null,
+  "Arcam A50 Signature": null,
+  "Arcam AV40": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Arcam AV41": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Arcam AVA15": null,
+  "Arcam AVA25": null,
+  "Arcam AVA35": null,
+  "Arcam AVP45": null,
+  "Arcam AVR10": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Arcam AVR11": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Arcam AVR20": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Arcam AVR21": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Arcam AVR30": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Arcam AVR31": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Arcam AVR5": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Arcam DiVA A65 Plus": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Arcam DiVA A70": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Arcam DiVA A75": {
+   "rca": 0.54,
+   "xlr": null
+  },
+  "Arcam DiVA A80": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Arcam DiVA A85": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Arcam DiVA A90": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Arcam DiVA AVP700": {
+   "rca": 4,
+   "xlr": null
+  },
+  "Arcam DiVA AVR100": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Arcam DiVA AVR250": {
+   "rca": 4,
+   "xlr": null
+  },
+  "Arcam DiVA AVR280": {
+   "rca": 4,
+   "xlr": null
+  },
+  "Arcam DiVA AVR350": {
+   "rca": 4,
+   "xlr": null
+  },
+  "Arcam DiVA P75": {
+   "rca": 0.54,
+   "xlr": null
+  },
+  "Arcam DiVA P80": {
+   "rca": 0.7,
+   "xlr": null
+  },
+  "Arcam DiVA P85": {
+   "rca": 0.7,
+   "xlr": null
+  },
+  "Arcam DiVA P90": {
+   "rca": 0.7,
+   "xlr": null
+  },
+  "Arcam FMJ A18": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Arcam FMJ A19": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Arcam FMJ A28": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Arcam FMJ A29": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Arcam FMJ A32": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Arcam FMJ A39": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Arcam FMJ A49": {
+   "rca": 1,
+   "xlr": 2
+  },
+  "Arcam FMJ AV8": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Arcam FMJ AV860": null,
+  "Arcam FMJ AV9": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Arcam FMJ AVR360": null,
+  "Arcam FMJ AVR380": null,
+  "Arcam FMJ AVR390": null,
+  "Arcam FMJ AVR400": null,
+  "Arcam FMJ AVR450": null,
+  "Arcam FMJ AVR500": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "Arcam FMJ AVR550": null,
+  "Arcam FMJ AVR600": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "Arcam FMJ AVR750": null,
+  "Arcam FMJ AVR850": null,
+  "Arcam FMJ C30": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Arcam FMJ C31": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Arcam FMJ MZ8 & MZ12": {
+   "rca": 0.9,
+   "xlr": null
+  },
+  "Arcam FMJ P1": {
+   "rca": 0.906,
+   "xlr": null
+  },
+  "Arcam FMJ P349": {
+   "rca": 1.15,
+   "xlr": 2.3
+  },
+  "Arcam FMJ P35": {
+   "rca": 0.8,
+   "xlr": null
+  },
+  "Arcam FMJ P429": {
+   "rca": 0.6,
+   "xlr": null
+  },
+  "Arcam FMJ P49": {
+   "rca": 1.15,
+   "xlr": 2.3
+  },
+  "Arcam FMJ P777": null,
+  "Arcam FMJ SR250": null,
+  "Arcam PA240": {
+   "rca": 1.15,
+   "xlr": 2.3
+  },
+  "Arcam PA410": {
+   "rca": 0.56,
+   "xlr": null
+  },
+  "Arcam PA720": {
+   "rca": 0.8,
+   "xlr": 1.6
+  },
+  "Arcam rHead": null,
+  "Arcam SA10": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Arcam SA20": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Arcam SA30": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Arcam SA35": null,
+  "Arcam SA45": null,
+  "Arcam Solo Music": null,
+  "Arcam Solo Uno": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Audio by Van Alstine (AVA) CA1 Control Amplifier": null,
+  "Audio by Van Alstine (AVA) DVA M225 Monoblock Power Amplifier": null,
+  "Audio by Van Alstine (AVA) DVA M750 Monoblock Power Amplifier": null,
+  "Audio by Van Alstine (AVA) DVA SET 500 Stereo Power Amplifier": null,
+  "Audio by Van Alstine (AVA) Fet Valve CFR Preamplifier": null,
+  "Audio by Van Alstine (AVA) FVA1 Monoblock Power Amplifier": null,
+  "Audio by Van Alstine (AVA) NP1 Power Amplifier": null,
+  "Audio by Van Alstine (AVA) Transcendence 10 RB Preamplifier": null,
+  "Audio by Van Alstine (AVA) Vision SLR Preamplifier": null,
+  "Audio Research 100.2": {
+   "rca": null,
+   "xlr": 1.3
+  },
+  "Audio Research 150.2": {
+   "rca": null,
+   "xlr": 1.4
+  },
+  "Audio Research 300.2": {
+   "rca": null,
+   "xlr": 2
+  },
+  "Audio Research BL1": null,
+  "Audio Research BL2": null,
+  "Audio Research CA50": {
+   "rca": 0.3,
+   "xlr": null
+  },
+  "Audio Research Classic 120": null,
+  "Audio Research Classic 150": {
+   "rca": 0.6,
+   "xlr": null
+  },
+  "Audio Research Classic 30": {
+   "rca": 0.4,
+   "xlr": null
+  },
+  "Audio Research Classic 60": {
+   "rca": 0.55,
+   "xlr": null
+  },
+  "Audio Research D-80": {
+   "rca": null,
+   "xlr": 1.4
+  },
+  "Audio Research D115": {
+   "rca": 1.2,
+   "xlr": null
+  },
+  "Audio Research D115 Mk II": {
+   "rca": 0.6,
+   "xlr": null
+  },
+  "Audio Research D125": {
+   "rca": 0.7,
+   "xlr": null
+  },
+  "Audio Research D130": {
+   "rca": null,
+   "xlr": 1.7
+  },
+  "Audio Research D160": {
+   "rca": 1.2,
+   "xlr": null
+  },
+  "Audio Research D200": {
+   "rca": null,
+   "xlr": 1.5
+  },
+  "Audio Research D240": {
+   "rca": null,
+   "xlr": 1.6
+  },
+  "Audio Research D240 Mk II": {
+   "rca": null,
+   "xlr": 1.6
+  },
+  "Audio Research D250": {
+   "rca": 1.2,
+   "xlr": null
+  },
+  "Audio Research D250 Mk II": {
+   "rca": 0.8,
+   "xlr": null
+  },
+  "Audio Research D250 Mk II Servo": {
+   "rca": 0.8,
+   "xlr": null
+  },
+  "Audio Research D300": {
+   "rca": null,
+   "xlr": 1.9
+  },
+  "Audio Research D40": {
+   "rca": 0.75,
+   "xlr": null
+  },
+  "Audio Research D400": {
+   "rca": null,
+   "xlr": 1.91
+  },
+  "Audio Research D400 Mk II": {
+   "rca": null,
+   "xlr": 2
+  },
+  "Audio Research D70": {
+   "rca": 0.95,
+   "xlr": null
+  },
+  "Audio Research D70 Mk II": {
+   "rca": 0.85,
+   "xlr": null
+  },
+  "Audio Research D79": {
+   "rca": 0.75,
+   "xlr": null
+  },
+  "Audio Research D79B": {
+   "rca": 0.75,
+   "xlr": null
+  },
+  "Audio Research D79C": {
+   "rca": 0.75,
+   "xlr": null
+  },
+  "Audio Research D90": {
+   "rca": 1.2,
+   "xlr": null
+  },
+  "Audio Research D90B": {
+   "rca": 1.2,
+   "xlr": null
+  },
+  "Audio Research DS225": {
+   "rca": null,
+   "xlr": 2.15
+  },
+  "Audio Research DS450": {
+   "rca": null,
+   "xlr": 2.9
+  },
+  "Audio Research DS450M": {
+   "rca": null,
+   "xlr": 2.9
+  },
+  "Audio Research DSi200": {
+   "rca": null,
+   "xlr": 0.93
+  },
+  "Audio Research DSPre": null,
+  "Audio Research GS150": {
+   "rca": null,
+   "xlr": 2
+  },
+  "Audio Research GSi75": {
+   "rca": 0.55,
+   "xlr": null
+  },
+  "Audio Research GSPre": null,
+  "Audio Research HD220": {
+   "rca": null,
+   "xlr": 4
+  },
+  "Audio Research I/50": {
+   "rca": 1.25,
+   "xlr": null
+  },
+  "Audio Research I/55": {
+   "rca": 1.25,
+   "xlr": null
+  },
+  "Audio Research I/70": {
+   "rca": 1.25,
+   "xlr": null
+  },
+  "Audio Research LP1": null,
+  "Audio Research LS-2": null,
+  "Audio Research LS-3": null,
+  "Audio Research LS1": null,
+  "Audio Research LS10": null,
+  "Audio Research LS12": null,
+  "Audio Research LS15": null,
+  "Audio Research LS16": null,
+  "Audio Research LS2": null,
+  "Audio Research LS2 Mk II": null,
+  "Audio Research LS22": null,
+  "Audio Research LS25": null,
+  "Audio Research LS26": null,
+  "Audio Research LS27": null,
+  "Audio Research LS28SE": null,
+  "Audio Research LS3": null,
+  "Audio Research LS5": null,
+  "Audio Research LS5 Mk II": null,
+  "Audio Research LS5 Mk III": null,
+  "Audio Research LS7": null,
+  "Audio Research LS8": null,
+  "Audio Research LS9": null,
+  "Audio Research M100": {
+   "rca": 0.7,
+   "xlr": null
+  },
+  "Audio Research M300": {
+   "rca": 9,
+   "xlr": null
+  },
+  "Audio Research MP1": null,
+  "Audio Research Reference 10": null,
+  "Audio Research Reference 110": {
+   "rca": null,
+   "xlr": 1.8
+  },
+  "Audio Research Reference 150": {
+   "rca": null,
+   "xlr": 2
+  },
+  "Audio Research Reference 160M MkII": {
+   "rca": null,
+   "xlr": 2.4
+  },
+  "Audio Research Reference 160S": {
+   "rca": null,
+   "xlr": 2.4
+  },
+  "Audio Research Reference 20": null,
+  "Audio Research Reference 210": {
+   "rca": null,
+   "xlr": 1.7
+  },
+  "Audio Research Reference 250": {
+   "rca": null,
+   "xlr": 2.4
+  },
+  "Audio Research Reference 3": null,
+  "Audio Research Reference 300 Mk II": {
+   "rca": null,
+   "xlr": 1.75
+  },
+  "Audio Research Reference 330M": {
+   "rca": 1.23,
+   "xlr": 2.48
+  },
+  "Audio Research Reference 5": null,
+  "Audio Research Reference 5 SE": null,
+  "Audio Research Reference 6": null,
+  "Audio Research Reference 600": {
+   "rca": null,
+   "xlr": 2
+  },
+  "Audio Research Reference 600 Mk II": {
+   "rca": null,
+   "xlr": 2
+  },
+  "Audio Research Reference 600 Mk III": {
+   "rca": null,
+   "xlr": 2
+  },
+  "Audio Research Reference 610T": {
+   "rca": null,
+   "xlr": 4.2
+  },
+  "Audio Research Reference 6SE": null,
+  "Audio Research Reference 7": null,
+  "Audio Research Reference 75": {
+   "rca": null,
+   "xlr": 1.4
+  },
+  "Audio Research Reference 750": {
+   "rca": null,
+   "xlr": 4.6
+  },
+  "Audio Research Reference 80S": {
+   "rca": null,
+   "xlr": 1.4
+  },
+  "Audio Research Reference Anniversary": null,
+  "Audio Research Reference One": null,
+  "Audio Research Reference Two": null,
+  "Audio Research Reference Two Mk II": null,
+  "Audio Research S-100": {
+   "rca": null,
+   "xlr": 1.4
+  },
+  "Audio Research S-200": {
+   "rca": 1.8,
+   "xlr": null
+  },
+  "Audio Research SD135": {
+   "rca": null,
+   "xlr": 3.2
+  },
+  "Audio Research SDA1": {
+   "rca": null,
+   "xlr": 1.5
+  },
+  "Audio Research SDP1": null,
+  "Audio Research SP10": null,
+  "Audio Research SP11": null,
+  "Audio Research SP11 Mk II": null,
+  "Audio Research SP12": null,
+  "Audio Research SP14": null,
+  "Audio Research SP15": null,
+  "Audio Research SP16": null,
+  "Audio Research SP17": null,
+  "Audio Research SP20": null,
+  "Audio Research SP6B": null,
+  "Audio Research SP6C": null,
+  "Audio Research SP6E": null,
+  "Audio Research SP7": null,
+  "Audio Research SP8": null,
+  "Audio Research SP9": null,
+  "Audio Research SP9 Mk II": null,
+  "Audio Research SP9 Mk III": null,
+  "Audio Research V35": {
+   "rca": null,
+   "xlr": 0.8
+  },
+  "Audio Research V70": {
+   "rca": null,
+   "xlr": 1.1
+  },
+  "Audio Research VM220": {
+   "rca": 1.8,
+   "xlr": null
+  },
+  "Audio Research VS110": {
+   "rca": 1.1,
+   "xlr": null
+  },
+  "Audio Research VS115": {
+   "rca": 1.6,
+   "xlr": null
+  },
+  "Audio Research VS55": {
+   "rca": 1.1,
+   "xlr": null
+  },
+  "Audio Research VS60": null,
+  "Audio Research VSi55": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "Audio Research VSi60": {
+   "rca": 0.47,
+   "xlr": null
+  },
+  "Audio Research VT100 Mk II": {
+   "rca": 1.9,
+   "xlr": null
+  },
+  "Audio Research VT100 Mk III": {
+   "rca": 1.7,
+   "xlr": null
+  },
+  "Audio Research VT130SE": {
+   "rca": null,
+   "xlr": 1.2
+  },
+  "Audio Research VT150": {
+   "rca": null,
+   "xlr": 2.3
+  },
+  "Audio Research VT150SE": {
+   "rca": null,
+   "xlr": 2.3
+  },
+  "Audio Research VT200": {
+   "rca": 2.5,
+   "xlr": null
+  },
+  "Audio Research VT200 Mk II": {
+   "rca": 2.5,
+   "xlr": null
+  },
+  "Audio Research VT50": {
+   "rca": 1.95,
+   "xlr": null
+  },
+  "Audio Research VT60": {
+   "rca": 1.05,
+   "xlr": null
+  },
+  "Audio Research VT80 SE": {
+   "rca": null,
+   "xlr": 1.4
+  },
+  "Audio Research VTM120": {
+   "rca": 1.05,
+   "xlr": null
+  },
+  "Audio Research VTM200": {
+   "rca": null,
+   "xlr": 1.7
+  },
+  "Audio-Technica AT-BHA100": null,
+  "Audioengine N22": {
+   "rca": 0.41,
+   "xlr": null
+  },
+  "Audioengine N22 Gen 2": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Audiolab 3000A": {
+   "rca": 0.607,
+   "xlr": null
+  },
+  "Audiolab 6000A": {
+   "rca": 0.72,
+   "xlr": null
+  },
+  "Audiolab 6000A MkII": {
+   "rca": 0.72,
+   "xlr": null
+  },
+  "Audiolab 6000A Play": {
+   "rca": 0.72,
+   "xlr": null
+  },
+  "Audiolab 7000A": {
+   "rca": 0.72,
+   "xlr": null
+  },
+  "Audiolab 8300A": {
+   "rca": 0.84,
+   "xlr": null
+  },
+  "Audiolab 8300MB": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "Audiolab 8300XP": {
+   "rca": 1.1,
+   "xlr": null
+  },
+  "Audiolab 9000A": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Audiolab 9000P": {
+   "rca": 1,
+   "xlr": 2
+  },
+  "Audiolab 9000Q": null,
+  "Audiolab M-ONE": {
+   "rca": 0.515,
+   "xlr": null
+  },
+  "Audiolab Omnia": {
+   "rca": 0.72,
+   "xlr": null
+  },
+  "Bryston 14B Cubed": null,
+  "Bryston 14B Cubed 2.0": null,
+  "Bryston 2.5B Cubed": null,
+  "Bryston 21B Cubed": null,
+  "Bryston 28B Cubed": null,
+  "Bryston 28B Cubed 2.0": null,
+  "Bryston 2B-LP Pro": null,
+  "Bryston 3B Cubed": null,
+  "Bryston 3B Cubed 2.0": null,
+  "Bryston 4B Cubed": null,
+  "Bryston 4B Cubed 2.0": null,
+  "Bryston 6B SST2": null,
+  "Bryston 7B Cubed": null,
+  "Bryston 7B Cubed 2.0": null,
+  "Bryston 875HT": null,
+  "Bryston 9B Cubed": null,
+  "Bryston 9B-THX": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Bryston B135 Cubed": null,
+  "Bryston B60": null,
+  "Bryston BD-225 2.0": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "Bryston BD-225 2.0 Pro": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "Bryston BD-325 2.0": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Bryston BD-325 2.0 Pro": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Bryston BHA-1": {
+   "rca": 0.07,
+   "xlr": null
+  },
+  "Bryston Bi-200": null,
+  "Bryston BP-17 Cubed": null,
+  "Bryston BP-19": null,
+  "Bryston BP-20": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "Bryston BP-26": null,
+  "Bryston BP-6": null,
+  "Bryston SP-1": null,
+  "Burson Funk": null,
+  "Burson Soloist GT4": null,
+  "Burson Soloist Prime": {
+   "rca": 4,
+   "xlr": null
+  },
+  "Burson Soloist Stellar": null,
+  "Burson Soloist Voyager": null,
+  "Burson Timekeeper GT4": null,
+  "Burson Timekeeper Voyager": null,
+  "Cambridge Audio AXA25": null,
+  "Cambridge Audio AXA35": null,
+  "Cambridge Audio AXR100": null,
+  "Cambridge Audio AXR100D": null,
+  "Cambridge Audio AXR85": null,
+  "Cambridge Audio Azur 851A": null,
+  "Cambridge Audio Azur 851E": null,
+  "Cambridge Audio Azur 851W": {
+   "rca": 0.775,
+   "xlr": 0.775
+  },
+  "Cambridge Audio CXA60": {
+   "rca": 0.37,
+   "xlr": null
+  },
+  "Cambridge Audio CXA61": null,
+  "Cambridge Audio CXA80": null,
+  "Cambridge Audio CXA81": null,
+  "Cambridge Audio CXA81 MkII": null,
+  "Cambridge Audio CXR120": null,
+  "Cambridge Audio CXR200": null,
+  "Cambridge Audio Edge A": {
+   "rca": 0.38,
+   "xlr": null
+  },
+  "Cambridge Audio Edge M": {
+   "rca": 1.7,
+   "xlr": 3.4
+  },
+  "Cambridge Audio Edge W": {
+   "rca": 1.09,
+   "xlr": null
+  },
+  "Cambridge Audio Evo 150": null,
+  "Cambridge Audio Evo 150 SE": null,
+  "Cambridge Audio Evo 300": null,
+  "Cambridge Audio Evo 75": null,
+  "Cambridge Audio EXA100": {
+   "rca": 0.395,
+   "xlr": null
+  },
+  "Cambridge Audio Minx Xi": null,
+  "Cambridge Audio MXW70": {
+   "rca": 1.65,
+   "xlr": 3.6
+  },
+  "Carver C-1": null,
+  "Carver M-1.0t": {
+   "rca": 1.75,
+   "xlr": null
+  },
+  "Carver M-200t": null,
+  "Carver M-4.0t": null,
+  "Carver TFM-15": null,
+  "Cyrus 1": null,
+  "Cyrus 2": null,
+  "Cyrus III": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Denafrips Apollo 12th": null,
+  "Denafrips Artemis": null,
+  "Denafrips Athena 15th": null,
+  "Denafrips Hades 15th": null,
+  "Denafrips Hestia 15th": null,
+  "Denafrips Hyperion 12th": null,
+  "Denafrips Thallo 12th": null,
+  "Denon AVC-A110": null,
+  "Denon AVR-1705": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Denon AVR-3310CI": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Denon AVR-A10H": null,
+  "Denon AVR-A1H": null,
+  "Denon AVR-S270BT": null,
+  "Denon AVR-S540BT": null,
+  "Denon AVR-S570BT": null,
+  "Denon AVR-S670H": null,
+  "Denon AVR-S750H": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Denon AVR-S770H": null,
+  "Denon AVR-S960H": null,
+  "Denon AVR-S970H": null,
+  "Denon AVR-S980H": null,
+  "Denon AVR-X1800H": null,
+  "Denon AVR-X2700H": null,
+  "Denon AVR-X2800H": null,
+  "Denon AVR-X2900H": null,
+  "Denon AVR-X3700H": null,
+  "Denon AVR-X3800H": null,
+  "Denon AVR-X4700H": null,
+  "Denon AVR-X4800H": null,
+  "Denon AVR-X6800H": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Denon AVR-X8500H": null,
+  "Denon AVR-X8500HA": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Denon DRA-800H": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Denon DRA-900H": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Denon HEOS Amplifier HS2": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Denon HEOS Drive HS2": null,
+  "Denon Home Amp": null,
+  "Denon PMA-1700NE": {
+   "rca": 0.125,
+   "xlr": null
+  },
+  "Denon PMA-3000NE": {
+   "rca": 0.135,
+   "xlr": null
+  },
+  "Denon PMA-50": {
+   "rca": 0.07,
+   "xlr": null
+  },
+  "Denon PMA-60": {
+   "rca": 0.07,
+   "xlr": null
+  },
+  "Denon PMA-600NE": {
+   "rca": 0.11,
+   "xlr": null
+  },
+  "Denon PMA-800NE": {
+   "rca": 0.105,
+   "xlr": null
+  },
+  "Denon PMA-900HNE": {
+   "rca": 0.105,
+   "xlr": null
+  },
+  "Douk Audio A100": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Douk Audio A5": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Douk Audio A5 PRO": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Douk Audio BSA-600": null,
+  "Douk Audio E2": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Douk Audio F3": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "Douk Audio F5": {
+   "rca": 0.75,
+   "xlr": null
+  },
+  "Douk Audio G100": {
+   "rca": 0.22,
+   "xlr": null
+  },
+  "Douk Audio G4": null,
+  "Douk Audio G7": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "Douk Audio L1": null,
+  "Douk Audio L1MINI": null,
+  "Douk Audio M08E": null,
+  "Douk Audio M1 MAX": {
+   "rca": 1.4,
+   "xlr": null
+  },
+  "Douk Audio M1 PRO": {
+   "rca": 0.775,
+   "xlr": null
+  },
+  "Douk Audio M1FM": {
+   "rca": 0.775,
+   "xlr": null
+  },
+  "Douk Audio M4": {
+   "rca": 0.775,
+   "xlr": null
+  },
+  "Douk Audio M5.1PRO": null,
+  "Douk Audio NS-13G MAX": null,
+  "Douk Audio NS-14G PRO": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Douk Audio P2": {
+   "rca": 0.775,
+   "xlr": null
+  },
+  "Douk Audio P2-FM": null,
+  "Douk Audio P5": null,
+  "Douk Audio P6 MINI": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Douk Audio ST-01 PLUS": null,
+  "Douk Audio ST-01 PRO": null,
+  "Douk Audio T6PRO": {
+   "rca": 0.775,
+   "xlr": null
+  },
+  "Douk Audio TUBE-T5C": {
+   "rca": 0.775,
+   "xlr": null
+  },
+  "Douk Audio U10": null,
+  "Douk Audio U3": null,
+  "Douk Audio U3 PRO": null,
+  "Douk Audio U5": null,
+  "Douk Audio U5PRO": null,
+  "Douk Audio VOL-4": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Douk Audio X1": {
+   "rca": 0.775,
+   "xlr": null
+  },
+  "Emotiva A2mini": {
+   "rca": 0.7,
+   "xlr": null
+  },
+  "Emotiva BasX A1": {
+   "rca": 1.6,
+   "xlr": null
+  },
+  "Emotiva BasX A11": {
+   "rca": 1.2,
+   "xlr": null
+  },
+  "Emotiva basX A2": {
+   "rca": 1.2,
+   "xlr": null
+  },
+  "Emotiva BasX A2+": null,
+  "Emotiva BasX A2L+": {
+   "rca": 0.65,
+   "xlr": null
+  },
+  "Emotiva basX A2m": {
+   "rca": 0.7,
+   "xlr": null
+  },
+  "Emotiva basX A3": {
+   "rca": 1.25,
+   "xlr": null
+  },
+  "Emotiva BasX A3+": null,
+  "Emotiva basX A4": {
+   "rca": 1.2,
+   "xlr": null
+  },
+  "Emotiva BasX A4+": {
+   "rca": 1.2,
+   "xlr": null
+  },
+  "Emotiva basX A5": {
+   "rca": 1.2,
+   "xlr": null
+  },
+  "Emotiva BasX A5+": {
+   "rca": 1.2,
+   "xlr": null
+  },
+  "Emotiva BasX A6": {
+   "rca": 1.2,
+   "xlr": null
+  },
+  "Emotiva basX A7": {
+   "rca": 1.2,
+   "xlr": null
+  },
+  "Emotiva BasX A7+": null,
+  "Emotiva BasX A8Z": null,
+  "Emotiva BasX MR1": null,
+  "Emotiva BasX MR1L": null,
+  "Emotiva BasX PT1": null,
+  "Emotiva BasX PT2": null,
+  "Emotiva BasX TA1": null,
+  "Emotiva BasX TA2": null,
+  "Emotiva BasX TA2+": null,
+  "Emotiva DRA-1": null,
+  "Emotiva DRP-1": null,
+  "Emotiva LXP-16": null,
+  "Emotiva LXR-11": null,
+  "Emotiva RMC-1+": null,
+  "Emotiva RMC-1L+": null,
+  "Emotiva UPA-1": null,
+  "Emotiva UPA-2": null,
+  "Emotiva XMC-2+": null,
+  "Emotiva XPA C": {
+   "rca": 1.71,
+   "xlr": null
+  },
+  "Emotiva XPA HC-1": {
+   "rca": 1.71,
+   "xlr": null
+  },
+  "Emotiva XPA-1 Gen3": {
+   "rca": 1.71,
+   "xlr": null
+  },
+  "Emotiva XPA-11 Gen3": {
+   "rca": 1.71,
+   "xlr": null
+  },
+  "Emotiva XPA-2 Gen3": {
+   "rca": 1.71,
+   "xlr": null
+  },
+  "Emotiva XPA-3 Gen3": {
+   "rca": 1.71,
+   "xlr": null
+  },
+  "Emotiva XPA-4 Gen3": {
+   "rca": 1.71,
+   "xlr": null
+  },
+  "Emotiva XPA-5 Gen2": {
+   "rca": 1.8,
+   "xlr": null
+  },
+  "Emotiva XPA-5 Gen3": {
+   "rca": 1.71,
+   "xlr": null
+  },
+  "Emotiva XPA-6 Gen3": {
+   "rca": 1.71,
+   "xlr": null
+  },
+  "Emotiva XPA-7 Gen3": {
+   "rca": 1.71,
+   "xlr": null
+  },
+  "Emotiva XPA-9 Gen3": {
+   "rca": 1.71,
+   "xlr": null
+  },
+  "Emotiva XPA-DR1": {
+   "rca": 2.4,
+   "xlr": null
+  },
+  "Emotiva XPA-DR2": {
+   "rca": 2.1,
+   "xlr": null
+  },
+  "Emotiva XPA-DR3": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Emotiva XSP-2": null,
+  "Eversolo AMP-F10": {
+   "rca": 2.65,
+   "xlr": 5.2
+  },
+  "Eversolo AMP-F2": {
+   "rca": 2.7,
+   "xlr": null
+  },
+  "Eversolo AMP-F8": {
+   "rca": 2.65,
+   "xlr": 5.2
+  },
+  "Eversolo Play": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Eversolo Play Power": {
+   "rca": 2,
+   "xlr": null
+  },
+  "FiiO Air Amp": null,
+  "FiiO Class A": {
+   "rca": 1.9,
+   "xlr": null
+  },
+  "FiiO EA13": null,
+  "Focal Astral 16": null,
+  "Fosi Audio BT10A": {
+   "rca": 0.28,
+   "xlr": null
+  },
+  "Fosi Audio BT20A": {
+   "rca": 0.28,
+   "xlr": null
+  },
+  "Fosi Audio BT20A MAX": null,
+  "Fosi Audio BT20A Pro": null,
+  "Fosi Audio BT30D": null,
+  "Fosi Audio BT30D Pro": {
+   "rca": 0.6,
+   "xlr": null
+  },
+  "Fosi Audio GR70": null,
+  "Fosi Audio HT4S": null,
+  "Fosi Audio M01-BT": null,
+  "Fosi Audio M03": null,
+  "Fosi Audio M04": {
+   "rca": 0.6,
+   "xlr": null
+  },
+  "Fosi Audio MC101": null,
+  "Fosi Audio MC331": null,
+  "Fosi Audio MC351": null,
+  "Fosi Audio P2": null,
+  "Fosi Audio P3": null,
+  "Fosi Audio P4": null,
+  "Fosi Audio PH04": null,
+  "Fosi Audio PH05": null,
+  "Fosi Audio SK01": null,
+  "Fosi Audio T10": null,
+  "Fosi Audio T20": {
+   "rca": 0.28,
+   "xlr": null
+  },
+  "Fosi Audio T20X": null,
+  "Fosi Audio T20X MKII": null,
+  "Fosi Audio TB10A": {
+   "rca": 0.28,
+   "xlr": null
+  },
+  "Fosi Audio TB10D": {
+   "rca": 0.6,
+   "xlr": null
+  },
+  "Fosi Audio TDA7498E": {
+   "rca": 0.28,
+   "xlr": null
+  },
+  "Fosi Audio TP-02": {
+   "rca": 0.775,
+   "xlr": null
+  },
+  "Fosi Audio V1.0B": {
+   "rca": 0.28,
+   "xlr": null
+  },
+  "Fosi Audio V1.0G": {
+   "rca": 0.28,
+   "xlr": null
+  },
+  "Fosi Audio V3": null,
+  "Fosi Audio V3 Mono": null,
+  "Fosi Audio ZA3": null,
+  "Fosi Audio ZP3": null,
+  "Geshelli Archel 3S Pro": null,
+  "Geshelli Erish 3 Pro": null,
+  "Geshelli G-BLOK": {
+   "rca": 1,
+   "xlr": null
+  },
+  "HiFiMan EF1000 Amplifier": null,
+  "HiFiMan GA-10": null,
+  "HiFiMan Prelude": null,
+  "HiFiMan Shangri-La Jr Hybrid Amplifier": null,
+  "iFi iCAN Phantom": null,
+  "iFi iCAN Phantom 1.5": null,
+  "iFi xCAN": null,
+  "iFi ZEN CAN 3": null,
+  "iFi ZEN CAN Signature": null,
+  "JBL 6006": null,
+  "JBL 6006B": null,
+  "JBL 6010": null,
+  "JBL 6010B": null,
+  "JBL 6011": {
+   "rca": 0.55,
+   "xlr": null
+  },
+  "JBL 6012": {
+   "rca": 0.55,
+   "xlr": null
+  },
+  "JBL 6015": null,
+  "JBL 6020": null,
+  "JBL 6021": {
+   "rca": 0.78,
+   "xlr": null
+  },
+  "JBL 6022": {
+   "rca": 0.78,
+   "xlr": null
+  },
+  "JBL 6233": {
+   "rca": 0.77,
+   "xlr": null
+  },
+  "JBL MPA1100": null,
+  "JBL MPA275": null,
+  "JBL MPA600": null,
+  "JBL MPA750": null,
+  "JBL MPX1200": {
+   "rca": 1,
+   "xlr": null
+  },
+  "JBL MPX300": {
+   "rca": 1,
+   "xlr": null
+  },
+  "JBL MPX600": {
+   "rca": 1,
+   "xlr": null
+  },
+  "JBL power20": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "JBL power50": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "JBL SA640": {
+   "rca": 1.05,
+   "xlr": null
+  },
+  "JBL SA660": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "JBL SE400S": {
+   "rca": 3,
+   "xlr": null
+  },
+  "JBL SE408S": {
+   "rca": 3,
+   "xlr": null
+  },
+  "JBL SG520": {
+   "rca": 0.3,
+   "xlr": null
+  },
+  "JBL SG620": null,
+  "JBL UREI 6210": null,
+  "JBL UREI 6211": null,
+  "JBL UREI 6215": null,
+  "JBL UREI 6230": null,
+  "JBL UREI 6260": null,
+  "JBL UREI 6290": null,
+  "JDS Labs Atom Amp 2": null,
+  "JDS Labs Atom Amp+": null,
+  "JDS Labs CMOYBB": null,
+  "JDS Labs EL Amp": null,
+  "JDS Labs EL Amp II+": null,
+  "JDS Labs Objective2": null,
+  "Kenwood 700C": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood 700M": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Kenwood AF-10": null,
+  "Kenwood AF-20": null,
+  "Kenwood AF-22": null,
+  "Kenwood D-3300A": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood DA-1100EX": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood DA-9010": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood HF-11": null,
+  "Kenwood K270": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Kenwood KA-1000": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KA-1001G": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Kenwood KA-1080": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Kenwood KA-1100": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KA-1100D": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KA-1100SD": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KA-1200": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KA-1400": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KA-2002": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KA-2002A": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KA-2200": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KA-2600": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Kenwood KA-3004": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KA-3006": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KA-3020": null,
+  "Kenwood KA-3042": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Kenwood KA-3060R": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Kenwood KA-3080R": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Kenwood KA-3300": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KA-4000": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Kenwood KA-4004": {
+   "rca": 0.16,
+   "xlr": null
+  },
+  "Kenwood KA-4040R": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Kenwood KA-4050R": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Kenwood KA-4060R": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Kenwood KA-5002": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Kenwood KA-5006": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KA-5010": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KA-5040R": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Kenwood KA-5500": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KA-5700": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KA-6000": null,
+  "Kenwood KA-6004": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Kenwood KA-7002": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Kenwood KA-7006": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KA-7010": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KA-7050R": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Kenwood KA-7090R": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Kenwood KA-7100D": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KA-7300": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KA-7500": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KA-770": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KA-800": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KA-8004": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KA-8100": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Kenwood KA-8300": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Kenwood KA-8700": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Kenwood KA-880D": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KA-880SD": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KA-900": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KA-9006": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KA-990": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KA-9900": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KA-990D": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KA-990EX": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KA-990SD": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KA-990V": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KA-S10": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Kenwood KA-V1000R": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KA-V4000": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KA-V5000": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KA-V6000": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KA-V7000": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KA-V7700": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Kenwood KAF-3010R": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Kenwood KAF-5002": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Kenwood KAF-7002": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Kenwood KC-206": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KM-206": null,
+  "Kenwood KM-4002": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Kenwood KR-100": {
+   "rca": 0.16,
+   "xlr": null
+  },
+  "Kenwood KR-170": {
+   "rca": 0.16,
+   "xlr": null
+  },
+  "Kenwood KR-2120": {
+   "rca": 0.18,
+   "xlr": null
+  },
+  "Kenwood KR-2120X": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KR-2170": {
+   "rca": 0.12,
+   "xlr": null
+  },
+  "Kenwood KR-2300": {
+   "rca": 0.12,
+   "xlr": null
+  },
+  "Kenwood KR-3130": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KR-3130X": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KR-3200": {
+   "rca": 0.18,
+   "xlr": null
+  },
+  "Kenwood KR-33": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KR-4140": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KR-4200": {
+   "rca": 0.18,
+   "xlr": null
+  },
+  "Kenwood KR-44": {
+   "rca": 0.14,
+   "xlr": null
+  },
+  "Kenwood KR-5080": null,
+  "Kenwood KR-5170": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Kenwood KR-5340": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KR-6170": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KR-6340": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KR-7070": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Kenwood KR-77": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Kenwood KR-80": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood KR-V770": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Kenwood KR-V888D": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Kenwood KR-V990D": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Kenwood KR-V999D": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Kenwood KRF-V5551D": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Kenwood KRF-V7771D": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Kenwood L-01A": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Kenwood L-02A": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood L-03A": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood L-05M": null,
+  "Kenwood L-06M": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Kenwood L-07C": null,
+  "Kenwood L-07CII": {
+   "rca": 0.14,
+   "xlr": null
+  },
+  "Kenwood L-07M": null,
+  "Kenwood L-07MII": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Kenwood L-08C": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Kenwood L-08M": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Kenwood L-A1": {
+   "rca": 0.2,
+   "xlr": 0.2
+  },
+  "Kenwood M-6000": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Kenwood MA-5100": {
+   "rca": 0.1,
+   "xlr": null
+  },
+  "Kenwood MX-1000": {
+   "rca": 0.08,
+   "xlr": null
+  },
+  "Kenwood PA-30": null,
+  "Kenwood Supreme1": null,
+  "Kenwood TPA-15": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Kenwood TW-200": null,
+  "Kenwood TW-30": null,
+  "Kenwood TW-31": null,
+  "Kenwood TW-360": null,
+  "Kenwood TW-510": null,
+  "Kenwood TW-61": null,
+  "Kenwood TW-80A": null,
+  "Kenwood TW-80D": null,
+  "Kenwood TW-880": null,
+  "Kenwood W-10": null,
+  "Kenwood W-25": null,
+  "Kenwood W-35": null,
+  "Kenwood W-36": null,
+  "Kenwood W-38": null,
+  "Kenwood W-41": null,
+  "Kenwood W-45A": {
+   "rca": 0.045,
+   "xlr": null
+  },
+  "Kenwood W-46": null,
+  "Kenwood W-50": null,
+  "Kenwood WX-110": {
+   "rca": 0.19,
+   "xlr": null
+  },
+  "Kenwood WX-111": {
+   "rca": 0.22,
+   "xlr": null
+  },
+  "Kenwood WX-320": null,
+  "Kenwood WX-330": {
+   "rca": 0.12,
+   "xlr": null
+  },
+  "Kenwood WX-400": null,
+  "Kenwood WX-700": null,
+  "Kenwood WX-800": null,
+  "Leak Stereo 130": {
+   "rca": 0.48,
+   "xlr": null
+  },
+  "Leak Stereo 230": {
+   "rca": 0.48,
+   "xlr": null
+  },
+  "Loxjie A30": null,
+  "Loxjie A40": {
+   "rca": 0.28,
+   "xlr": null
+  },
+  "Loxjie P20": null,
+  "Marantz 2220": {
+   "rca": 0.18,
+   "xlr": null
+  },
+  "Marantz AF01": {
+   "rca": 0.15,
+   "xlr": 0.078
+  },
+  "Marantz AMP 10": null,
+  "Marantz AMP 20": null,
+  "Marantz AMP 30": null,
+  "Marantz AV 10": null,
+  "Marantz AV 20": null,
+  "Marantz AV500": null,
+  "Marantz AV7706": null,
+  "Marantz Cinema 30": null,
+  "Marantz Cinema 40": null,
+  "Marantz Cinema 50": null,
+  "Marantz Cinema 60": null,
+  "Marantz Cinema 70s": null,
+  "Marantz DAC-1": {
+   "rca": 0.3,
+   "xlr": null
+  },
+  "Marantz DMA-1": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Marantz MA-23": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Marantz MA-5": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "Marantz MA-7": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Marantz MA-7A": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "Marantz MA-9S1": {
+   "rca": 1.7,
+   "xlr": 1.7
+  },
+  "Marantz MA500": null,
+  "Marantz MM7025": null,
+  "Marantz MM7055": null,
+  "Marantz Model 1030": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Marantz Model 1040": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Marantz Model 1060": {
+   "rca": 0.18,
+   "xlr": null
+  },
+  "Marantz Model 1070": {
+   "rca": 0.18,
+   "xlr": null
+  },
+  "Marantz Model 1120": {
+   "rca": 0.11,
+   "xlr": null
+  },
+  "Marantz Model 1122": {
+   "rca": 0.18,
+   "xlr": null
+  },
+  "Marantz Model 1150": {
+   "rca": 0.18,
+   "xlr": null
+  },
+  "Marantz Model 1150mkII": {
+   "rca": 0.18,
+   "xlr": null
+  },
+  "Marantz Model 1152": {
+   "rca": 0.18,
+   "xlr": null
+  },
+  "Marantz Model 1180": {
+   "rca": 0.18,
+   "xlr": null
+  },
+  "Marantz Model 1200": {
+   "rca": 0.135,
+   "xlr": null
+  },
+  "Marantz Model 1200B": {
+   "rca": 0.135,
+   "xlr": null
+  },
+  "Marantz Model 1250": {
+   "rca": 0.18,
+   "xlr": null
+  },
+  "Marantz Model 140": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "Marantz Model 16": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Marantz Model 170DC": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "Marantz Model 22J": {
+   "rca": 0.18,
+   "xlr": null
+  },
+  "Marantz Model 240": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "Marantz Model 24J": null,
+  "Marantz Model 250": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "Marantz Model 250M": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "Marantz Model 26J": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Marantz Model 30": {
+   "rca": 0.22,
+   "xlr": null
+  },
+  "Marantz Model 30 (original)": null,
+  "Marantz Model 32": null,
+  "Marantz Model 3200": {
+   "rca": 0.18,
+   "xlr": null
+  },
+  "Marantz Model 3250": {
+   "rca": 0.18,
+   "xlr": null
+  },
+  "Marantz Model 33": {
+   "rca": 0.1,
+   "xlr": null
+  },
+  "Marantz Model 3300": {
+   "rca": 0.135,
+   "xlr": null
+  },
+  "Marantz Model 3600B": {
+   "rca": 0.1,
+   "xlr": null
+  },
+  "Marantz Model 40n": {
+   "rca": 0.22,
+   "xlr": null
+  },
+  "Marantz Model 50": {
+   "rca": 0.185,
+   "xlr": null
+  },
+  "Marantz Model 500": {
+   "rca": 2.25,
+   "xlr": null
+  },
+  "Marantz Model 510M": {
+   "rca": 2.25,
+   "xlr": null
+  },
+  "Marantz Model 60n": {
+   "rca": 0.19,
+   "xlr": null
+  },
+  "Marantz Model 66": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Marantz Model 7 replica": null,
+  "Marantz Model 8B replica": {
+   "rca": 1.3,
+   "xlr": null
+  },
+  "Marantz Model 9 replica": {
+   "rca": 1.2,
+   "xlr": null
+  },
+  "Marantz Model M1": null,
+  "Marantz Model P3600": {
+   "rca": 0.1,
+   "xlr": null
+  },
+  "Marantz Model P510M": {
+   "rca": 2.25,
+   "xlr": null
+  },
+  "Marantz NR1200": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Marantz NR1510": null,
+  "Marantz PA01": {
+   "rca": 0.775,
+   "xlr": null
+  },
+  "Marantz PA02": {
+   "rca": 0.775,
+   "xlr": null
+  },
+  "Marantz PM-10": {
+   "rca": 0.4,
+   "xlr": 0.8
+  },
+  "Marantz PM-11S1": {
+   "rca": 0.24,
+   "xlr": null
+  },
+  "Marantz PM-14": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Marantz PM-14SA": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Marantz PM-14SA ver.2": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Marantz PM-15": null,
+  "Marantz PM-16": null,
+  "Marantz PM-17": null,
+  "Marantz PM-17SA": {
+   "rca": 0.22,
+   "xlr": null
+  },
+  "Marantz PM-17SA ver.2": {
+   "rca": 0.22,
+   "xlr": null
+  },
+  "Marantz PM-19": null,
+  "Marantz PM-4": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Marantz PM-44SE": null,
+  "Marantz PM-5": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Marantz PM-50": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Marantz PM-54": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Marantz PM-54D": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Marantz PM-54DS": null,
+  "Marantz PM-57": null,
+  "Marantz PM-6": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Marantz PM-62": null,
+  "Marantz PM-64": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Marantz PM-64AV": null,
+  "Marantz PM-66SE": null,
+  "Marantz PM-68": null,
+  "Marantz PM-6a": null,
+  "Marantz PM-70": null,
+  "Marantz PM-74D": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Marantz PM-75": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Marantz PM-78": null,
+  "Marantz PM-8": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Marantz PM-80": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Marantz PM-80a": null,
+  "Marantz PM-80BL": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Marantz PM-84": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Marantz PM-84D": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Marantz PM-88aSE": null,
+  "Marantz PM-88SE": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Marantz PM-8mkII": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Marantz PM-90": null,
+  "Marantz PM-94": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Marantz PM-94Limited": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Marantz PM-95": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Marantz PM-99SE": null,
+  "Marantz PM245": null,
+  "Marantz PM4000": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Marantz PM4001": {
+   "rca": 0.17,
+   "xlr": null
+  },
+  "Marantz PM420": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Marantz PM4200": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Marantz PM4400": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Marantz PM520DC": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Marantz PM6007": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Marantz PM6100SA": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Marantz PM6100SA ver.2": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Marantz PM700AV": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Marantz PM711AV": null,
+  "Marantz PM788AV": null,
+  "Marantz PM8000": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Marantz PM8100SA": {
+   "rca": 0.21,
+   "xlr": null
+  },
+  "Marantz PM8100SA ver.2": {
+   "rca": 0.21,
+   "xlr": null
+  },
+  "Marantz Project T-1": {
+   "rca": null,
+   "xlr": 0.75
+  },
+  "Marantz PS-17SA": null,
+  "Marantz PS4500": null,
+  "Marantz PS5200": null,
+  "Marantz PS7200": null,
+  "Marantz PS7300": null,
+  "Marantz PS9200": null,
+  "Marantz SC-11": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Marantz SC-23": null,
+  "Marantz SC-5": null,
+  "Marantz SC-50": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Marantz SC-5ver2": null,
+  "Marantz SC-6": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Marantz SC-7": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Marantz SC-7S1": {
+   "rca": 0.42,
+   "xlr": 0.42
+  },
+  "Marantz SC-8": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Marantz SC-9": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Marantz SC1000": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Marantz SH-A20": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Marantz SM-10": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "Marantz SM-11": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "Marantz SM-17SA": null,
+  "Marantz SM-17SA ver.2": {
+   "rca": 1.6,
+   "xlr": null
+  },
+  "Marantz SM-5": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "Marantz SM-50": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "Marantz SM-5ver2": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "Marantz SM-6": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "Marantz SM-7": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "Marantz SM-8": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "Marantz SM-9": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "Marantz SM1000": {
+   "rca": 2.83,
+   "xlr": null
+  },
+  "Marantz SM6100SA": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "Marantz SM6100SA ver.2": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "Marantz SM700": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "Marantz SR-1041": null,
+  "Marantz SR-1100": {
+   "rca": 0.16,
+   "xlr": null
+  },
+  "Marantz SR4300": null,
+  "Marantz SR6014": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Marantz SR7015": null,
+  "Marantz Stereo 70s": null,
+  "McIntosh 20W 2": null,
+  "McIntosh 50W 2": null,
+  "McIntosh A116": null,
+  "McIntosh C100": null,
+  "McIntosh C1000": null,
+  "McIntosh C11": null,
+  "McIntosh C1100": null,
+  "McIntosh C12000": {
+   "rca": 0.9,
+   "xlr": null
+  },
+  "McIntosh C15": null,
+  "McIntosh C20": null,
+  "McIntosh C200": {
+   "rca": 0.45,
+   "xlr": null
+  },
+  "McIntosh C22 Mk I": null,
+  "McIntosh C22 Mk II": null,
+  "McIntosh C22 Mk III": null,
+  "McIntosh C22 Mk IV": null,
+  "McIntosh C22 Mk V": {
+   "rca": 0.9,
+   "xlr": null
+  },
+  "McIntosh C220": null,
+  "McIntosh C2200": null,
+  "McIntosh C2300": null,
+  "McIntosh C24": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "McIntosh C2500": null,
+  "McIntosh C26": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "McIntosh C2600": null,
+  "McIntosh C2700": null,
+  "McIntosh C28": null,
+  "McIntosh C2800": {
+   "rca": 0.9,
+   "xlr": null
+  },
+  "McIntosh C30": null,
+  "McIntosh C31V": null,
+  "McIntosh C32": null,
+  "McIntosh C33": null,
+  "McIntosh C34V": null,
+  "McIntosh C35": null,
+  "McIntosh C37": null,
+  "McIntosh C39": null,
+  "McIntosh C4": null,
+  "McIntosh C45": null,
+  "McIntosh C46": null,
+  "McIntosh C47": null,
+  "McIntosh C48": null,
+  "McIntosh C50": null,
+  "McIntosh C500": null,
+  "McIntosh C504": null,
+  "McIntosh C52": null,
+  "McIntosh C53": null,
+  "McIntosh C55": {
+   "rca": 0.9,
+   "xlr": null
+  },
+  "McIntosh C70AN": null,
+  "McIntosh C712": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "McIntosh CR106": {
+   "rca": 0.45,
+   "xlr": null
+  },
+  "McIntosh CS7500": {
+   "rca": 0.9,
+   "xlr": null
+  },
+  "McIntosh D100": null,
+  "McIntosh D1100": null,
+  "McIntosh D150": null,
+  "McIntosh MA12000": {
+   "rca": 0.6,
+   "xlr": null
+  },
+  "McIntosh MA2275": null,
+  "McIntosh MA230": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "McIntosh MA2375": {
+   "rca": 0.6,
+   "xlr": null
+  },
+  "McIntosh MA252": {
+   "rca": 0.6,
+   "xlr": null
+  },
+  "McIntosh MA352": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "McIntosh MA5100": null,
+  "McIntosh MA6100": null,
+  "McIntosh MA6300": null,
+  "McIntosh MA6400": null,
+  "McIntosh MA6450": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "McIntosh MA6500": null,
+  "McIntosh MA6600": null,
+  "McIntosh MA6800": null,
+  "McIntosh MA6850": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "McIntosh MA7000": null,
+  "McIntosh MA7200": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "McIntosh MA8950": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "McIntosh MA9500": {
+   "rca": 0.6,
+   "xlr": null
+  },
+  "McIntosh MAC1700": {
+   "rca": 0.3,
+   "xlr": null
+  },
+  "McIntosh MAC1900": null,
+  "McIntosh MAC4100": null,
+  "McIntosh MC1.25KW": null,
+  "McIntosh MC100": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "McIntosh MC1000": null,
+  "McIntosh MC122": {
+   "rca": 0.8,
+   "xlr": null
+  },
+  "McIntosh MC12KW": {
+   "rca": 2.5,
+   "xlr": 5
+  },
+  "McIntosh MC150": null,
+  "McIntosh MC152": null,
+  "McIntosh MC162": {
+   "rca": 0.9,
+   "xlr": null
+  },
+  "McIntosh MC2.1KW": null,
+  "McIntosh MC206": {
+   "rca": 1,
+   "xlr": null
+  },
+  "McIntosh MC207": {
+   "rca": 1,
+   "xlr": 2
+  },
+  "McIntosh MC2100": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "McIntosh MC2105": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "McIntosh MC2120": null,
+  "McIntosh MC2125": null,
+  "McIntosh MC2150": null,
+  "McIntosh MC2152AN": {
+   "rca": 1.7,
+   "xlr": 3.4
+  },
+  "McIntosh MC2155": null,
+  "McIntosh MC2200": null,
+  "McIntosh MC2205": null,
+  "McIntosh MC225": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "McIntosh MC2250": null,
+  "McIntosh MC2255": null,
+  "McIntosh MC2300": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "McIntosh MC240": null,
+  "McIntosh MC250": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "McIntosh MC2505": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "McIntosh MC252": {
+   "rca": 1.6,
+   "xlr": 3.2
+  },
+  "McIntosh MC257": null,
+  "McIntosh MC2600": {
+   "rca": 1.4,
+   "xlr": null
+  },
+  "McIntosh MC275": null,
+  "McIntosh MC275 (original)": null,
+  "McIntosh MC275 Limited Edition": {
+   "rca": 1.7,
+   "xlr": 3.4
+  },
+  "McIntosh MC275 Version 3": {
+   "rca": 1,
+   "xlr": 2
+  },
+  "McIntosh MC275 Version 4": {
+   "rca": 1.2,
+   "xlr": 2.5
+  },
+  "McIntosh MC275 Version 5": {
+   "rca": 1.2,
+   "xlr": 2.5
+  },
+  "McIntosh MC30": null,
+  "McIntosh MC301": {
+   "rca": 1.7,
+   "xlr": 3.4
+  },
+  "McIntosh MC302": {
+   "rca": 1.7,
+   "xlr": 3.4
+  },
+  "McIntosh MC303": null,
+  "McIntosh MC312": null,
+  "McIntosh MC3500": null,
+  "McIntosh MC352": {
+   "rca": 1.9,
+   "xlr": 3.8
+  },
+  "McIntosh MC40": null,
+  "McIntosh MC402": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "McIntosh MC4300V": null,
+  "McIntosh MC452": {
+   "rca": 2.1,
+   "xlr": 4.2
+  },
+  "McIntosh MC462": null,
+  "McIntosh MC50": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "McIntosh MC500": {
+   "rca": 2.2,
+   "xlr": 4.4
+  },
+  "McIntosh MC501": {
+   "rca": 2.1,
+   "xlr": 4.2
+  },
+  "McIntosh MC502": null,
+  "McIntosh MC58": {
+   "rca": 1,
+   "xlr": null
+  },
+  "McIntosh MC60": null,
+  "McIntosh MC601": {
+   "rca": 2.4,
+   "xlr": 4.8
+  },
+  "McIntosh MC602": {
+   "rca": 4.9,
+   "xlr": 2.45
+  },
+  "McIntosh MC611": null,
+  "McIntosh MC7108": {
+   "rca": 1,
+   "xlr": null
+  },
+  "McIntosh MC7200": {
+   "rca": 1.4,
+   "xlr": null
+  },
+  "McIntosh MC75": {
+   "rca": 1.7,
+   "xlr": 1.7
+  },
+  "McIntosh MC75 (original)": null,
+  "McIntosh MC75 Anniversary": {
+   "rca": 1.7,
+   "xlr": 1.7
+  },
+  "McIntosh MHT300": null,
+  "McIntosh MI1250": null,
+  "McIntosh MI128": null,
+  "McIntosh MI254": null,
+  "McIntosh MI347": null,
+  "McIntosh MI60": null,
+  "McIntosh MSA5500": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "McIntosh MX110": null,
+  "McIntosh MX113": null,
+  "McIntosh MX114": null,
+  "McIntosh MX115": null,
+  "McIntosh MX117": {
+   "rca": 2.5,
+   "xlr": null
+  },
+  "McIntosh MX124": null,
+  "McIntosh MX200": null,
+  "McIntosh Stereotech 1200": {
+   "rca": 0.35,
+   "xlr": null
+  },
+  "Mission 776": {
+   "rca": 0.1,
+   "xlr": null
+  },
+  "Mission 777": {
+   "rca": 0.775,
+   "xlr": null
+  },
+  "Monitor Audio IA125-4": null,
+  "Monitor Audio IA60-12": {
+   "rca": 0.1,
+   "xlr": null
+  },
+  "Monitor Audio IA60-4": null,
+  "Monitor Audio IA750-2": null,
+  "Monitor Audio IA750-4": null,
+  "Monolith M5100X": null,
+  "Musical Fidelity 550K": {
+   "rca": 2.23,
+   "xlr": null
+  },
+  "Musical Fidelity 750K": {
+   "rca": 2.5,
+   "xlr": null
+  },
+  "Musical Fidelity A1": {
+   "rca": 0.3,
+   "xlr": null
+  },
+  "Musical Fidelity A1 (2008)": {
+   "rca": 0.12,
+   "xlr": null
+  },
+  "Musical Fidelity A1001": {
+   "rca": 0.3,
+   "xlr": null
+  },
+  "Musical Fidelity A1008": {
+   "rca": 0.33,
+   "xlr": null
+  },
+  "Musical Fidelity A220": {
+   "rca": 0.3,
+   "xlr": null
+  },
+  "Musical Fidelity A3": {
+   "rca": 0.3,
+   "xlr": null
+  },
+  "Musical Fidelity A3.2": {
+   "rca": 0.3,
+   "xlr": null
+  },
+  "Musical Fidelity A3.2CR Power Amplifier": null,
+  "Musical Fidelity A3.2CR Preamplifier": {
+   "rca": 0.24,
+   "xlr": null
+  },
+  "Musical Fidelity A3.5": {
+   "rca": 0.282,
+   "xlr": null
+  },
+  "Musical Fidelity A300": {
+   "rca": 0.3,
+   "xlr": null
+  },
+  "Musical Fidelity A308": {
+   "rca": 0.27,
+   "xlr": null
+  },
+  "Musical Fidelity A308CR Power Amplifier": {
+   "rca": 1.42,
+   "xlr": null
+  },
+  "Musical Fidelity A308CR Preamplifier": {
+   "rca": 0.24,
+   "xlr": null
+  },
+  "Musical Fidelity A3CR Power Amplifier": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Musical Fidelity A3CR Preamplifier": null,
+  "Musical Fidelity A5": {
+   "rca": 0.33,
+   "xlr": null
+  },
+  "Musical Fidelity A5 Power Amplifier": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "Musical Fidelity A5 Preamplifier": {
+   "rca": 0.24,
+   "xlr": null
+  },
+  "Musical Fidelity A5.5": {
+   "rca": 0.33,
+   "xlr": null
+  },
+  "Musical Fidelity AMS100": null,
+  "Musical Fidelity AMS35i": null,
+  "Musical Fidelity AMS50": null,
+  "Musical Fidelity B1xi": null,
+  "Musical Fidelity E11": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Musical Fidelity E20": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Musical Fidelity E30": {
+   "rca": 0.775,
+   "xlr": null
+  },
+  "Musical Fidelity F16": {
+   "rca": 0.775,
+   "xlr": null
+  },
+  "Musical Fidelity F25": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Musical Fidelity kW Monobloc Power Amplifier": {
+   "rca": 2.92,
+   "xlr": null
+  },
+  "Musical Fidelity kW Tube Preamplifier": {
+   "rca": 0.24,
+   "xlr": null
+  },
+  "Musical Fidelity kW250S": {
+   "rca": 0.33,
+   "xlr": null
+  },
+  "Musical Fidelity kW500": {
+   "rca": 0.33,
+   "xlr": null
+  },
+  "Musical Fidelity kW550": {
+   "rca": 0.45,
+   "xlr": null
+  },
+  "Musical Fidelity kW750": {
+   "rca": 2.4,
+   "xlr": null
+  },
+  "Musical Fidelity kWP": {
+   "rca": 0.24,
+   "xlr": null
+  },
+  "Musical Fidelity LX2-HPA": null,
+  "Musical Fidelity M1CLiC": null,
+  "Musical Fidelity M1HPAP": null,
+  "Musical Fidelity M1PWR": null,
+  "Musical Fidelity M250": {
+   "rca": 1.42,
+   "xlr": null
+  },
+  "Musical Fidelity M2si": null,
+  "Musical Fidelity M2si Stream": null,
+  "Musical Fidelity M3i": null,
+  "Musical Fidelity M3si": null,
+  "Musical Fidelity M3si Stream": null,
+  "Musical Fidelity M5si": null,
+  "Musical Fidelity M5si Stream": null,
+  "Musical Fidelity M5xi": null,
+  "Musical Fidelity M6 500i": null,
+  "Musical Fidelity M6 Encore 225": null,
+  "Musical Fidelity M6 Encore Connect": null,
+  "Musical Fidelity M6I": null,
+  "Musical Fidelity M6s PRE": {
+   "rca": 2.2,
+   "xlr": 4.4
+  },
+  "Musical Fidelity M6s PRX": null,
+  "Musical Fidelity M6si": null,
+  "Musical Fidelity M6si Chrome Edition": null,
+  "Musical Fidelity M6si Stream": null,
+  "Musical Fidelity M6si500": null,
+  "Musical Fidelity M6x 250.11": {
+   "rca": 0.7,
+   "xlr": null
+  },
+  "Musical Fidelity M6x 250.4/2": {
+   "rca": 0.7,
+   "xlr": null
+  },
+  "Musical Fidelity M6x 250.5": {
+   "rca": 0.7,
+   "xlr": null
+  },
+  "Musical Fidelity M6x 250.7": {
+   "rca": 0.7,
+   "xlr": null
+  },
+  "Musical Fidelity M6xi": null,
+  "Musical Fidelity M8 Encore 500": null,
+  "Musical Fidelity M8s-500s": null,
+  "Musical Fidelity M8s-700m": null,
+  "Musical Fidelity M8sPRE": null,
+  "Musical Fidelity M8xi": null,
+  "Musical Fidelity MX-HPA": null,
+  "Musical Fidelity Nu-Vista 300": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "Musical Fidelity Nu-Vista 600": null,
+  "Musical Fidelity Nu-Vista 800": null,
+  "Musical Fidelity Nu-Vista M3": {
+   "rca": 0.3,
+   "xlr": null
+  },
+  "Musical Fidelity Primo": null,
+  "Musical Fidelity Titan": null,
+  "Musical Fidelity Tri-Vista 300": {
+   "rca": 0.33,
+   "xlr": null
+  },
+  "Musical Fidelity V-CANII": null,
+  "Musical Fidelity V90-AMP": null,
+  "Musical Fidelity V90-BHA": null,
+  "Musical Fidelity V90-HPA": null,
+  "Musical Fidelity X-10v3": null,
+  "Musical Fidelity X-150": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Musical Fidelity X-80": {
+   "rca": 0.175,
+   "xlr": null
+  },
+  "Musical Fidelity X-A1": {
+   "rca": 0.3,
+   "xlr": null
+  },
+  "Musical Fidelity X-A2": {
+   "rca": 0.3,
+   "xlr": null
+  },
+  "Musical Fidelity X-A200": null,
+  "Musical Fidelity X-A50": null,
+  "Musical Fidelity X-AS100": {
+   "rca": 0.9,
+   "xlr": null
+  },
+  "Musical Fidelity X-CANv3": null,
+  "Musical Fidelity X-P100": null,
+  "Musical Fidelity X-PRE": null,
+  "Musical Fidelity X-PREv3": {
+   "rca": 0.208,
+   "xlr": null
+  },
+  "Musical Fidelity X-T100": {
+   "rca": 0.172,
+   "xlr": null
+  },
+  "Musical Fidelity X-Tube": null,
+  "Musical Fidelity X10-D": null,
+  "NAD 1000": {
+   "rca": 0.08,
+   "xlr": null
+  },
+  "NAD 1130": {
+   "rca": 0.08,
+   "xlr": null
+  },
+  "NAD 1300": {
+   "rca": 0.08,
+   "xlr": null
+  },
+  "NAD 1600": {
+   "rca": 0.08,
+   "xlr": null
+  },
+  "NAD 902": {
+   "rca": 1,
+   "xlr": null
+  },
+  "NAD 910": null,
+  "NAD C 162": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "NAD C 165BEE": null,
+  "NAD C 245BEE": {
+   "rca": 0.27,
+   "xlr": null
+  },
+  "NAD C 268": {
+   "rca": 0.75,
+   "xlr": null
+  },
+  "NAD C 272": {
+   "rca": 1.3,
+   "xlr": null
+  },
+  "NAD C 275BEE": {
+   "rca": 1.2,
+   "xlr": null
+  },
+  "NAD C 298": {
+   "rca": 3.78,
+   "xlr": null
+  },
+  "NAD C 3030": {
+   "rca": 0.75,
+   "xlr": null
+  },
+  "NAD C 3030S": {
+   "rca": 0.75,
+   "xlr": null
+  },
+  "NAD C 3050": {
+   "rca": 0.54,
+   "xlr": null
+  },
+  "NAD C 3050 BluOS": {
+   "rca": 0.54,
+   "xlr": null
+  },
+  "NAD C 3050 LE": {
+   "rca": 0.54,
+   "xlr": null
+  },
+  "NAD C 316BEE": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "NAD C 316BEE V2": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "NAD C 316BEE With Phono": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "NAD C 326BEE": {
+   "rca": 0.63,
+   "xlr": null
+  },
+  "NAD C 328": null,
+  "NAD C 338": {
+   "rca": 0.38,
+   "xlr": null
+  },
+  "NAD C 356BEE": null,
+  "NAD C 368": {
+   "rca": 0.47,
+   "xlr": null
+  },
+  "NAD C 372": {
+   "rca": 0.77,
+   "xlr": null
+  },
+  "NAD C 375BEE": {
+   "rca": 1.2,
+   "xlr": null
+  },
+  "NAD C 375BEE DAC": null,
+  "NAD C 379": {
+   "rca": 0.44,
+   "xlr": null
+  },
+  "NAD C 389": {
+   "rca": 0.201,
+   "xlr": null
+  },
+  "NAD C 390DD": null,
+  "NAD C 399": {
+   "rca": 0.201,
+   "xlr": null
+  },
+  "NAD C 700": {
+   "rca": 0.55,
+   "xlr": null
+  },
+  "NAD C 700 V2": {
+   "rca": 0.55,
+   "xlr": null
+  },
+  "NAD C 715": {
+   "rca": 0.37,
+   "xlr": null
+  },
+  "NAD C 717": {
+   "rca": 0.3,
+   "xlr": null
+  },
+  "NAD C 720BEE": {
+   "rca": 0.63,
+   "xlr": null
+  },
+  "NAD C 725BEE": {
+   "rca": 0.73,
+   "xlr": null
+  },
+  "NAD CI 16-60 DSP": {
+   "rca": 0.76,
+   "xlr": null
+  },
+  "NAD CI 16-60 DSP V2": {
+   "rca": 0.76,
+   "xlr": null
+  },
+  "NAD CI 580": null,
+  "NAD CI 720": null,
+  "NAD CI 8-120 DSP": {
+   "rca": 1.15,
+   "xlr": null
+  },
+  "NAD CI 8-120 DSP v2": {
+   "rca": 1.15,
+   "xlr": null
+  },
+  "NAD CI 8-150 DSP": {
+   "rca": 1.45,
+   "xlr": null
+  },
+  "NAD CI 8-150 DSP v2": {
+   "rca": 1.45,
+   "xlr": null
+  },
+  "NAD CI 940": {
+   "rca": 0.27,
+   "xlr": null
+  },
+  "NAD CI 980": {
+   "rca": 1.1,
+   "xlr": null
+  },
+  "NAD CI PA4-60": null,
+  "NAD CI SA2-120": null,
+  "NAD D 3020": null,
+  "NAD D 3020 V2": null,
+  "NAD D 3045": {
+   "rca": 0.26,
+   "xlr": null
+  },
+  "NAD D 7050": null,
+  "NAD L54": {
+   "rca": 0.32,
+   "xlr": null
+  },
+  "NAD L73": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "NAD M10": {
+   "rca": 1,
+   "xlr": null
+  },
+  "NAD M10 V2": {
+   "rca": 0.456,
+   "xlr": null
+  },
+  "NAD M10 V3": {
+   "rca": 0.456,
+   "xlr": null
+  },
+  "NAD M15": null,
+  "NAD M17": null,
+  "NAD M17 V2": null,
+  "NAD M17 V2i": null,
+  "NAD M2": null,
+  "NAD M22": {
+   "rca": 1.6,
+   "xlr": null
+  },
+  "NAD M22 V2": {
+   "rca": 1.73,
+   "xlr": null
+  },
+  "NAD M23": {
+   "rca": 4.5,
+   "xlr": null
+  },
+  "NAD M23 V2": {
+   "rca": 4.5,
+   "xlr": null
+  },
+  "NAD M25": {
+   "rca": 1.25,
+   "xlr": null
+  },
+  "NAD M27": {
+   "rca": 1.3,
+   "xlr": null
+  },
+  "NAD M28": null,
+  "NAD M3": {
+   "rca": 1.38,
+   "xlr": null
+  },
+  "NAD M32": null,
+  "NAD M33": {
+   "rca": 0.865,
+   "xlr": null
+  },
+  "NAD M33 V2": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "NAD T 175 HD": null,
+  "NAD T 187": null,
+  "NAD T 747": {
+   "rca": 0.3,
+   "xlr": null
+  },
+  "NAD T 748": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "NAD T 748 v2": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "NAD T 754": {
+   "rca": 0.4,
+   "xlr": null
+  },
+  "NAD T 755": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "NAD T 757": {
+   "rca": 0.75,
+   "xlr": null
+  },
+  "NAD T 758": {
+   "rca": 0.75,
+   "xlr": null
+  },
+  "NAD T 758 V3": {
+   "rca": 0.75,
+   "xlr": null
+  },
+  "NAD T 758 V3i": {
+   "rca": 0.75,
+   "xlr": null
+  },
+  "NAD T 763": {
+   "rca": 0.4,
+   "xlr": null
+  },
+  "NAD T 765": {
+   "rca": 1.1,
+   "xlr": null
+  },
+  "NAD T 773": {
+   "rca": 0.4,
+   "xlr": null
+  },
+  "NAD T 775": {
+   "rca": 1.1,
+   "xlr": null
+  },
+  "NAD T 777": {
+   "rca": 1.15,
+   "xlr": null
+  },
+  "NAD T 777 V3": {
+   "rca": 1.15,
+   "xlr": null
+  },
+  "NAD T 778": {
+   "rca": 1.12,
+   "xlr": null
+  },
+  "NAD T 785": {
+   "rca": 0.33,
+   "xlr": null
+  },
+  "NAD T 787": {
+   "rca": 1.3,
+   "xlr": null
+  },
+  "NAD T 973": {
+   "rca": 1.1,
+   "xlr": null
+  },
+  "NAD T 975": {
+   "rca": 1.1,
+   "xlr": null
+  },
+  "NAD T 977": {
+   "rca": 1.1,
+   "xlr": null
+  },
+  "NAD VISO FIVE": {
+   "rca": 0.3,
+   "xlr": null
+  },
+  "NAD VISO TWO": {
+   "rca": 0.3,
+   "xlr": null
+  },
+  "Naim CI-NAP 101": null,
+  "Naim CI-NAP 108": null,
+  "Naim CI-Uniti 102": null,
+  "Naim NAC 152 XS": {
+   "rca": 0.13,
+   "xlr": null
+  },
+  "Naim NAC 202": {
+   "rca": 0.075,
+   "xlr": null
+  },
+  "Naim NAC 252": {
+   "rca": 0.075,
+   "xlr": null
+  },
+  "Naim NAC 282": {
+   "rca": 0.075,
+   "xlr": null
+  },
+  "Naim NAC 332": null,
+  "Naim NAC 552": null,
+  "Naim NaimUniti 2": {
+   "rca": 0.275,
+   "xlr": null
+  },
+  "Naim NAIT 50": null,
+  "Naim NAIT 5si": null,
+  "Naim NAIT XS 2": null,
+  "Naim NAIT XS 3": null,
+  "Naim NAP 100": null,
+  "Naim NAP 155 XS": null,
+  "Naim NAP 200 DR": null,
+  "Naim NAP 250": null,
+  "Naim NAP 250 DR": null,
+  "Naim NAP 300 DR": null,
+  "Naim NAP 350": null,
+  "Naim NAP 500 DR": null,
+  "Naim NAP V145": null,
+  "Naim Statement": null,
+  "Naim SUPERNAIT 2": null,
+  "Naim SUPERNAIT 3": null,
+  "Naim SuperUniti": {
+   "rca": 0.275,
+   "xlr": null
+  },
+  "Naim Uniti Atom": null,
+  "Naim Uniti Atom Headphone Edition": null,
+  "Naim Uniti Nova": null,
+  "Naim Uniti Nova PE": null,
+  "Naim Uniti Star": null,
+  "Naim Uniti Star Lite": null,
+  "Naim UnitiLite": {
+   "rca": 0.275,
+   "xlr": null
+  },
+  "Naim UnitiQute 2": {
+   "rca": 0.275,
+   "xlr": null
+  },
+  "Nobsound AV-525": {
+   "rca": 0.8,
+   "xlr": null
+  },
+  "Nobsound DA3": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "Nobsound DA7": {
+   "rca": 0.3,
+   "xlr": null
+  },
+  "Nobsound F2": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "Nobsound G2": {
+   "rca": 0.775,
+   "xlr": null
+  },
+  "Nobsound G2 PRO": {
+   "rca": 0.775,
+   "xlr": null
+  },
+  "Nobsound G3": {
+   "rca": 0.775,
+   "xlr": null
+  },
+  "Nobsound M10": null,
+  "Nobsound M5.1": {
+   "rca": 0.775,
+   "xlr": null
+  },
+  "Nobsound NS-01G MAX": null,
+  "Nobsound NS-01G PRO": null,
+  "Nobsound NS-02G PRO": null,
+  "Nobsound NS-03G SUB": {
+   "rca": 0.28,
+   "xlr": null
+  },
+  "Nobsound NS-04G PRO": {
+   "rca": 0.28,
+   "xlr": null
+  },
+  "Nobsound NS-06G": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Nobsound NS-10G": null,
+  "Nobsound NS-10G PRO": null,
+  "Nobsound NS-10P": null,
+  "Nobsound NS-13G": {
+   "rca": 1.1,
+   "xlr": null
+  },
+  "Nobsound NS-14G": {
+   "rca": 0.775,
+   "xlr": null
+  },
+  "Nobsound NS-15G": {
+   "rca": 1.1,
+   "xlr": null
+  },
+  "Nobsound NS-20G": null,
+  "Nobsound NS-21G": {
+   "rca": 0.775,
+   "xlr": null
+  },
+  "Nobsound P10": null,
+  "Nobsound P10 PRO": null,
+  "Nobsound P32": null,
+  "Nobsound Q10": null,
+  "Nobsound TA-21": null,
+  "Nobsound TONE": {
+   "rca": 0.775,
+   "xlr": null
+  },
+  "Nobsound TUBE-T4C": null,
+  "Nobsound V1-XLR": null,
+  "Nobsound VOL-3": null,
+  "Onkyo A-50": null,
+  "Onkyo A-5VL": null,
+  "Onkyo A-9010": null,
+  "Onkyo A-9050": null,
+  "Onkyo A-9070": null,
+  "Onkyo A-9110": null,
+  "Onkyo A-9150": null,
+  "Onkyo HT-R2295": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Onkyo HT-R290": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Onkyo HT-R380": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Onkyo HT-R390": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Onkyo HT-R391": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Onkyo HT-R393": null,
+  "Onkyo HT-R395": null,
+  "Onkyo HT-R494": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Onkyo HT-R590": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Onkyo HT-R591": {
+   "rca": 0.54,
+   "xlr": null
+  },
+  "Onkyo HT-R592": {
+   "rca": 0.54,
+   "xlr": null
+  },
+  "Onkyo HT-R593": null,
+  "Onkyo HT-R640": null,
+  "Onkyo HT-R690": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Onkyo HT-R693": null,
+  "Onkyo HT-R695": null,
+  "Onkyo HT-R758": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Onkyo HT-R791": {
+   "rca": 0.54,
+   "xlr": null
+  },
+  "Onkyo HT-R990": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Onkyo HT-R993": null,
+  "Onkyo HT-RC270": null,
+  "Onkyo HT-RC330": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Onkyo HT-RC360": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Onkyo HT-RC370": null,
+  "Onkyo HT-RC430": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Onkyo HT-RC440": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Onkyo HT-RC460": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Onkyo HT-RC470": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Onkyo HT-RC550": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Onkyo HT-RC560": null,
+  "Onkyo M-5000R": {
+   "rca": 0.7,
+   "xlr": null
+  },
+  "Onkyo M-5010": {
+   "rca": 0.87,
+   "xlr": null
+  },
+  "Onkyo M-80": null,
+  "Onkyo Muse Y-40": null,
+  "Onkyo Muse Y-50": null,
+  "Onkyo P-80": null,
+  "Onkyo PA-MC5500": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Onkyo PA-MC5501": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Onkyo PR-5507": null,
+  "Onkyo PR-SC5530": null,
+  "Onkyo TX-8020": null,
+  "Onkyo TX-8050": null,
+  "Onkyo TX-8140": null,
+  "Onkyo TX-8160": null,
+  "Onkyo TX-8220": null,
+  "Onkyo TX-8255": null,
+  "Onkyo TX-8260": null,
+  "Onkyo TX-8270": null,
+  "Onkyo TX-8470": null,
+  "Onkyo TX-NR1008": null,
+  "Onkyo TX-NR1009": null,
+  "Onkyo TX-NR1010": null,
+  "Onkyo TX-NR1030": null,
+  "Onkyo TX-NR3007": null,
+  "Onkyo TX-NR3008": null,
+  "Onkyo TX-NR3009": null,
+  "Onkyo TX-NR3010": null,
+  "Onkyo TX-NR3030": null,
+  "Onkyo TX-NR414": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Onkyo TX-NR5008": null,
+  "Onkyo TX-NR5009": null,
+  "Onkyo TX-NR5010": null,
+  "Onkyo TX-NR509": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Onkyo TX-NR5100": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Onkyo TX-NR515": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Onkyo TX-NR525": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Onkyo TX-NR535": null,
+  "Onkyo TX-NR545": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Onkyo TX-NR555": null,
+  "Onkyo TX-NR575": null,
+  "Onkyo TX-NR585": null,
+  "Onkyo TX-NR595": null,
+  "Onkyo TX-NR6050": null,
+  "Onkyo TX-NR609": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Onkyo TX-NR6100": null,
+  "Onkyo TX-NR616": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Onkyo TX-NR626": null,
+  "Onkyo TX-NR636": null,
+  "Onkyo TX-NR646": null,
+  "Onkyo TX-NR656": null,
+  "Onkyo TX-NR676": null,
+  "Onkyo TX-NR686": null,
+  "Onkyo TX-NR696": null,
+  "Onkyo TX-NR708": null,
+  "Onkyo TX-NR709": null,
+  "Onkyo TX-NR7100": null,
+  "Onkyo TX-NR717": null,
+  "Onkyo TX-NR727": null,
+  "Onkyo TX-NR737": null,
+  "Onkyo TX-NR747": null,
+  "Onkyo TX-NR757": null,
+  "Onkyo TX-NR777": null,
+  "Onkyo TX-NR787": null,
+  "Onkyo TX-NR797": null,
+  "Onkyo TX-NR807": null,
+  "Onkyo TX-NR808": null,
+  "Onkyo TX-NR809": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Onkyo TX-NR818": null,
+  "Onkyo TX-NR828": null,
+  "Onkyo TX-NR838": null,
+  "Onkyo TX-NR905": null,
+  "Onkyo TX-NR906": null,
+  "Onkyo TX-NR929": null,
+  "Onkyo TX-RZ1100": null,
+  "Onkyo TX-RZ3100": null,
+  "Onkyo TX-RZ50": null,
+  "Onkyo TX-RZ620": null,
+  "Onkyo TX-RZ630": null,
+  "Onkyo TX-RZ70": null,
+  "Onkyo TX-RZ720": null,
+  "Onkyo TX-RZ730": null,
+  "Onkyo TX-RZ740": null,
+  "Onkyo TX-RZ800": null,
+  "Onkyo TX-RZ820": null,
+  "Onkyo TX-RZ830": null,
+  "Onkyo TX-RZ840": null,
+  "Onkyo TX-RZ900": null,
+  "Onkyo TX-RZ920": null,
+  "Onkyo TX-SR308": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Onkyo TX-SR309": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Onkyo TX-SR3100": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Onkyo TX-SR313": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Onkyo TX-SR333": null,
+  "Onkyo TX-SR343": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Onkyo TX-SR373": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Onkyo TX-SR383": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Onkyo TX-SR393": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Onkyo TX-SR444": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Onkyo TX-SR494": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Onkyo TX-SR508": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Onkyo TX-SR607": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Onkyo TX-SR608": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Paradigm SVX-1202": null,
+  "Paradigm X-500 V2": null,
+  "Parasound 2125 v.2": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Parasound 275": {
+   "rca": 0.8,
+   "xlr": null
+  },
+  "Parasound 275 v.2": {
+   "rca": 0.8,
+   "xlr": null
+  },
+  "Parasound AVC2500u": null,
+  "Parasound Halo A21": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Parasound Halo A21+": {
+   "rca": 1,
+   "xlr": 1
+  },
+  "Parasound Halo A23": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Parasound Halo A23+": {
+   "rca": 1,
+   "xlr": 1
+  },
+  "Parasound Halo A31": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Parasound Halo A51": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Parasound Halo A52": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Parasound Halo A52+": {
+   "rca": 1,
+   "xlr": 1
+  },
+  "Parasound Halo C1": null,
+  "Parasound Halo C2": null,
+  "Parasound Halo Integrated": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Parasound Halo JC5": {
+   "rca": 1,
+   "xlr": 1
+  },
+  "Parasound Halo P3": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Parasound Halo P5": {
+   "rca": 0.3,
+   "xlr": null
+  },
+  "Parasound Halo P6": null,
+  "Parasound Halo P7": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Parasound HCA1000A": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Parasound HCA1201A": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Parasound HCA1203A": null,
+  "Parasound HCA1205A": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Parasound HCA1206": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Parasound HCA1500A": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Parasound HCA2003A": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Parasound HCA2200II": null,
+  "Parasound HCA2205A": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Parasound HCA3500": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Parasound HCA750A": {
+   "rca": 0.775,
+   "xlr": null
+  },
+  "Parasound HCA806A": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Parasound HCA855A": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Parasound HINT 6": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Parasound JC1": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Parasound JC1+": {
+   "rca": 1,
+   "xlr": 1
+  },
+  "Parasound JC2": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Parasound JC2 BP": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Parasound JCM250": {
+   "rca": 1,
+   "xlr": 1
+  },
+  "Parasound NC 200Int": null,
+  "Parasound NC 200Pre": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Parasound NC 2100": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Parasound NC 2125": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Parasound NC 2250": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Parasound NC 2250 v.2": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Parasound NC 5125": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Parasound NC 5250": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Parasound NC 7100": null,
+  "Parasound PDD1500": null,
+  "Parasound PDD1550": null,
+  "Parasound PHP850": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Parasound PLD1100": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Parasound PLD2000": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Parasound PSP1500": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Parasound Zamp v2": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Parasound Zamp v3": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Parasound ZoneMaster ZM12": null,
+  "Parasound ZoneMaster ZM2": null,
+  "Parasound ZoneMaster ZM2350": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Parasound ZoneMaster ZM250": {
+   "rca": 0.7,
+   "xlr": null
+  },
+  "Parasound ZoneMaster ZM4": null,
+  "Parasound ZoneMaster ZM450": {
+   "rca": 0.7,
+   "xlr": null
+  },
+  "Parasound zPre2": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Parasound zPre3": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Pass 60-int": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Pioneer A-0012": null,
+  "Pioneer A-004": null,
+  "Pioneer A-006": null,
+  "Pioneer A-008": null,
+  "Pioneer A-01": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Pioneer A-04": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Pioneer A-05": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Pioneer A-07": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Pioneer A-09": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer A-100": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer A-120": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer A-120D": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer A-150": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer A-150D": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer A-200": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer A-2030": null,
+  "Pioneer A-2050": null,
+  "Pioneer A-380": null,
+  "Pioneer A-3R": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer A-470": null,
+  "Pioneer A-500": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer A-505": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer A-50DV": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer A-515V": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer A-535": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer A-570": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer A-580": null,
+  "Pioneer A-616": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer A-636": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer A-700": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer A-717": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer A-717V": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer A-780": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer A-838": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer A-8600X": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer A-8800X": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer A-900": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer A-90D": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer A-980": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer A-D1": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Pioneer A-D3": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Pioneer A-D5": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Pioneer A-D5a": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Pioneer A-D5a-PM": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Pioneer A-D5X": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Pioneer A-UK1": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Pioneer A-UK3": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Pioneer A-UK3II": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Pioneer A-V1200": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer C-1500": null,
+  "Pioneer C-21": null,
+  "Pioneer C-70": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer C-73": null,
+  "Pioneer C-77": null,
+  "Pioneer C-90": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer C-90a": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer C-AX10": null,
+  "Pioneer C-Z1": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer C-Z1a": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer Exclusive C10": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer Exclusive C3": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer Exclusive C3a": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer Exclusive C5": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer Exclusive C7": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer Exclusive M10": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Pioneer Exclusive M3": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Pioneer Exclusive M4": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Pioneer Exclusive M4a": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Pioneer Exclusive M5": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Pioneer Exclusive M5a": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "Pioneer Exclusive M7": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Pioneer FM-B101": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer M-05": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Pioneer M-10X": {
+   "rca": 0.7,
+   "xlr": null
+  },
+  "Pioneer M-1500": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Pioneer M-22": null,
+  "Pioneer M-25": null,
+  "Pioneer M-70": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Pioneer M-73": null,
+  "Pioneer M-75": null,
+  "Pioneer M-77": null,
+  "Pioneer M-90": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Pioneer M-90a": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Pioneer M-AX10": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Pioneer M-Z1": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Pioneer M-Z1a": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Pioneer MA-62": {
+   "rca": 0.05,
+   "xlr": null
+  },
+  "Pioneer QL-60": null,
+  "Pioneer QL-60A": null,
+  "Pioneer QM-80": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "Pioneer QX-401": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Pioneer QX-604": {
+   "rca": 0.18,
+   "xlr": null
+  },
+  "Pioneer QX-704": {
+   "rca": 0.14,
+   "xlr": null
+  },
+  "Pioneer QX-801": {
+   "rca": 0.4,
+   "xlr": null
+  },
+  "Pioneer SA-05": null,
+  "Pioneer SA-100": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "Pioneer SA-4400": null,
+  "Pioneer SA-50": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Pioneer SA-50A": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Pioneer SA-520": null,
+  "Pioneer SA-60": {
+   "rca": 0.42,
+   "xlr": null
+  },
+  "Pioneer SA-620": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "Pioneer SA-6300": null,
+  "Pioneer SA-6600II": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer SA-6700": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer SA-6800II": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer SA-70": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Pioneer SA-710": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "Pioneer SA-740": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer SA-7400II": null,
+  "Pioneer SA-7500": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer SA-7600II": null,
+  "Pioneer SA-7800II": null,
+  "Pioneer SA-80": {
+   "rca": 0.56,
+   "xlr": null
+  },
+  "Pioneer SA-810": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "Pioneer SA-8500": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer SA-8800": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Pioneer SA-8800II": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Pioneer SA-8900": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Pioneer SA-8900II": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Pioneer SA-90": {
+   "rca": 0.18,
+   "xlr": null
+  },
+  "Pioneer SA-910": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "Pioneer SA-9800": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Pioneer SA-9900": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Pioneer SC-100": {
+   "rca": 0.08,
+   "xlr": null
+  },
+  "Pioneer SC-1500II": null,
+  "Pioneer SC-1800II": null,
+  "Pioneer SC-70": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Pioneer SM-100": null,
+  "Pioneer SM-101": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "Pioneer SM-1500II": null,
+  "Pioneer SM-1800II": null,
+  "Pioneer SM-3000": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "Pioneer SM-70": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "Pioneer SM-803": null,
+  "Pioneer SMT-804": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Pioneer SP-X707": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer SR-70": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer SX-100S": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "Pioneer SX-100T": null,
+  "Pioneer SX-1250": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer SX-300": null,
+  "Pioneer SX-304B": {
+   "rca": 0.04,
+   "xlr": null
+  },
+  "Pioneer SX-414": {
+   "rca": 0.18,
+   "xlr": null
+  },
+  "Pioneer SX-42": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Pioneer SX-434": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer SX-45": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Pioneer SX-515": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Pioneer SX-555": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer SX-580": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer SX-60T": {
+   "rca": 0.33,
+   "xlr": null
+  },
+  "Pioneer SX-616": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "Pioneer SX-65": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Pioneer SX-717": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "Pioneer SX-737": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer SX-757": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer SX-80": null,
+  "Pioneer SX-818": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "Pioneer SX-90": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Pioneer VSA-01": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Pioneer VSA-1000D": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer VSA-30": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer VSA-500": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer VSA-530": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer VSA-55": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer VSA-550": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer VSA-70": null,
+  "Pioneer VSA-700": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer VSA-730": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Pioneer VSA-750": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer VSA-800": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer VSA-900": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer VSA-930": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer VSA-950D": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Pioneer VSA-C300": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Pioneer VSA-D10EX": {
+   "rca": 0.335,
+   "xlr": null
+  },
+  "Pioneer VSA-D5": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Pioneer VSA-D6": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Pioneer VSA-D6TX": {
+   "rca": 0.335,
+   "xlr": null
+  },
+  "Pioneer VSA-D7": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Pioneer VSA-D7EX": {
+   "rca": 0.335,
+   "xlr": null
+  },
+  "Pioneer VSA-D8EX": {
+   "rca": 0.335,
+   "xlr": null
+  },
+  "Pioneer VSA-D9TX": {
+   "rca": 0.275,
+   "xlr": null
+  },
+  "Pioneer VSX-09": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Pioneer VSX-D3": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Pioneer VSX-D710S": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Polk Audio Omni A1": null,
+  "Polk Audio SWA500": null,
+  "PS Audio BHK Mono 600": {
+   "rca": 3.5,
+   "xlr": null
+  },
+  "PS Audio BHK Signature 250": {
+   "rca": 1.3,
+   "xlr": null
+  },
+  "PS Audio BHK Signature 300": null,
+  "PS Audio BHK Signature Preamplifier": {
+   "rca": 1.3,
+   "xlr": 1.3
+  },
+  "PS Audio PMG M400": {
+   "rca": 2,
+   "xlr": null
+  },
+  "PS Audio PMG M800": {
+   "rca": 2.8,
+   "xlr": null
+  },
+  "PS Audio PMG S200": {
+   "rca": 1.4,
+   "xlr": null
+  },
+  "PS Audio PMG S400": {
+   "rca": 2,
+   "xlr": null
+  },
+  "PS Audio PMG Signature Preamplifier": null,
+  "PS Audio Sprout100": null,
+  "PS Audio Stellar M1200": {
+   "rca": 2.08,
+   "xlr": null
+  },
+  "PS Audio Stellar M700": {
+   "rca": 1.6,
+   "xlr": null
+  },
+  "PS Audio Stellar S300": {
+   "rca": 1.01,
+   "xlr": null
+  },
+  "PS Audio Stellar Strata": {
+   "rca": 5.3,
+   "xlr": null
+  },
+  "PS Audio Stellar Strata MK2": {
+   "rca": 1.77,
+   "xlr": null
+  },
+  "PS Audio StellarGold Preamplifier": null,
+  "Quad 909": {
+   "rca": 0.775,
+   "xlr": null
+  },
+  "Rega Aethos": null,
+  "Rega Brio (2017)": null,
+  "Rega Brio Mk7": null,
+  "Rega Elex Mk4": {
+   "rca": 0.164,
+   "xlr": null
+  },
+  "Rega Elicit Mk5": null,
+  "Rega Elicit-R": {
+   "rca": 0.196,
+   "xlr": null
+  },
+  "Rega io": null,
+  "Rega Mercury": null,
+  "Rega Osiris": {
+   "rca": 0.22,
+   "xlr": 0.25
+  },
+  "Rega Solis": {
+   "rca": 0.82,
+   "xlr": 1.64
+  },
+  "Rotel A10": null,
+  "Rotel A10MKII": null,
+  "Rotel A11 Tribute": null,
+  "Rotel A11MKII": null,
+  "Rotel A12": null,
+  "Rotel A12MKII": null,
+  "Rotel A14": null,
+  "Rotel A14MKII": null,
+  "Rotel A8": null,
+  "Rotel C8": null,
+  "Rotel C8+": null,
+  "Rotel DX-3": null,
+  "Rotel DX-5": {
+   "rca": 0.68,
+   "xlr": null
+  },
+  "Rotel Michi M8": null,
+  "Rotel Michi P5": null,
+  "Rotel Michi P5 Series 2": null,
+  "Rotel Michi S5": null,
+  "Rotel Michi X3": null,
+  "Rotel Michi X3 Series 2": null,
+  "Rotel Michi X5": null,
+  "Rotel Michi X5 Series 2": null,
+  "Rotel P430": null,
+  "Rotel RA-01": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Rotel RA-04": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Rotel RA-04SE": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Rotel RA-05SE": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Rotel RA-06SE": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Rotel RA-1062": {
+   "rca": 0.16,
+   "xlr": null
+  },
+  "Rotel RA-1070": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Rotel RA-11": null,
+  "Rotel RA-110A": null,
+  "Rotel RA-112": null,
+  "Rotel RA-12": null,
+  "Rotel RA-1210": null,
+  "Rotel RA-1570": null,
+  "Rotel RA-1572": null,
+  "Rotel RA-1572MKII": null,
+  "Rotel RA-1592": null,
+  "Rotel RA-1592MKII": null,
+  "Rotel RA-550": null,
+  "Rotel RA-6000": null,
+  "Rotel RA-810": null,
+  "Rotel RA-931": null,
+  "Rotel RA-931 MKII": null,
+  "Rotel RA-932": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Rotel RA-945": null,
+  "Rotel RA-970BX": {
+   "rca": 0.16,
+   "xlr": null
+  },
+  "Rotel RA-971": null,
+  "Rotel RA-971 MKII": {
+   "rca": 0.16,
+   "xlr": null
+  },
+  "Rotel RA-972": {
+   "rca": 0.16,
+   "xlr": null
+  },
+  "Rotel RA-985BX": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Rotel RAP-1580": null,
+  "Rotel RAP-1580MKII": null,
+  "Rotel RAS-5000": null,
+  "Rotel RB-03": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Rotel RB-1050": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Rotel RB-1070": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Rotel RB-1080": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "Rotel RB-1090": {
+   "rca": 1.8,
+   "xlr": null
+  },
+  "Rotel RB-1552": {
+   "rca": 1.9,
+   "xlr": null
+  },
+  "Rotel RB-1552 MkII": null,
+  "Rotel RB-1572": null,
+  "Rotel RB-1582": {
+   "rca": 1.9,
+   "xlr": null
+  },
+  "Rotel RB-1582 MkII": null,
+  "Rotel RB-1590": null,
+  "Rotel RB-1592": null,
+  "Rotel RB-850": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Rotel RB-880": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Rotel RB-951": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "Rotel RB-951 MKII": null,
+  "Rotel RB-970BX MKII": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Rotel RB-971": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Rotel RB-971 MKII": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Rotel RB-976": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "Rotel RB-981": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Rotel RB-985": null,
+  "Rotel RB-991": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "Rotel RB-993": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "Rotel RC-03": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Rotel RC-1010": null,
+  "Rotel RC-1090": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Rotel RC-1550": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Rotel RC-1570": null,
+  "Rotel RC-1572": null,
+  "Rotel RC-1572MKII": null,
+  "Rotel RC-1580": null,
+  "Rotel RC-1580MKII": null,
+  "Rotel RC-1590": null,
+  "Rotel RC-1590MKII": null,
+  "Rotel RC-2000": null,
+  "Rotel RC-850": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Rotel RC-870": {
+   "rca": 0.45,
+   "xlr": null
+  },
+  "Rotel RC-870BX": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Rotel RC-970BX": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Rotel RC-970BX MKII": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Rotel RC-971": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Rotel RC-980BX": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Rotel RC-990BX": null,
+  "Rotel RC-995": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Rotel RCX-1500": null,
+  "Rotel RHB-05": {
+   "rca": 0.775,
+   "xlr": null
+  },
+  "Rotel RKB-8100": null,
+  "Rotel RKB-850": null,
+  "Rotel RKB-D8100": null,
+  "Rotel RKB-D850": null,
+  "Rotel RMA-80": null,
+  "Rotel RMB-100": null,
+  "Rotel RMB-1048": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Rotel RMB-1066": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "Rotel RMB-1075": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Rotel RMB-1095": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "Rotel RMB-1504": null,
+  "Rotel RMB-1506": null,
+  "Rotel RMB-1512": null,
+  "Rotel RMB-1555": null,
+  "Rotel RMB-1575": null,
+  "Rotel RMB-1585": null,
+  "Rotel RMB-1585MKII": null,
+  "Rotel RMB-1587MKII": null,
+  "Rotel RSP-1572": null,
+  "Rotel RSP-1576": null,
+  "Rotel RSP-1576MKII": null,
+  "Rotel RSP-1582": null,
+  "Rotel RSP-970": null,
+  "Rotel RSP-976 V02": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Rotel RSX-1562": null,
+  "Rotel RTC-970": null,
+  "Rotel RX-150A": null,
+  "Rotel RX-454": null,
+  "Rotel RX-800": {
+   "rca": 0.33,
+   "xlr": null
+  },
+  "Rotel S14": null,
+  "Rotel S430": null,
+  "Rotel X430": null,
+  "RSL iA255.1": {
+   "rca": 0.185,
+   "xlr": null
+  },
+  "Sansui 331": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui 441": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui 551": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui 661": {
+   "rca": 0.1,
+   "xlr": null
+  },
+  "Sansui 771": {
+   "rca": 0.1,
+   "xlr": null
+  },
+  "Sansui A-α7": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui A-α9": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui AU-07 Anniversary Model": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Sansui AU-10000": null,
+  "Sansui AU-1100": {
+   "rca": 0.13,
+   "xlr": null
+  },
+  "Sansui AU-11000": {
+   "rca": 0.13,
+   "xlr": null
+  },
+  "Sansui AU-111": {
+   "rca": 0.22,
+   "xlr": null
+  },
+  "Sansui AU-111 Vintage (1999)": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Sansui AU-2000": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Sansui AU-20000": null,
+  "Sansui AU-22": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui AU-222": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui AU-3300": {
+   "rca": 0.13,
+   "xlr": null
+  },
+  "Sansui AU-405": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui AU-5500": {
+   "rca": 0.1,
+   "xlr": null
+  },
+  "Sansui AU-555": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui AU-555A": {
+   "rca": 0.18,
+   "xlr": null
+  },
+  "Sansui AU-5900": {
+   "rca": 0.13,
+   "xlr": null
+  },
+  "Sansui AU-607": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui AU-6500": {
+   "rca": 0.1,
+   "xlr": null
+  },
+  "Sansui AU-6600": {
+   "rca": 0.1,
+   "xlr": null
+  },
+  "Sansui AU-666": {
+   "rca": 0.18,
+   "xlr": null
+  },
+  "Sansui AU-6900": {
+   "rca": 0.13,
+   "xlr": null
+  },
+  "Sansui AU-70": null,
+  "Sansui AU-707": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui AU-7500": {
+   "rca": 0.1,
+   "xlr": null
+  },
+  "Sansui AU-7700": {
+   "rca": 0.1,
+   "xlr": null
+  },
+  "Sansui AU-777": {
+   "rca": 0.14,
+   "xlr": null
+  },
+  "Sansui AU-777D": {
+   "rca": 0.14,
+   "xlr": null
+  },
+  "Sansui AU-7900": {
+   "rca": 0.13,
+   "xlr": null
+  },
+  "Sansui AU-8500": {
+   "rca": 0.1,
+   "xlr": null
+  },
+  "Sansui AU-888": {
+   "rca": 0.18,
+   "xlr": null
+  },
+  "Sansui AU-9500": {
+   "rca": 0.1,
+   "xlr": null
+  },
+  "Sansui AU-9900": {
+   "rca": 0.13,
+   "xlr": null
+  },
+  "Sansui AU-999": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Sansui AU-D507X": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui AU-D55F": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Sansui AU-D607": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui AU-D607F": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Sansui AU-D607F Extra": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Sansui AU-D607G Extra": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Sansui AU-D607X": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui AU-D607X Decade": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui AU-D7": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Sansui AU-D707": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui AU-D707F": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Sansui AU-D707F Extra": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Sansui AU-D707G Extra": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Sansui AU-D707X": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui AU-D707X Decade": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui AU-D707XCD DECADE": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui AU-D907": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui AU-D907F Extra": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Sansui AU-D907G Extra": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Sansui AU-D907Limited": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui AU-D907X": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui AU-D907X Decade": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui AU-V7000": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui AU-V7500": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui AU-X1": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Sansui AU-X11": null,
+  "Sansui AU-X1111MOS Vintage": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui AU-X111MOS Vintage": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui AU-α117K": null,
+  "Sansui AU-α205": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui AU-α305R": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Sansui AU-α305RX": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Sansui AU-α307": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Sansui AU-α317K": null,
+  "Sansui AU-α505RX": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Sansui AU-α507": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui AU-α507i": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui AU-α507NRA": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui AU-α507R": null,
+  "Sansui AU-α507XR": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui AU-α555VS": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui AU-α607": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui AU-α607 Extra": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui AU-α607 MOS Limited": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui AU-α607 MOS Premium": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Sansui AU-α607 NRAII": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Sansui AU-α607DR": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Sansui AU-α607i": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui AU-α607KX": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Sansui AU-α607L Extra": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Sansui AU-α607MR": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Sansui AU-α607NRA": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Sansui AU-α607XR": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Sansui AU-α707": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui AU-α707DR": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Sansui AU-α707i": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Sansui AU-α707KX": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Sansui AU-α707L Extra": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Sansui AU-α707MR": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Sansui AU-α707NRA": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Sansui AU-α707XR": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Sansui AU-α777DG": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui AU-α907": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui AU-α907 Limited": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Sansui AU-α907DR": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Sansui AU-α907i": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Sansui AU-α907i MOS Limited": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui AU-α907KX": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Sansui AU-α907L Extra": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Sansui AU-α907MR": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Sansui AU-α907NRA": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Sansui AU-α907XR": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Sansui AU-α999DG": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui AV-9500DSP": null,
+  "Sansui B-209 The Tube": {
+   "rca": 0.22,
+   "xlr": null
+  },
+  "Sansui B-2102 MOS Vintage": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "Sansui B-2103 MOS Vintage": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Sansui B-2105 MOS Vintage": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Sansui B-2301 Vintage": {
+   "rca": 1,
+   "xlr": 2
+  },
+  "Sansui B-2302 Vintage": {
+   "rca": 1,
+   "xlr": 2
+  },
+  "Sansui BA-100": {
+   "rca": 0.7,
+   "xlr": null
+  },
+  "Sansui BA-1000": {
+   "rca": 0.7,
+   "xlr": null
+  },
+  "Sansui BA-150": {
+   "rca": 0.7,
+   "xlr": null
+  },
+  "Sansui BA-2000": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Sansui BA-202": {
+   "rca": 0.6,
+   "xlr": null
+  },
+  "Sansui BA-303": {
+   "rca": 0.9,
+   "xlr": null
+  },
+  "Sansui BA-5000": {
+   "rca": 0.7,
+   "xlr": null
+  },
+  "Sansui BA-60": {
+   "rca": 0.7,
+   "xlr": null
+  },
+  "Sansui BA-90": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Sansui BA-F1": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Sansui C-2105 Vintage": {
+   "rca": 0.15,
+   "xlr": 0.15
+  },
+  "Sansui C-2301 Vintage": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui C-2302 Vintage": {
+   "rca": 0.15,
+   "xlr": 0.15
+  },
+  "Sansui CA-2000": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui CA-3000": {
+   "rca": 0.13,
+   "xlr": null
+  },
+  "Sansui CA-303": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Sansui CA-606": {
+   "rca": 0.18,
+   "xlr": null
+  },
+  "Sansui CA-F1": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui PM-900": null,
+  "Sansui PR-333": null,
+  "Sansui Q-15": null,
+  "Sansui Q-55": null,
+  "Sansui QA-7000": {
+   "rca": 0.1,
+   "xlr": null
+  },
+  "Sansui QR-1500": {
+   "rca": 0.3,
+   "xlr": null
+  },
+  "Sansui QR-500": {
+   "rca": 0.18,
+   "xlr": null
+  },
+  "Sansui QRX-2000": {
+   "rca": 0.17,
+   "xlr": null
+  },
+  "Sansui QRX-3000": null,
+  "Sansui QRX-3500": null,
+  "Sansui QS-10": null,
+  "Sansui QS-100": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Sansui QSC-9050": {
+   "rca": 0.1,
+   "xlr": null
+  },
+  "Sansui SAX-100": null,
+  "Sansui SAX-1000": {
+   "rca": 0.065,
+   "xlr": null
+  },
+  "Sansui SAX-1000X": {
+   "rca": 0.8,
+   "xlr": null
+  },
+  "Sansui SAX-150": {
+   "rca": 0.18,
+   "xlr": null
+  },
+  "Sansui SAX-200": null,
+  "Sansui SAX-2000": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui SAX-250": {
+   "rca": 0.18,
+   "xlr": null
+  },
+  "Sansui SAX-300": {
+   "rca": 0.26,
+   "xlr": null
+  },
+  "Sansui SAX-350": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui SAX-350D": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui SAX-500": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui SAX-800": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui SEVEN": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui SIX": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sansui SM-12A": null,
+  "Sansui SM-32": null,
+  "Sansui SM-34": null,
+  "Sansui SM-35": null,
+  "Sansui SM-90": null,
+  "Sansui TAC-505": {
+   "rca": 0.17,
+   "xlr": null
+  },
+  "Sansui TC-505": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Schiit Aegir 2F": null,
+  "Schiit Asgard X": null,
+  "Schiit Buf": null,
+  "Schiit Freya 2": null,
+  "Schiit Gjallarhorn F": null,
+  "Schiit Imp": null,
+  "Schiit Jotunheim 3": null,
+  "Schiit Kara F": null,
+  "Schiit Lyr 5": null,
+  "Schiit Magni Unity": null,
+  "Schiit Midgard": null,
+  "Schiit Mjolnir 3": null,
+  "Schiit Saga 2": null,
+  "Schiit SYS": null,
+  "Schiit Tyr F": null,
+  "Schiit Valhalla 3": null,
+  "Schiit Vali 3": null,
+  "Schiit Vidar 2F": null,
+  "Schiit Wotan": null,
+  "Shanling CA80": null,
+  "Shanling EA5 Plus": null,
+  "SMSL A100": {
+   "rca": 0.18,
+   "xlr": null
+  },
+  "SMSL A12": {
+   "rca": 0.19,
+   "xlr": null
+  },
+  "SMSL A200": null,
+  "SMSL A300": {
+   "rca": 0.28,
+   "xlr": null
+  },
+  "SMSL A50 Pro": null,
+  "SMSL AL200": {
+   "rca": 0.28,
+   "xlr": null
+  },
+  "SMSL AL400": {
+   "rca": 0.56,
+   "xlr": null
+  },
+  "SMSL AO10": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "SMSL AO100": {
+   "rca": 0.4,
+   "xlr": null
+  },
+  "SMSL AO200": {
+   "rca": 0.28,
+   "xlr": null
+  },
+  "SMSL AO200 MKII": {
+   "rca": 0.29,
+   "xlr": null
+  },
+  "SMSL AO300 PRO": {
+   "rca": 0.28,
+   "xlr": null
+  },
+  "SMSL AS400": {
+   "rca": 0.28,
+   "xlr": null
+  },
+  "SMSL DA-1": {
+   "rca": 0.53,
+   "xlr": null
+  },
+  "SMSL DA-6": {
+   "rca": 0.4,
+   "xlr": null
+  },
+  "SMSL DA-8S": null,
+  "SMSL DA-9": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "SMSL DA100": null,
+  "SMSL H200": null,
+  "SMSL H300": null,
+  "SMSL H400 MK2": null,
+  "SMSL HO100": null,
+  "SMSL HO200": null,
+  "SMSL PA-X": {
+   "rca": 0.96,
+   "xlr": 2.1
+  },
+  "SMSL PA200": {
+   "rca": 0.68,
+   "xlr": null
+  },
+  "SMSL PA40": {
+   "rca": 0.315,
+   "xlr": null
+  },
+  "SMSL PA400": {
+   "rca": 0.96,
+   "xlr": 2.1
+  },
+  "SMSL RAW-HA1": {
+   "rca": 0.245,
+   "xlr": null
+  },
+  "SMSL SA100": {
+   "rca": 0.6,
+   "xlr": null
+  },
+  "SMSL SA300": null,
+  "SMSL SA400": null,
+  "SMSL SAP-1": null,
+  "SMSL SAP-11": null,
+  "SMSL SAP-12": null,
+  "SMSL SH-6": null,
+  "SMSL SH-8S": null,
+  "SMSL SH-9": null,
+  "SMSL SH-X": null,
+  "SMSL VMV A1 Pro": {
+   "rca": 0.68,
+   "xlr": null
+  },
+  "SMSL VMV P2": null,
+  "SMSL VMV P2 MK2": null,
+  "Sony AVU-1000": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Sony AVU-700": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Sony Esprit TA-E900": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony Esprit TA-N9": {
+   "rca": 1.1,
+   "xlr": null
+  },
+  "Sony Esprit TA-N900": {
+   "rca": 1.7,
+   "xlr": null
+  },
+  "Sony Esprit TA-N902": {
+   "rca": 1.3,
+   "xlr": null
+  },
+  "Sony MU-A22": null,
+  "Sony SBF-77": null,
+  "Sony SQR-6650": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Sony STR-202": {
+   "rca": 0.4,
+   "xlr": null
+  },
+  "Sony STR-22": null,
+  "Sony STR-6000": {
+   "rca": 0.18,
+   "xlr": null
+  },
+  "Sony STR-6450": null,
+  "Sony STR-6450A": null,
+  "Sony STR-6500": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Sony STR-6550": null,
+  "Sony STR-6550A": null,
+  "Sony STR-7025": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Sony STR-7035": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Sony STR-7055": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Sony STR-7065": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Sony STR-S3R": null,
+  "Sony STR-V535": null,
+  "Sony STR-V555ES": null,
+  "Sony STR-V626": null,
+  "Sony STR-V737": null,
+  "Sony STR-V818": null,
+  "Sony STR-V828X": null,
+  "Sony STR-V939X": null,
+  "Sony STR-X77": null,
+  "Sony STR-YX50": null,
+  "Sony TA-1000": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Sony TA-1055A": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Sony TA-1066": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Sony TA-1070": null,
+  "Sony TA-1080": {
+   "rca": 0.12,
+   "xlr": null
+  },
+  "Sony TA-1090": null,
+  "Sony TA-1120": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Sony TA-1120A": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-1120F": {
+   "rca": 1.25,
+   "xlr": null
+  },
+  "Sony TA-1130": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Sony TA-1140": {
+   "rca": 0.85,
+   "xlr": null
+  },
+  "Sony TA-1150": {
+   "rca": 0.8,
+   "xlr": null
+  },
+  "Sony TA-1150D": null,
+  "Sony TA-1166": {
+   "rca": 0.8,
+   "xlr": null
+  },
+  "Sony TA-1630": null,
+  "Sony TA-2000": {
+   "rca": 0.12,
+   "xlr": null
+  },
+  "Sony TA-2000F": {
+   "rca": 0.11,
+   "xlr": null
+  },
+  "Sony TA-2650": null,
+  "Sony TA-3060": {
+   "rca": 0.9,
+   "xlr": null
+  },
+  "Sony TA-3120": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Sony TA-3120A": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Sony TA-3120F": {
+   "rca": 1.4,
+   "xlr": null
+  },
+  "Sony TA-3130F": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Sony TA-3140F": {
+   "rca": 0.85,
+   "xlr": null
+  },
+  "Sony TA-3200F": {
+   "rca": 1.4,
+   "xlr": null
+  },
+  "Sony TA-3650": null,
+  "Sony TA-4650": null,
+  "Sony TA-5650": null,
+  "Sony TA-8650": null,
+  "Sony TA-AV1": null,
+  "Sony TA-AV450": null,
+  "Sony TA-AV500": null,
+  "Sony TA-AV550": null,
+  "Sony TA-AV570": null,
+  "Sony TA-AV590": null,
+  "Sony TA-AV650": null,
+  "Sony TA-AV670": null,
+  "Sony TA-AV790D": null,
+  "Sony TA-AV850D": null,
+  "Sony TA-AV870D": null,
+  "Sony TA-AV900D": null,
+  "Sony TA-AX2": null,
+  "Sony TA-AX200": null,
+  "Sony TA-AX22": null,
+  "Sony TA-AX3": null,
+  "Sony TA-AX300": null,
+  "Sony TA-AX4": null,
+  "Sony TA-AX44": null,
+  "Sony TA-AX5": null,
+  "Sony TA-AX500": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-AX6": null,
+  "Sony TA-AX7": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-AX70": null,
+  "Sony TA-AX8": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-E1": null,
+  "Sony TA-E1000ESD": null,
+  "Sony TA-E2000ESD": null,
+  "Sony TA-E7B": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-E86": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-E88": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-E9000ES": null,
+  "Sony TA-ER1": {
+   "rca": 0.25,
+   "xlr": 0.25
+  },
+  "Sony TA-F2": null,
+  "Sony TA-F222ESA": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-F222ESJ": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-F222ESR": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-F222ESX": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-F3": null,
+  "Sony TA-F3000": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-F303ESD": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-F333ES": null,
+  "Sony TA-F333ESA": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-F333ESG": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-F333ESJ": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-F333ESL": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-F333ESR": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-F333ESX": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-F333ESXII": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-F35": null,
+  "Sony TA-F37R": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Sony TA-F4": null,
+  "Sony TA-F40": null,
+  "Sony TA-F45": null,
+  "Sony TA-F5": null,
+  "Sony TA-F50": null,
+  "Sony TA-F500": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-F5000": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-F505ESD": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-F510R": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-F55": null,
+  "Sony TA-F555ES": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-F555ESA": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-F555ESG": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-F555ESII": null,
+  "Sony TA-F555ESJ": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-F555ESL": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-F555ESR": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-F555ESX": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-F555ESXII": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-F60": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-F6B": null,
+  "Sony TA-F70": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-F777ES": null,
+  "Sony TA-F7B": null,
+  "Sony TA-F80": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-FA33ES": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-FA3ES": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-FA50ES": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-FA5ES": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-FA70ES": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-FA777ES": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-FA7ES": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-FB720R": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-FB9": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-FE400R": {
+   "rca": 0.22,
+   "xlr": null
+  },
+  "Sony TA-N1": null,
+  "Sony TA-N110": null,
+  "Sony TA-N220": {
+   "rca": 0.38,
+   "xlr": null
+  },
+  "Sony TA-N330ES": {
+   "rca": 0.18,
+   "xlr": null
+  },
+  "Sony TA-N7B": {
+   "rca": 1.3,
+   "xlr": null
+  },
+  "Sony TA-N86": {
+   "rca": 1.1,
+   "xlr": null
+  },
+  "Sony TA-N88": {
+   "rca": 1.4,
+   "xlr": null
+  },
+  "Sony TA-N9000ES": null,
+  "Sony TA-NR1": {
+   "rca": 1.1,
+   "xlr": 0.55
+  },
+  "Sony TA-NR10": {
+   "rca": 1.1,
+   "xlr": 0.55
+  },
+  "Sony TA-P7F": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-P9000ES": null,
+  "Sony TA-S2": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-SR310": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TA-V3": null,
+  "Sony TA-V5": null,
+  "Sony TA-V55ES": null,
+  "Sony TA-V606": null,
+  "Sony TA-V7": null,
+  "Sony TA-V777ES": null,
+  "Sony TA-V88ES": null,
+  "Sony TA-V909": null,
+  "Sony TA-VA8ES": null,
+  "Sony TA-VE100": null,
+  "Sony TA-VE150": null,
+  "Sony TA-VE700": null,
+  "Sony TA-YX5F": null,
+  "Sony TA-YX7F": null,
+  "Sony TAE-5450": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TAE-8450": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TAE-S1": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Sony TAN-5550": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Sony TAN-8250": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Sony TAN-8550": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Sony XO-1001": null,
+  "Sony XO-3": null,
+  "Sony XO-5": null,
+  "Sony XO-7": null,
+  "Technics EAA-2006": {
+   "rca": 0.1,
+   "xlr": null
+  },
+  "Technics EAA-2007": {
+   "rca": 0.4,
+   "xlr": null
+  },
+  "Technics RS-G800": null,
+  "Technics SA-100": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SA-103": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SA-130": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SA-222": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SA-30": null,
+  "Technics SA-40": null,
+  "Technics SA-4200": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SA-45": null,
+  "Technics SA-4500": {
+   "rca": 0.17,
+   "xlr": null
+  },
+  "Technics SA-51": null,
+  "Technics SA-5150": null,
+  "Technics SA-52": null,
+  "Technics SA-5200": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Technics SA-53": null,
+  "Technics SA-54": null,
+  "Technics SA-5500": {
+   "rca": 0.16,
+   "xlr": null
+  },
+  "Technics SA-71": null,
+  "Technics SA-73": {
+   "rca": 0.24,
+   "xlr": null
+  },
+  "Technics SA-AV1": null,
+  "Technics SA-C02": null,
+  "Technics SA-C06": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SA-C07": null,
+  "Technics SA-C100": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Technics SA-C600": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Technics SA-K5": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SA-R30": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SA-R40": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SA-R80": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SE-10000": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Technics SE-9021A": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Technics SE-9060": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Technics SE-9060II": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Technics SE-9200": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Technics SE-9600": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Technics SE-A1": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Technics SE-A100": {
+   "rca": 1.2,
+   "xlr": null
+  },
+  "Technics SE-A1000": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Technics SE-A1000MK2": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Technics SE-A1010": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Technics SE-A1010 Ver.3.0": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Technics SE-A2000": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Technics SE-A3": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Technics SE-A3000": {
+   "rca": 2,
+   "xlr": 2.2
+  },
+  "Technics SE-A3000 Ver.3.0": {
+   "rca": 2,
+   "xlr": 2.2
+  },
+  "Technics SE-A3MK2": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Technics SE-A5": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Technics SE-A5000": {
+   "rca": 1.2,
+   "xlr": null
+  },
+  "Technics SE-A5MK2": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Technics SE-A7": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Technics SE-A7000": {
+   "rca": 1.2,
+   "xlr": null
+  },
+  "Technics SE-A7000 Ver.4.0": {
+   "rca": 1.2,
+   "xlr": null
+  },
+  "Technics SE-A806": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "Technics SE-A808": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "Technics SE-C01": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Technics SE-M100": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics ST-K806": null,
+  "Technics ST-K808": null,
+  "Technics SU-10000": {
+   "rca": 0.1,
+   "xlr": null
+  },
+  "Technics SU-2300": null,
+  "Technics SU-2400": null,
+  "Technics SU-2500": null,
+  "Technics SU-3": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-3000": null,
+  "Technics SU-3050": null,
+  "Technics SU-30A": {
+   "rca": 0.07,
+   "xlr": null
+  },
+  "Technics SU-3100": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Technics SU-3150": null,
+  "Technics SU-3200": null,
+  "Technics SU-3300": {
+   "rca": 0.6,
+   "xlr": null
+  },
+  "Technics SU-3400": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Technics SU-3404": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Technics SU-3500": null,
+  "Technics SU-3602": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Technics SU-40A": {
+   "rca": 0.17,
+   "xlr": null
+  },
+  "Technics SU-4100": null,
+  "Technics SU-4600": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Technics SU-5": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-50A": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Technics SU-7": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-7200": null,
+  "Technics SU-7300": null,
+  "Technics SU-7300II": null,
+  "Technics SU-7600": null,
+  "Technics SU-7700": null,
+  "Technics SU-7700II": null,
+  "Technics SU-8011": null,
+  "Technics SU-8044": null,
+  "Technics SU-8044G": null,
+  "Technics SU-8055": null,
+  "Technics SU-8075": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Technics SU-8077": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Technics SU-8080": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Technics SU-8088": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Technics SU-8099": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Technics SU-8200": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Technics SU-8600": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Technics SU-9011A": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-9070": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-9070II": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-9200": {
+   "rca": 0.1,
+   "xlr": null
+  },
+  "Technics SU-9400": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Technics SU-9600": null,
+  "Technics SU-A2": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-A200": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-A4": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-A4MK2": null,
+  "Technics SU-A6": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-A6MK2": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-A70": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-A700": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-A700MK2": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-A707": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-A8": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-A808": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-A900": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-AV100": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-AV55": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-C01": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-C03": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-C04": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-C1000": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Technics SU-C1000MK2": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Technics SU-C1010": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Technics SU-C1010 Ver.3.0": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Technics SU-C2000": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Technics SU-C3000": {
+   "rca": 0.2,
+   "xlr": 0.2
+  },
+  "Technics SU-C3000 Ver.3.0": {
+   "rca": 0.2,
+   "xlr": 0.2
+  },
+  "Technics SU-C5000": null,
+  "Technics SU-C7000": null,
+  "Technics SU-C7000 Ver.4.0": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-CD50": null,
+  "Technics SU-G700M2": null,
+  "Technics SU-GX70": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Technics SU-HT1000": {
+   "rca": 0.3,
+   "xlr": null
+  },
+  "Technics SU-HT500": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-MA10": null,
+  "Technics SU-R1000": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Technics SU-TX50": null,
+  "Technics SU-V10": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Technics SU-V100D": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-V10X": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-V11": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-V22": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-V3": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-V40": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-V44": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-V460": null,
+  "Technics SU-V470": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-V4X": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-V5": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-V500": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-V500M2": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-V55": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-V5A": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-V6": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-V60": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-V6X": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-V7": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-V7A": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-V7X": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-V8": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-V80": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-V8X": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-V9": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-V900": null,
+  "Technics SU-V90D": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-VX500": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-VX800": {
+   "rca": 0.15,
+   "xlr": 1
+  },
+  "Technics SU-VZ220": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-Z35": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Technics SU-Z36": null,
+  "Technics SU-Z55": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Triangle AIO PRO A50": null,
+  "Unison Research Absolute 845 SE": null,
+  "Unison Research Performance": null,
+  "Unison Research Performance Anniversary": null,
+  "Unison Research Preludio": null,
+  "Unison Research Reference": null,
+  "Unison Research Reference Pre": null,
+  "Unison Research S6": null,
+  "Unison Research S6 Black Edition": null,
+  "Unison Research SH Headphone Amplifier": {
+   "rca": 0.67,
+   "xlr": null
+  },
+  "Unison Research Simply 845": null,
+  "Unison Research Simply Italy": null,
+  "Unison Research Simply Italy Black Edition": null,
+  "Unison Research Sinfonia": null,
+  "Unison Research Sinfonia Anniversary": null,
+  "Unison Research Triode 25": null,
+  "Unison Research Triode 25 Black Edition": null,
+  "Unison Research Unico 150": {
+   "rca": 0.86,
+   "xlr": null
+  },
+  "Unison Research Unico 90": {
+   "rca": 0.86,
+   "xlr": null
+  },
+  "Unison Research Unico DM": null,
+  "Unison Research Unico DM V2": null,
+  "Unison Research Unico Due": null,
+  "Unison Research Unico Nuovo": {
+   "rca": 0.26,
+   "xlr": null
+  },
+  "Unison Research Unico Pre": {
+   "rca": 0.25,
+   "xlr": null
+  },
+  "Unison Research Unico Pre V2": null,
+  "Unison Research Unico Primo": {
+   "rca": 0.26,
+   "xlr": null
+  },
+  "Vandersteen L5-ACC Audio Control Center": null,
+  "Vandersteen M5-HPA": null,
+  "Vandersteen M7-HPA": null,
+  "Vincent SA-32AE": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "Vincent SA-32MK": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "Vincent SA-T7 Diamond": {
+   "rca": 0.43,
+   "xlr": null
+  },
+  "Vincent SA-T7MK": {
+   "rca": 0.43,
+   "xlr": null
+  },
+  "Vincent SP-332": {
+   "rca": 1.35,
+   "xlr": null
+  },
+  "Vincent SP-T700": {
+   "rca": 1,
+   "xlr": null
+  },
+  "Vincent SV-200": {
+   "rca": 0.22,
+   "xlr": null
+  },
+  "Vincent SV-228": {
+   "rca": 0.56,
+   "xlr": null
+  },
+  "Vincent SV-237MK": {
+   "rca": 0.3,
+   "xlr": null
+  },
+  "Vincent SV-237MKII": {
+   "rca": 0.3,
+   "xlr": null
+  },
+  "Vincent SV-500": {
+   "rca": 0.42,
+   "xlr": null
+  },
+  "Vincent SV-500MK": {
+   "rca": 0.42,
+   "xlr": null
+  },
+  "Vincent SV-600": {
+   "rca": 0.22,
+   "xlr": null
+  },
+  "Vincent SV-700": {
+   "rca": 0.35,
+   "xlr": null
+  },
+  "Vincent SV-737": {
+   "rca": 0.3,
+   "xlr": null
+  },
+  "Vincent SV-737MK": {
+   "rca": 0.3,
+   "xlr": null
+  },
+  "WiiM Amp": null,
+  "WiiM Amp Pro": null,
+  "WiiM Amp Ultra": null,
+  "WiiM Vibelink Amp": null,
+  "Yamaha A-S1000": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Yamaha A-S1100": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Yamaha A-S1200": null,
+  "Yamaha A-S2000": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Yamaha A-S201": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "Yamaha A-S2100": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Yamaha A-S2200": null,
+  "Yamaha A-S3000": {
+   "rca": 0.2,
+   "xlr": null
+  },
+  "Yamaha A-S301": null,
+  "Yamaha A-S3200": null,
+  "Yamaha A-S500": null,
+  "Yamaha A-S501": null,
+  "Yamaha A-S701": null,
+  "Yamaha A-S801": null,
+  "Yamaha C-5000": {
+   "rca": 1,
+   "xlr": 0.2
+  },
+  "Yamaha CA-1010": {
+   "rca": 0.12,
+   "xlr": null
+  },
+  "Yamaha CA-410": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Yamaha CA-610": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Yamaha CX-A5000": null,
+  "Yamaha DSP-A2070": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Yamaha M-5000": {
+   "rca": null,
+   "xlr": 1
+  },
+  "Yamaha MX-A5000": null,
+  "Yamaha R-N1000A": null,
+  "Yamaha R-N2000A": null,
+  "Yamaha R-N301": null,
+  "Yamaha R-N303": null,
+  "Yamaha R-N402": null,
+  "Yamaha R-N500": null,
+  "Yamaha R-N600A": null,
+  "Yamaha R-N602": null,
+  "Yamaha R-N800A": null,
+  "Yamaha R-N803": null,
+  "Yamaha R-S201": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "Yamaha R-S202": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "Yamaha R-S300": null,
+  "Yamaha R-S500": null,
+  "Yamaha R-S700": null,
+  "Yamaha R200A": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "Yamaha RX-A1040": null,
+  "Yamaha RX-A2030": null,
+  "Yamaha RX-A2040": null,
+  "Yamaha RX-A2A": null,
+  "Yamaha RX-A3040": null,
+  "Yamaha RX-A3050": null,
+  "Yamaha RX-A4A": null,
+  "Yamaha RX-A550": null,
+  "Yamaha RX-A6A": null,
+  "Yamaha RX-A740": null,
+  "Yamaha RX-A840": null,
+  "Yamaha RX-A8A": null,
+  "Yamaha RX-V2085": null,
+  "Yamaha RX-V365": null,
+  "Yamaha RX-V371": null,
+  "Yamaha RX-V375": null,
+  "Yamaha RX-V377": null,
+  "Yamaha RX-V385": null,
+  "Yamaha RX-V3900": null,
+  "Yamaha RX-V465": null,
+  "Yamaha RX-V471": null,
+  "Yamaha RX-V475": null,
+  "Yamaha RX-V477": null,
+  "Yamaha RX-V4A": null,
+  "Yamaha RX-V665": null,
+  "Yamaha RX-V667": null,
+  "Yamaha RX-V671": null,
+  "Yamaha RX-V675": null,
+  "Yamaha RX-V677": null,
+  "Yamaha RX-V6A": null,
+  "Yamaha RX-Z11": null,
+  "Yamaha RX-Z7": null,
+  "Yamaha RX300A": null,
+  "Yamaha RX500A": null,
+  "Yamaha WXA-50": null,
+  "Yamaha WXA-70A": null,
+  "Yamaha XDA-AMP5400RK": {
+   "rca": 0.15,
+   "xlr": null
+  },
+  "Yamaha XDA-QS5400RK": {
+   "rca": 0.15,
+   "xlr": null
+  }
  }
 }

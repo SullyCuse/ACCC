@@ -12,9 +12,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hi-Fi Compatibility Checker — AudioChainHiFi.com</title>
-<meta name="description" content="Check whether your amplifier suits your speakers and your cartridge suits your phono stage: power, loudness, impedance and gain. Free, no sign-up.">
+<meta name="description" content="Check if your amp suits your speakers, your DAC can drive your amp, or your cartridge suits your phono stage: power, loudness, impedance, gain.">
 <meta property="og:title" content="Hi-Fi Compatibility Checker">
-<meta property="og:description" content="Search our database of 3,000+ components to check amp and speaker, or cartridge and phono stage, compatibility.">
+<meta property="og:description" content="Search our database of 8,000+ components to check amp and speaker, DAC and amp, or cartridge and phono stage compatibility.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://audiochainhifi.com/calculators/compatibility-checker">
 <meta name="robots" content="index, follow">
@@ -153,8 +153,8 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;b
 .footer-links a{font-size:13px;color:rgba(255,255,255,.35);text-decoration:none;}
 
 /* ── COMPATIBILITY CHECKER ── */
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px;}
-@media (max-width:480px){.tabs{grid-template-columns:1fr;}}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:20px;}
+@media (max-width:680px){.tabs{grid-template-columns:1fr;}}
 .pair-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
 @media (max-width:680px){.pair-grid{grid-template-columns:1fr;}}
 .pick-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px 20px;min-width:0;}
@@ -195,7 +195,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;b
   "applicationCategory":"UtilitiesApplication",
   "operatingSystem":"Any",
   "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
-  "description":"Check whether an amplifier suits a pair of speakers, or a cartridge suits a phono stage, using power, loudness, impedance, gain and loading.",
+  "description":"Check whether an amplifier suits a pair of speakers, a DAC or CD player can drive an amplifier, or a cartridge suits a phono stage, using power, loudness, impedance, gain and loading.",
   "publisher":{"@type":"Organization","name":"AudioChainHiFi.com","url":"https://audiochainhifi.com"}
 }
 </script>
@@ -240,7 +240,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;b
   <div class="container">
     <div class="guide-label">System Matching &middot; Tool</div>
     <h1>Hi-Fi Compatibility Checker</h1>
-    <p class="lede">Check whether an amplifier suits a pair of speakers, or a cartridge suits a phono stage. Search our database or type in the numbers yourself.</p>
+    <p class="lede">Check whether an amplifier suits a pair of speakers, a DAC or CD player can drive your amplifier, or a cartridge suits a phono stage. Search our database or type in the numbers yourself.</p>
     <p class="guide-date">Free tool &middot; No sign-up &middot; By <a href="/about">Sully</a></p>
   </div>
 </div>
@@ -256,6 +256,10 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;b
     <button class="type-btn" id="tab-phono" onclick="setMode('phono')" aria-pressed="false">
       <div class="type-btn-name">Cartridge + phono stage</div>
       <div class="type-btn-range">Gain and loading</div>
+    </button>
+    <button class="type-btn" id="tab-gain" onclick="setMode('gain')" aria-pressed="false">
+      <div class="type-btn-name">Source + amplifier</div>
+      <div class="type-btn-range">DAC, CD or streamer output vs. amp input</div>
     </button>
   </div>
 
@@ -338,6 +342,41 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;b
     </div>
   </section>
 
+  <!-- SOURCE + AMPLIFIER (GAIN STAGING) -->
+  <section id="panel-gain" hidden>
+    <div class="section-label">Your components</div>
+    <div class="pair-grid">
+      <div class="pick-card">
+        <span class="input-card-label">Source (DAC, CD player or streamer)</span>
+        <div class="search-wrap">
+          <input class="text-input" id="src-search" type="text" placeholder="Search, e.g. Schiit Bifrost" autocomplete="off" aria-label="Search DACs, CD players and streamers" />
+          <div class="results-list" id="src-list" hidden></div>
+        </div>
+        <div class="field-grid">
+          <div class="field"><label for="src-rca">RCA output (V rms)</label><input class="num-input" id="src-rca" type="number" min="0" step="any" inputmode="decimal" placeholder="2" /></div>
+          <div class="field"><label for="src-xlr">XLR output (V rms)</label><input class="num-input" id="src-xlr" type="number" min="0" step="any" inputmode="decimal" placeholder="4" /></div>
+        </div>
+        <div class="pick-note" id="src-note">Pick a source to fill these in, or type its maximum output from the spec sheet.</div>
+      </div>
+      <div class="pick-card">
+        <span class="input-card-label">Amplifier</span>
+        <div class="search-wrap">
+          <input class="text-input" id="ain-search" type="text" placeholder="Search, e.g. NAD C 316BEE" autocomplete="off" aria-label="Search amplifiers" />
+          <div class="results-list" id="ain-list" hidden></div>
+        </div>
+        <div class="field-grid">
+          <div class="field"><label for="ain-rca">Input sensitivity, RCA (V)</label><input class="num-input" id="ain-rca" type="number" min="0" step="any" inputmode="decimal" /></div>
+          <div class="field"><label for="ain-xlr">Input sensitivity, XLR (V)</label><input class="num-input" id="ain-xlr" type="number" min="0" step="any" inputmode="decimal" /></div>
+        </div>
+        <div class="pick-note" id="ain-note">Pick an amplifier to fill these in, or type the input voltage it needs for full rated power.</div>
+      </div>
+    </div>
+    <div class="input-card" style="margin-bottom:1.5rem;">
+      <label class="input-card-label" for="gain-conn">Connection</label>
+      <select class="sel-input" id="gain-conn"><option value="rca">RCA (unbalanced)</option><option value="xlr">XLR (balanced)</option></select>
+    </div>
+  </section>
+
   <!-- RESULTS -->
   <div class="section-label">Result</div>
   <div class="results-card" role="region" aria-label="Compatibility result" aria-live="polite">
@@ -365,6 +404,10 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;b
     <div class="faq-item">
       <div class="faq-q">How does the cartridge check decide the gain?</div>
       <div class="faq-a">It works out the gain needed to lift the cartridge's output to a 200 mV line level, the same assumption as our <a href="/calculators/phono-stage-gain">phono stage gain calculator</a>, and compares it with the nearest gain setting on the phono stage. Within a few dB either way is a good match. Much lower means a quiet, noisy result; much higher risks overload. For loading, moving-magnet cartridges expect about 47 k&Omega;, and moving-coil cartridges want a load at or above the maker's recommendation.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How does the source and amplifier check work?</div>
+      <div class="faq-a">An amplifier's input sensitivity is the voltage it needs at its input to reach full rated power. We compare it with the most your source can put out (most DACs and CD players give about 2 V over RCA and 4 V over XLR). If the source can supply at least that much, the amp can reach full power. A little short is fine for most listening, since music rarely needs full power; well short means the system may sound quiet even with the volume turned right up. A source with far more output than the amp needs is not a problem, but the volume knob will do its work near the bottom of its travel.</div>
     </div>
   </div>
 
@@ -415,9 +458,9 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;b
 <script>
 (function () {
   var mode = 'amp';
-  var picked = { amp: null, speaker: null, cartridge: null, phono: null };
-  var resultLogged = { amp: false, phono: false };
-  var PARTS = { amp: ['amp', 'speaker'], phono: ['cartridge', 'phono'] };
+  var picked = { amp: null, speaker: null, cartridge: null, phono: null, source: null, ampin: null };
+  var resultLogged = { amp: false, phono: false, gain: false };
+  var PARTS = { amp: ['amp', 'speaker'], phono: ['cartridge', 'phono'], gain: ['source', 'ampin'] };
   function $(id) { return document.getElementById(id); }
 
   // Anonymous usage counts (see the privacy policy). Fire and forget; only
@@ -452,6 +495,12 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;b
         nominal: num('spk-nom'), minimum: num('spk-min'), sensitivity: num('spk-sens'),
         recMin: num('spk-recmin'), recMax: num('spk-recmax'),
         distance: parseFloat($('dist').value)
+      });
+    } else if (mode === 'gain') {
+      res = CompatRules.sourceAmp({
+        connection: $('gain-conn').value,
+        source: { rca: num('src-rca'), xlr: num('src-xlr') },
+        amp: { rca: num('ain-rca'), xlr: num('ain-xlr') }
       });
     } else {
       res = CompatRules.cartridgePhono({
@@ -559,11 +608,24 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;b
     report('ph-note', r, ['ph-mmgain', 'ph-mcgain', 'ph-mmload', 'ph-mcmax']);
   });
 
+  wireSearch('source', 'src-search', 'src-list', function (r) {
+    var v = r.values || {};
+    put('src-rca', v.rca); put('src-xlr', v.xlr);
+    if (v.xlr != null && v.rca == null) $('gain-conn').value = 'xlr';
+    report('src-note', r, ['src-rca', 'src-xlr']);
+  });
+  wireSearch('ampin', 'ain-search', 'ain-list', function (r) {
+    var v = r.values || {};
+    put('ain-rca', v.rca); put('ain-xlr', v.xlr);
+    report('ain-note', r, ['ain-rca', 'ain-xlr']);
+  });
+
   window.setMode = function (m) {
     mode = m;
     $('panel-amp').hidden = m !== 'amp';
     $('panel-phono').hidden = m !== 'phono';
-    ['amp', 'phono'].forEach(function (id) {
+    $('panel-gain').hidden = m !== 'gain';
+    ['amp', 'phono', 'gain'].forEach(function (id) {
       var b = $('tab-' + id);
       b.classList.toggle('active', id === m);
       b.setAttribute('aria-pressed', id === m);

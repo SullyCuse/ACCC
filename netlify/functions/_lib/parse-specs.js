@@ -230,7 +230,109 @@ function parsePhono(specs) {
   return empty && hasMC == null ? null : out;
 }
 
-const PARSERS = { amp: parseAmp, speaker: parseSpeaker, cartridge: parseCartridge, phono: parsePhono };
-const CATEGORIES = { amp: ["amplifier"], speaker: ["speaker"], cartridge: ["cartridge"], phono: ["phono-stage"] };
+/* ─── Line-level voltages, RCA vs XLR (gain staging) ─────────────── */
+// "2.5Vrms (RCA) / 5.2Vrms (XLR)", "XLR: 4V | RCA: 2V", "Phono : 1mV/47k Ω | Line : 100mV/25k Ω",
+// "4.2Vrms ±0.1 (Balanced); 2.1Vrms ±0.1 (Unbalanced)", "Balanced XLR 4.2V RMS ... 2. Unbalanced RCA 2.1V RMS".
+// Each voltage is labelled by a word right after it, else by the text before it in
+// its segment, else by the key; unlabelled figures count as RCA (single-ended).
+const VOLT = /(?<![\d.])(\d+(?:\.\d+)?|\.\d+)\s*(?:(?:±|\+\/-)\s*[\d.]+\s*)?(m)?\s*V(?:\s*rms|olts?)?(?![a-z])/gi;
+const UNBAL = /unbal|\brca\b|single[- ]?ended|\bse\b|3\.5\s*mm/gi;
+const BAL = /(?<!un-?)balanced|\bxlr\b|\btrs\b|4\.4\s*mm|\bbal\b/gi;
 
-module.exports = { parseAmp, parseSpeaker, parseCartridge, parsePhono, PARSERS, CATEGORIES };
+function lastPos(re, text) {
+  let m, at = -1;
+  re.lastIndex = 0;
+  while ((m = re.exec(text))) at = m.index;
+  return at;
+}
+
+// The label nearest the voltage wins: the last one in the text before it.
+function sideOf(text) {
+  if (!text) return null;
+  const u = lastPos(UNBAL, text), b = lastPos(BAL, text);
+  if (u < 0 && b < 0) return null;
+  return u > b ? "rca" : "xlr";
+}
+
+// Calls back (volts, side or null, variable, segment) for every voltage in a value.
+// Skipped: peak-to-peak figures (digital outputs), tolerances ("2 ± 0.3 V"),
+// 12 V triggers and DC supplies. Zero-to-peak figures are converted to rms.
+function eachVoltage(key, value, skipSeg, cb) {
+  const segRe = /[^;|\n]+?(?=[;|\n]|\s\/\s|\/(?=\s*[A-Za-z])|(?<!\b(?:ref|max|min|approx|typ|nom|no|vol|e\.g|i\.e))\.\s+(?=[A-Z0-9])|$)/g;
+  let s;
+  while ((s = segRe.exec(value))) {
+    const seg = s[0], start = s.index;
+    if (!seg.length) { segRe.lastIndex++; continue; }
+    if (skipSeg.test(seg)) continue;
+    const hits = [];
+    let m;
+    VOLT.lastIndex = 0;
+    while ((m = VOLT.exec(seg))) hits.push({ m, end: VOLT.lastIndex });
+    hits.forEach(({ m, end }, i) => {
+      const after = seg.slice(end);
+      const before = seg.slice(0, m.index);
+      const sincePrev = seg.slice(i ? hits[i - 1].end : 0, m.index);
+      const toNext = seg.slice(end, i + 1 < hits.length ? hits[i + 1].m.index : seg.length);
+      let v = toNum(m[1]) / (m[2] ? 1000 : 1);
+      if (/^\s*(?:rms\s*)?(?:p-?p|peak[- ]to[- ]peak|dc|trigger)/i.test(after) || /(?:±|\+\/-)\s*$/.test(before)) return;
+      if (/^\s*(?:rms\s*)?(?:zero[- ]to[- ]peak|peak|pk)\b/i.test(after)) v /= Math.SQRT2;
+      const label = /^\s*(?:rms)?\s*(?:max\.?)?\s*(?:(?:±|\+\/-)\s*[\d.]+\s*v?)?\s*(?:\(([^)]{0,30})\)|(un-?balanced|balanced|rca|xlr|single[- ]ended|se)\b(?!\s*:))/i.exec(after);
+      // nearest label: right after the figure, then since the previous figure,
+      // then up to the next figure, then earlier in the same clause, then the key
+      const side = (label && sideOf(label[1] || label[2])) || sideOf(sincePrev) || sideOf(toNext)
+        || sideOf(value.slice(0, start + m.index).split(/[;|\n]/).pop()) || sideOf(key);
+      const variable = /variable|~|\d\s*(?:-|–)\s*$/i.test(key + " " + (label ? label[0] : "")) || /variable/i.test(after.slice(0, 20)) || /\d\s*(?:-|–|~|to)\s*$/i.test(before);
+      cb(v, side, variable, seg);
+    });
+  }
+}
+
+// Source (DAC, CD player, streamer): maximum analogue output in V rms.
+const SRC_KEY_OK = /output|line|analog|\brca\b|\bxlr\b|balanced|level|voltage/i;
+const SRC_KEY_NO = /\d\s*(?:Ω|ohm)|\bamp\b|digital|coax|optical|spdif|s\/pdif|aes|toslink|headphone|phones|thd|snr|s\/n|noise|distortion|dynamic|crosstalk|separation|input|supply|power|consumption|trigger|working|mains|main voltage|fuse|accessor|package|impedance|current|frequency|response/i;
+const SRC_SEG_NO = /trigger|\bmw\b|coax|optical|digital|spdif|aes|headphone|phones|\bpo\b|impedance\s*:/i;
+
+function parseSource(specs) {
+  const out = { rca: null, xlr: null }, varies = {};
+  for (const [k, v] of entries(specs)) {
+    if (!SRC_KEY_OK.test(k) || SRC_KEY_NO.test(k)) continue;
+    eachVoltage(k, v, SRC_SEG_NO, (volts, side, variable) => {
+      if (volts < 0.3 || volts > 12) return;
+      const s = side || "rca";
+      // a fixed output's level wins over a variable output's maximum
+      if (out[s] == null || (varies[s] && !variable)) { out[s] = volts; varies[s] = variable; }
+    });
+  }
+  return out.rca == null && out.xlr == null ? null : out;
+}
+
+// Amplifier line input: voltage for rated output, in V. Phono, microphone and
+// tuner (µV) figures are skipped; preamp-section figures (for its 1–2 V
+// pre-out, not full power) and speaker sensitivities (dB) don't count.
+const AIN_KEY_NO = /phono|\bmm\b|\bmc\b|tuner|\bfm\b|\bam\b|\brf\b|limiting|usable|quieting|selectiv|capture|acquisition|pre-?\s*amp|pre[-\s]*out|db\/|\bmic|\b1\s*w\b|o\/p/i;
+const AIN_SEG_NO = /\bcer\b|x'?tal|crystal|tape\s*head|\bmag\b|ref\.?\s*[\d.]+\s*m?v|phono|\bmm\b|\bmc\b|mic|μ|µ|\bfm\b|\bam\b|dbm/i;
+
+const LINE_LABEL = /\b(?:cd|line|aux|high[- ]?level|tuner|tape|all inputs|dac|analog(?:ue)?)\b/i;
+
+function parseAmpInput(specs) {
+  const out = { rca: null, xlr: null }, labelled = {};
+  const rows = entries(specs)
+    .filter(([k]) => /sensitiv/i.test(k) && !AIN_KEY_NO.test(k))
+    // an integrated amp's main/power-amp-in figure is a fallback; its line inputs come first
+    .sort((a, b) => /power\s*amp|main/i.test(a[0]) - /power\s*amp|main/i.test(b[0]));
+  for (const [k, v] of rows) {
+    eachVoltage(k, v, AIN_SEG_NO, (volts, side, variable, seg) => {
+      if (volts < 0.03 || volts > 10) return;
+      const s = side || "rca";
+      // a figure for a named line input (CD, Line, Aux…) wins over an unlabelled one
+      const named = LINE_LABEL.test(seg);
+      if (out[s] == null || (named && !labelled[s])) { out[s] = volts; labelled[s] = named; }
+    });
+  }
+  return out.rca == null && out.xlr == null ? null : out;
+}
+
+const PARSERS = { amp: parseAmp, speaker: parseSpeaker, cartridge: parseCartridge, phono: parsePhono, source: parseSource, ampin: parseAmpInput };
+const CATEGORIES = { amp: ["amplifier"], speaker: ["speaker"], cartridge: ["cartridge"], phono: ["phono-stage"], source: ["dac", "cd-player", "streamer"], ampin: ["amplifier"] };
+
+module.exports = { parseAmp, parseSpeaker, parseCartridge, parsePhono, parseSource, parseAmpInput, PARSERS, CATEGORIES };
