@@ -671,6 +671,19 @@
    "power8": 50,
    "power4": 75
   },
+  "Bellari HA540 MK2": null,
+  "Bellari HA543": null,
+  "Bellari PA253": {
+   "power8": 42,
+   "power4": 50
+  },
+  "Bellari PA5200": {
+   "power8": 50,
+   "power4": 50
+  },
+  "Bellari PA550 MK2": null,
+  "Bellari PA555": null,
+  "Bellari PP532": null,
   "Bryston 14B Cubed": {
    "power8": 600,
    "power4": 900
@@ -5090,6 +5103,15 @@
   "Rega Solis": {
    "power8": 168,
    "power4": 305
+  },
+  "Rolls HA243": null,
+  "Rolls MA258": {
+   "power8": 12,
+   "power4": 20
+  },
+  "Rolls PA202": {
+   "power8": null,
+   "power4": 20
   },
   "Rotel A10": {
    "power8": 40,
@@ -25609,6 +25631,67 @@
    "mcLoadMin": 100,
    "mcLoadMax": 330
   },
+  "Bellari MT502": {
+   "hasMC": true,
+   "mmGain": [],
+   "mcGain": [],
+   "mmLoad": null,
+   "mcLoadMin": 30,
+   "mcLoadMax": 300
+  },
+  "Bellari VP129": null,
+  "Bellari VP130": null,
+  "Bellari VP130 MK2": {
+   "hasMC": true,
+   "mmGain": [
+    38.9
+   ],
+   "mcGain": [
+    38.9
+   ],
+   "mmLoad": 47000,
+   "mcLoadMin": null,
+   "mcLoadMax": null
+  },
+  "Bellari VP29": {
+   "hasMC": null,
+   "mmGain": [],
+   "mcGain": [],
+   "mmLoad": 47000,
+   "mcLoadMin": null,
+   "mcLoadMax": null
+  },
+  "Bellari VP29 MK2": {
+   "hasMC": null,
+   "mmGain": [],
+   "mcGain": [],
+   "mmLoad": 47000,
+   "mcLoadMin": null,
+   "mcLoadMax": null
+  },
+  "Bellari VP530": null,
+  "Bellari VP533": {
+   "hasMC": null,
+   "mmGain": [
+    40
+   ],
+   "mcGain": [],
+   "mmLoad": 47000,
+   "mcLoadMin": null,
+   "mcLoadMax": null
+  },
+  "Bellari VP549 MK2": {
+   "hasMC": null,
+   "mmGain": [
+    31.64,
+    41.51,
+    45.66
+   ],
+   "mcGain": [],
+   "mmLoad": 47000,
+   "mcLoadMin": null,
+   "mcLoadMax": null
+  },
   "Bryston BP-3 MC": null,
   "Bryston BP-3 MM": null,
   "Cambridge Audio Alva Duo": {
@@ -26787,6 +26870,8 @@
    "rca": 2.25,
    "xlr": 4.5
   },
+  "Bellari BT587": null,
+  "Bellari RPV565": null,
   "Bryston BCD-3": {
    "rca": 2,
    "xlr": 4
@@ -30142,6 +30227,13 @@
    "rca": 0.72,
    "xlr": null
   },
+  "Bellari HA540 MK2": null,
+  "Bellari HA543": null,
+  "Bellari PA253": null,
+  "Bellari PA5200": null,
+  "Bellari PA550 MK2": null,
+  "Bellari PA555": null,
+  "Bellari PP532": null,
   "Bryston 14B Cubed": null,
   "Bryston 14B Cubed 2.0": null,
   "Bryston 2.5B Cubed": null,
@@ -34061,6 +34153,9 @@
    "rca": 0.82,
    "xlr": 1.64
   },
+  "Rolls HA243": null,
+  "Rolls MA258": null,
+  "Rolls PA202": null,
   "Rotel A10": null,
   "Rotel A10MKII": null,
   "Rotel A11 Tribute": null,
