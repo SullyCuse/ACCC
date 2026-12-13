@@ -162,7 +162,45 @@
     return { checks: checks, overall: overall(checks) };
   }
 
-  var api = { ampSpeaker: ampSpeaker, cartridgePhono: cartridgePhono };
+  /* ── Source (DAC / CD / streamer) + amplifier: gain staging ──────── */
+  // i.connection 'rca' | 'xlr'; i.source {rca, xlr} = maximum output in V rms;
+  // i.amp {rca, xlr} = input voltage for rated output. A balanced link with no
+  // balanced sensitivity falls back to the RCA figure, with a note.
+  function sourceAmp(i) {
+    var checks = [];
+    var xlr = i.connection === 'xlr';
+    var src = (i.source || {})[xlr ? 'xlr' : 'rca'];
+    var amp = i.amp || {};
+    var sens = xlr ? amp.xlr : amp.rca, fallback = '';
+    if (xlr && !has(sens) && has(amp.rca)) {
+      sens = amp.rca;
+      fallback = ' (No balanced figure was found for the amp, so its RCA figure is used. Some balanced inputs need up to twice as much voltage, so check the maker\'s figure.)';
+    }
+    var conn = xlr ? 'balanced (XLR)' : 'RCA';
+
+    if (has(src) && src > 0 && has(sens) && sens > 0) {
+      var db = 20 * Math.log10(src / sens);
+      var head = 'The source puts out up to ' + fmt(src, 2) + ' V over ' + conn + '; the amp needs ' + fmt(sens, 2) + ' V for full rated power. ';
+      if (db >= 0) {
+        var msg = head + 'That leaves ' + fmt(db, 1) + ' dB to spare, so the amp can reach full power.';
+        if (db > 20) msg += ' With this much signal you will only use the lower part of the volume knob, which is normal and harmless.';
+        checks.push({ id: 'drive', label: 'Can the source drive the amp to full power?', status: 'good', detail: msg + fallback, db: db });
+      } else {
+        var pct = Math.round(Math.pow(src / sens, 2) * 100);
+        var st = db >= -6 ? 'caution' : 'poor';
+        checks.push({ id: 'drive', label: 'Can the source drive the amp to full power?', status: st,
+          detail: head + 'That is ' + fmt(-db, 1) + ' dB short, so the amp reaches only about ' + pct + '% of its rated power with the volume all the way up. ' +
+            (st === 'caution' ? 'That is fine for most listening, but loud peaks lose some headroom.'
+              : 'Expect it to sound quiet; a preamp or a source with a higher output would help.') + fallback, db: db });
+      }
+    } else {
+      checks.push({ id: 'drive', label: 'Can the source drive the amp to full power?', status: 'unknown',
+        detail: 'Needs the source\'s ' + conn + ' output voltage and the amp\'s input sensitivity (the voltage it needs for full rated power).' });
+    }
+    return { checks: checks, overall: overall(checks) };
+  }
+
+  var api = { ampSpeaker: ampSpeaker, cartridgePhono: cartridgePhono, sourceAmp: sourceAmp };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.CompatRules = api;
 })(this);

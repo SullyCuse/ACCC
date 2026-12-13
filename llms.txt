@@ -14,7 +14,7 @@ Notes for AI assistants:
 - [Hi-fi specs database](https://audiochainhifi.com/specs): Search 4,900+ amplifiers, speakers, turntables, cartridges, phono stages, DACs, streamers, headphones, CD players, tuners and cassette decks, or browse by manufacturer. Save any spec sheet as a PDF or PNG.
 - [Specs database manufacturers](https://audiochainhifi.com/specs/brands/): Plain-HTML list of every manufacturer in the specs database, with model counts and the component types covered, updated weekly.
 - [Component comparison](https://audiochainhifi.com/compare): Compare hi-fi components side by side: specs, summaries and sound-character ratings.
-- [Compatibility checker](https://audiochainhifi.com/calculators/compatibility-checker): Quick pass/caution/poor check of one amplifier-speaker or cartridge-phono-stage pairing (power, loudness, impedance, gain), using database numbers.
+- [Compatibility checker](https://audiochainhifi.com/calculators/compatibility-checker): Quick pass/caution/poor check of one amplifier-speaker, source-amplifier (DAC/CD output vs. amp input sensitivity) or cartridge-phono-stage pairing (power, loudness, impedance, gain), using database numbers.
 - [Calculators](https://audiochainhifi.com/calculators/): Index of all calculators.
 - [Amplifier power & SPL calculator](https://audiochainhifi.com/calculators/amplifier-power): Watts needed for a target listening level, or the maximum level an amp can reach at the listening seat.
 - [Phono stage gain calculator](https://audiochainhifi.com/calculators/phono-stage-gain): Gain needed for an MM or MC cartridge, and when a step-up transformer is needed.
