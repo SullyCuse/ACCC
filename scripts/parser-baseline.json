@@ -3275,9 +3275,18 @@
    "power8": 100,
    "power4": 100
   },
-  "NAD C 316BEE": null,
-  "NAD C 316BEE V2": null,
-  "NAD C 316BEE With Phono": null,
+  "NAD C 316BEE": {
+   "power8": 40,
+   "power4": 45
+  },
+  "NAD C 316BEE V2": {
+   "power8": 40,
+   "power4": 40
+  },
+  "NAD C 316BEE With Phono": {
+   "power8": 40,
+   "power4": 40
+  },
   "NAD C 326BEE": {
    "power8": 50,
    "power4": 50
