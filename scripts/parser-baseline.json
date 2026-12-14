@@ -25692,8 +25692,29 @@
    "mcLoadMin": null,
    "mcLoadMax": null
   },
-  "Bryston BP-3 MC": null,
-  "Bryston BP-3 MM": null,
+  "Bryston BP-3 MC": {
+   "hasMC": true,
+   "mmGain": [
+    41
+   ],
+   "mcGain": [
+    61,
+    67
+   ],
+   "mmLoad": null,
+   "mcLoadMin": null,
+   "mcLoadMax": null
+  },
+  "Bryston BP-3 MM": {
+   "hasMC": true,
+   "mmGain": [
+    41
+   ],
+   "mcGain": [],
+   "mmLoad": null,
+   "mcLoadMin": null,
+   "mcLoadMax": null
+  },
   "Cambridge Audio Alva Duo": {
    "hasMC": true,
    "mmGain": [
