@@ -131,7 +131,14 @@ a:hover{color:var(--blue-dk);}
 .spec-tbl tr:nth-child(even){background:var(--cream);}
 .sheet-foot{margin-top:18px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--text-2);line-height:1.6;}
 .sheet-foot a{overflow-wrap:anywhere;}
-.sheet-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:14px;}
+.sheet-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px;font-size:14px;}
+.sheet-links a{display:inline-flex;align-items:center;padding:9px 16px;border:1.5px solid var(--blue);border-radius:8px;font-weight:600;color:var(--blue);background:#fff;transition:background .15s,color .15s;}
+.sheet-links a:hover,.sheet-links a:focus{background:var(--blue-lt);color:var(--blue-dk);}
+.sheet-links a.sl-buy{background:#16a34a;border-color:#16a34a;color:#fff;}
+.sheet-links a.sl-buy:hover,.sheet-links a.sl-buy:focus{background:#15803d;border-color:#15803d;color:#fff;}
+.sheet-links a.sl-ebay{background:var(--blue);color:#fff;}
+.sheet-links a.sl-ebay:hover,.sheet-links a.sl-ebay:focus{background:var(--blue-dk);border-color:var(--blue-dk);color:#fff;}
+.sheet-links .sl-note{font-size:12px;color:var(--text-2);}
 .page-note{font-size:13px;color:var(--text-2);line-height:1.7;margin-top:36px;}
 
 @media print{
@@ -481,10 +488,11 @@ a:hover{color:var(--blue-dk);}
       '<div class="sheet-foot">Specs as published by the manufacturer' + (src ? ': <a href="' + esc(src) + '" target="_blank" rel="noopener">' + esc(src) + '<\/a>' : '') +
         '. Retrieved from audiochainhifi.com/specs on ' + esc(date) + '.<\/div>' +
       '<div class="sheet-links" data-html2canvas-ignore>' +
+        (aff ? '<a class="sl-buy" href="' + esc(aff.href) + '" target="_blank" rel="sponsored noopener">Buy at ' + esc(aff.name) + ' &#8599;<\/a>' : '') +
+        (ebay ? '<a class="sl-ebay" href="' + esc(ebay) + '" target="_blank" rel="sponsored noopener">Find on eBay &#8599;<\/a>' : '') +
         (src ? '<a href="' + esc(src) + '" target="_blank" rel="noopener">Manufacturer page &#8599;<\/a>' : '') +
-        (aff ? '<a href="' + esc(aff.href) + '" target="_blank" rel="sponsored noopener">Buy at ' + esc(aff.name) + ' &#8599;<\/a>' : '') +
-        (ebay ? '<a href="' + esc(ebay) + '" target="_blank" rel="sponsored noopener">Find on eBay &#8599;<\/a>' : '') +
         '<a href="/compare">Compare with other models &#8594;<\/a>' +
+        (aff || ebay ? '<span class="sl-note">' + (aff && ebay ? 'Buy links are affiliate links' : 'Affiliate link') + '<\/span>' : '') +
       '<\/div>';
     document.title = d.name + ' Specs — AudioChainHiFi.com';
   }
