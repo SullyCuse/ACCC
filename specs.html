@@ -309,6 +309,14 @@ a:hover{color:var(--blue-dk);}
     if (!a) return null;
     return { name: a.name, href: 'https://www.awin1.com/cread.php?awinmid=' + a.mid + '&awinaffid=' + AWIN_AFFID + '&clickref=specs&ued=' + encodeURIComponent(url) };
   }
+  // eBay Partner Network: tracked eBay search (same as index.html and compare.html).
+  var EPN_CAMPID = '5339284505';
+  function ebayLink(name) {
+    if (!name) return null;
+    var uk = /^en-GB/i.test(navigator.language || '');
+    return (uk ? 'https://www.ebay.co.uk' : 'https://www.ebay.com') + '/sch/i.html?_nkw=' + encodeURIComponent(name) +
+      '&mkevt=1&mkcid=1&mkrid=' + (uk ? '710-53481-19255-0' : '711-53200-19255-0') + '&campid=' + EPN_CAMPID + '&toolid=10001&customid=specs';
+  }
   function setUrl(params) {
     try {
       var u = new URL(location.href);
@@ -462,7 +470,7 @@ a:hover{color:var(--blue-dk);}
     var rows = Object.keys(specs).map(function (k) {
       return '<tr><th scope="row">' + esc(k) + '<\/th><td>' + esc(specs[k]) + '<\/td><\/tr>';
     }).join('');
-    var src = safeUrl(d.source_url), aff = src && affLink(src);
+    var src = safeUrl(d.source_url), aff = src && affLink(src), ebay = ebayLink(d.name);
     var date = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
     sheet.innerHTML =
       '<div class="sheet-brand">AudioChainHiFi.com &middot; Specs Database<\/div>' +
@@ -475,6 +483,7 @@ a:hover{color:var(--blue-dk);}
       '<div class="sheet-links" data-html2canvas-ignore>' +
         (src ? '<a href="' + esc(src) + '" target="_blank" rel="noopener">Manufacturer page &#8599;<\/a>' : '') +
         (aff ? '<a href="' + esc(aff.href) + '" target="_blank" rel="sponsored noopener">Buy at ' + esc(aff.name) + ' &#8599;<\/a>' : '') +
+        (ebay ? '<a href="' + esc(ebay) + '" target="_blank" rel="sponsored noopener">Find on eBay &#8599;<\/a>' : '') +
         '<a href="/compare">Compare with other models &#8594;<\/a>' +
       '<\/div>';
     document.title = d.name + ' Specs — AudioChainHiFi.com';
