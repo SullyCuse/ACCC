@@ -1909,6 +1909,15 @@ function affLink(url,ref){
   if(!a)return null;
   return{name:a.name,href:'https://www.awin1.com/cread.php?awinmid='+a.mid+'&awinaffid='+AWIN_AFFID+'&clickref='+ref+'&ued='+encodeURIComponent(url)};
 }
+// eBay Partner Network: a tracked eBay search for any component (new or used).
+// UK-English browsers get ebay.co.uk, everyone else ebay.com.
+const EPN_CAMPID='5339284505';
+function ebayLink(name,ref){
+  if(!name)return null;
+  const uk=/^en-GB/i.test(navigator.language||'');
+  return (uk?'https://www.ebay.co.uk':'https://www.ebay.com')+'/sch/i.html?_nkw='+encodeURIComponent(name)
+    +'&mkevt=1&mkcid=1&mkrid='+(uk?'710-53481-19255-0':'711-53200-19255-0')+'&campid='+EPN_CAMPID+'&toolid=10001&customid='+ref;
+}
 function renderCompSpecs(text){
   if(!text)return'<p style="font-size:13px;color:var(--text-3);">No specifications found.</p>';
 
@@ -1930,8 +1939,9 @@ function renderCompSpecs(text){
       ? `<div style="font-size:11px;color:var(--text-3);padding:4px 12px 0;">Verified specs are for ${esc(verifiedAs)}</div>`
       : '';
     const aff=isVerified&&affLink((window._sourceUrls||{})[currentName],'analyzer');
-    const buy=aff
-      ? `<div style="padding:6px 12px 10px;font-size:12px;"><a href="${esc(aff.href)}" target="_blank" rel="sponsored noopener" style="color:#16a34a;font-weight:600;text-decoration:none;">Buy at ${esc(aff.name)} ↗</a> <span style="color:var(--text-3);font-size:11px;">· affiliate link</span></div>`
+    const ebay=currentType&&ebayLink(verifiedAs||currentName,'analyzer');
+    const buy=(aff||ebay)
+      ? `<div style="padding:6px 12px 10px;font-size:12px;">${aff?`<a href="${esc(aff.href)}" target="_blank" rel="sponsored noopener" style="color:#16a34a;font-weight:600;text-decoration:none;">Buy at ${esc(aff.name)} ↗</a> · `:''}${ebay?`<a href="${esc(ebay)}" target="_blank" rel="sponsored noopener" style="color:#2563eb;font-weight:600;text-decoration:none;">Find on eBay ↗</a>`:''} <span style="color:var(--text-3);font-size:11px;">· affiliate link${aff&&ebay?'s':''}</span></div>`
       : '';
     html+=`<div class="comp-spec-block fadein">
       <div class="comp-name-hdr" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">${esc(currentName)}${badge}</div>
