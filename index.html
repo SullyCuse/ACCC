@@ -526,6 +526,17 @@ select {
 .score-good { color:#16a34a; }
 .score-ok   { color:#d97706; }
 .score-bad  { color:#dc2626; }
+.score-bd { background:var(--white); border:1.5px solid var(--border); border-radius:10px; padding:12px 14px; margin-bottom:16px; }
+.score-bd-title { font-size:13px; font-weight:700; color:var(--text); margin-bottom:6px; }
+.score-bd table { width:100%; border-collapse:collapse; font-size:13px; }
+.score-bd th { text-align:left; font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--text-3); padding:4px 8px 6px 0; }
+.score-bd td { border-top:1px solid var(--border); padding:8px 8px 8px 0; vertical-align:top; color:var(--text-2); }
+.score-bd td.sb-check { color:var(--text); font-weight:600; white-space:nowrap; }
+.score-bd td.sb-pts { font-weight:700; white-space:nowrap; }
+.score-bd .sb-reason { display:block; font-size:12px; color:var(--text-3); margin-top:2px; }
+.score-bd .sb-look { background:none; border:0; padding:0; font:inherit; color:var(--blue); cursor:pointer; text-decoration:underline; text-align:left; }
+.score-bd tr.sb-total td { border-top:1.5px solid var(--border-2); color:var(--text); font-weight:700; }
+@media(max-width:600px){ .score-bd th.sb-look-h, .score-bd td.sb-look-c { display:none; } }
 
 /* ── DIAGRAM ── */
 .diagram-wrap { overflow-x:auto; }
@@ -900,6 +911,7 @@ select {
   </div>
   <div id="results-scores" class="score-wrap" style="display:none;">
     <div class="score-row" id="score-row-inner"></div>
+    <div id="score-breakdown"></div>
   </div>
   <div style="max-width:1400px;margin:0 auto 18px;padding:0 max(24px,3vw);">
     <div class="disclaimer-banner">
@@ -1864,7 +1876,7 @@ async function analyze(){
 
     const combined=`${aiText(summaryData,'COMPATIBILITY SUMMARY')}\n\nCOMPONENT SPECS\n${specsText}\n\n${aiText(chainData,'SIGNAL CHAIN ANALYSIS')}`;
     window._lastSpecsText=specsText;
-    renderResults(combined);
+    renderResults(combined,summaryData.breakdown);
     afterAnalysis(specsData);
   }catch(e){
     rEl.innerHTML=`<div class="placeholder-box"><div class="placeholder-icon">⚠️</div><p>${esc(e.message||'Analysis failed. Please try again.')}</p></div>`;
@@ -1872,9 +1884,9 @@ async function analyze(){
   }
   btn.disabled=false;
 }
-function renderResults(text){
+function renderResults(text,breakdown){
   const rEl=document.getElementById('results-content'),fullEl=document.getElementById('results-full');
-  renderScoreCards(text);
+  renderScoreCards(text,breakdown);
 
   // Update right panel status
   rEl.innerHTML=`<div class="fadein" style="text-align:center;padding:20px 0;">
@@ -2455,13 +2467,15 @@ async function submitSuggestion(){
   }
 }
 
-function renderScoreCards(text){
+function renderScoreCards(text,breakdown){
   const sM=text.match(/OVERALL SCORE:\s*(\d+(?:\.\d+)?)\/10/i);
   const iM=text.match(/IMPEDANCE MATCH:\s*(.+)/i);
   const nM=text.match(/SENSITIVITY MATCH:\s*(.+)/i);
   const score=sM?parseFloat(sM[1]):null;
-  const iStr=iM?iM[1].trim().replace(/\*+/g,''):null;
-  const nStr=nM?nM[1].trim().replace(/\*+/g,''):null;
+  // The card shows the grade only; the reason after it goes in the breakdown table.
+  const gradeOf=m=>{if(!m)return null;const v=m[1].trim().replace(/\*+/g,''),g=v.match(/^\[?\s*(Good|Acceptable|Poor|N\/A)/i);return g?g[1]:v;};
+  const iStr=gradeOf(iM);
+  const nStr=gradeOf(nM);
   if(score===null&&!iStr&&!nStr)return;
   const nC=n=>n>=8?'score-good':n>=6?'score-ok':'score-bad';
   const wC=v=>{if(!v)return'';const l=v.toLowerCase();return l.includes('good')?'score-good':l.includes('poor')?'score-bad':'score-ok';};
@@ -2472,7 +2486,39 @@ function renderScoreCards(text){
     (score!==null?`<div class="score-card"><span class="score-label">Overall</span><div class="score-val ${nC(score)}">${score}<small>/10</small></div></div>`:'')+
     (iStr?`<div class="score-card"><span class="score-label">Impedance</span><div class="score-val ${wC(iStr)}" style="font-size:16px;margin-top:4px;">${iStr}</div></div>`:'')+
     (nStr?`<div class="score-card"><span class="score-label">Sensitivity</span><div class="score-val ${wC(nStr)}" style="font-size:16px;margin-top:4px;">${nStr}</div></div>`:'');
+  renderScoreBreakdown(score,breakdown);
   scoresEl.style.display='block';
+}
+// How the Overall score was worked out (rows from analyze-summary), costliest first.
+function renderScoreBreakdown(score,rows){
+  const el=document.getElementById('score-breakdown');
+  if(!el)return;
+  window._scoreLooks=[];
+  if(score===null||!Array.isArray(rows)||!rows.length){el.innerHTML='';return;}
+  const gC=g=>g==='Good'?'score-good':g==='Poor'?'score-bad':'score-ok';
+  const look=r=>{
+    if(!r.look)return'Nothing to do';
+    const i=window._scoreLooks.push(r.look)-1;
+    const label=r.look.n?`Recommendation ${r.look.n}`:r.look.section==='Phono chain'?'Phono chain':'See recommendations';
+    return `<button type="button" class="sb-look" onclick="goToScoreLook(${i})">${esc(label)}</button>`;
+  };
+  el.innerHTML=`<div class="score-bd"><div class="score-bd-title">How this score was worked out</div><table>
+<tr><th>Check</th><th>Grade</th><th>Points</th><th class="sb-look-h">Where to look</th></tr>
+${rows.map(r=>`<tr><td class="sb-check">${esc(r.check)}</td><td><span class="${gC(r.grade)}" style="font-weight:700;">${esc(r.grade)}</span>${r.reason?`<span class="sb-reason">${esc(r.reason)}</span>`:''}</td><td class="sb-pts">${r.points<0?'−'+Math.abs(r.points):'0'}</td><td class="sb-look-c">${look(r)}</td></tr>`).join('')}
+<tr class="sb-total"><td>Score</td><td style="font-weight:400;color:var(--text-3);">Starts at 10</td><td>${score}/10</td><td class="sb-look-c"></td></tr>
+</table></div>`;
+}
+// Scroll to the recommendation (or the Phono chain section) a breakdown row points at.
+function goToScoreLook(i){
+  const t=(window._scoreLooks||[])[i];
+  if(!t)return;
+  const hdr=[...document.querySelectorAll('.panel-sub-hdr')].find(h=>h.textContent.trim().toLowerCase()===t.section.toLowerCase());
+  if(!hdr)return;
+  const box=hdr.nextElementSibling;
+  const target=(t.n&&box&&box.querySelectorAll('li')[t.n-1])||hdr;
+  target.scrollIntoView({behavior:'smooth',block:'center'});
+  target.style.transition='background-color .3s';target.style.backgroundColor='#fef9c3';
+  setTimeout(()=>{target.style.backgroundColor='';},1600);
 }
 
 // AI section text, with a notice when the function ran out of tokens; the header keeps an empty cut-off reply in its panel
@@ -2577,7 +2623,7 @@ function applySpecCorrections(submit){
     const combined=`${aiText(summaryData,'COMPATIBILITY SUMMARY')}\n\nCOMPONENT SPECS\n${specsText}\n\n${aiText(chainData,'SIGNAL CHAIN ANALYSIS')}`;
     const secs=extractSectionsFromText(combined);
 
-    renderScoreCards(combined);
+    renderScoreCards(combined,summaryData.breakdown);
     if(chainEl)chainEl.innerHTML=renderPanelSections([
       secs['SIGNAL CHAIN ANALYSIS']&&{label:'Signal chain',text:secs['SIGNAL CHAIN ANALYSIS']},
       secs['PHONO CHAIN']&&{label:'Phono chain',text:secs['PHONO CHAIN']}
@@ -2597,7 +2643,7 @@ function printReport(){
   const specsEl=document.getElementById('panel-specs-body');
   const chainEl=document.getElementById('panel-chain-body');
   const summaryEl=document.getElementById('panel-summary-body');
-  const scoreEl=document.getElementById('results-content');
+  const scoreEl=document.getElementById('results-scores');
   const date=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
   const compList=components.map(c=>`<li><strong>${esc(typeLabels[c.type])}:</strong> ${esc(c.name)}</li>`).join('');
   const win=window.open('','_blank');
@@ -2620,6 +2666,15 @@ body{font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#1e293b;line-he
 .score-val{font-size:24px;font-weight:800;line-height:1;}
 .score-val small{font-size:13px;font-weight:500;color:#94a3b8;}
 .score-good{color:#16a34a;}.score-ok{color:#d97706;}.score-bad{color:#dc2626;}
+.score-bd{border:1.5px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin-bottom:20px;page-break-inside:avoid;}
+.score-bd-title{font-size:12px;font-weight:700;margin-bottom:4px;}
+.score-bd table{width:100%;border-collapse:collapse;font-size:12px;}
+.score-bd th{text-align:left;font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;padding:3px 8px 4px 0;}
+.score-bd td{border-top:1px solid #e2e8f0;padding:6px 8px 6px 0;vertical-align:top;color:#475569;}
+.score-bd td.sb-check,.score-bd td.sb-pts{color:#0f172a;font-weight:600;}
+.score-bd .sb-reason{display:block;font-size:11px;color:#94a3b8;}
+.score-bd .sb-look{background:none;border:0;padding:0;font:inherit;color:#475569;}
+.score-bd tr.sb-total td{border-top:1.5px solid #cbd5e1;color:#0f172a;font-weight:700;}
 h2{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#2563eb;border-bottom:1.5px solid #e2e8f0;padding-bottom:6px;margin:24px 0 12px;}
 .comp-list{list-style:none;}
 .comp-list li{font-size:12px;color:#475569;padding:2px 0;}
@@ -2660,7 +2715,7 @@ h2{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;c
 </div>
 <h2>System Components</h2>
 <ul class="comp-list">${compList}</ul>
-${scoreEl&&scoreEl.querySelector('.score-row')?'<h2>Compatibility Scores</h2>'+scoreEl.querySelector('.score-row').outerHTML:''}
+${scoreEl&&scoreEl.querySelector('.score-row')?'<h2>Compatibility Scores</h2>'+scoreEl.querySelector('.score-row').outerHTML+(scoreEl.querySelector('.score-bd')?scoreEl.querySelector('.score-bd').outerHTML:''):''}
 <h2>Signal Chain Diagram</h2>
 <div class="diagram-wrap">${diagramEl&&diagramEl.innerHTML?diagramEl.innerHTML:'<p style="color:#94a3b8;font-size:13px;font-style:italic;">Diagram not generated. Click Generate Signal Chain Diagram before printing.</p>'}</div>
 <div class="page-break"></div>

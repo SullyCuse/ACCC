@@ -101,11 +101,52 @@ function takeIssueTags(text) {
 function readVerdicts(text) {
   const score = text.match(/OVERALL SCORE:\s*\[?\s*(\d+(?:\.\d+)?)\s*\/\s*10/i);
   const grade = label => {
-    const m = text.match(new RegExp(label + ":\\s*\\[?\\s*(Good|Acceptable|Poor|N\\/A)", "i"));
+    const m = text.match(new RegExp(label + ":\\s*\\[?\\s*\\**\\s*(Good|Acceptable|Poor|N\\/A)", "i"));
     return m ? m[1].replace(/^n\/a$/i, "N/A").replace(/^\w/, c => c.toUpperCase()) : null;
   };
   const n = score ? parseFloat(score[1]) : null;
   return { score: n != null && n >= 0 && n <= 10 ? n : null, impedance: grade("IMPEDANCE MATCH"), sensitivity: grade("SENSITIVITY MATCH") };
+}
+
+/* ─── Overall score, computed in code ───────────────────────────
+ * Start at 10 and subtract for each grade: impedance and sensitivity
+ * (the model's grades) Acceptable −2, Poor −4; phono resonance (computed
+ * above) Borderline −1, Poor −3. N/A or missing grades cost nothing.
+ * Floor 1. No score when nothing was graded.
+ * Returns the score and one breakdown row per graded check, costliest
+ * first, for the table under the score cards. `look` points at the
+ * recommendation whose {tag} matches the check (issues[i] is the tag of
+ * recommendation i+1), or the Phono chain section for resonance.
+ */
+function computeScore(text, resonance, issues) {
+  const reason = label => {
+    // Text after the grade on its line: "Acceptable — 86 dB on 50 W" or "Acceptable (86 dB on 50 W)".
+    const m = text.match(new RegExp(label + ":[^\\n]*?(?:Good|Acceptable|Poor|N\\/A)([^\\n]*)", "i"));
+    if (!m) return "";
+    const rest = m[1].replace(/\*+/g, "").replace(/^[\s\]]+/, "");
+    return (rest.startsWith("(") ? rest.replace(/^\(/, "").replace(/\)\s*$/, "") : rest.replace(/^[—–:,-]+/, "")).trim();
+  };
+  const rec = tags => {
+    const i = issues.findIndex(t => tags.includes(t));
+    return i < 0 ? null : { section: "Issues & recommendations", n: i + 1 };
+  };
+  const v = readVerdicts(text);
+  const rows = [];
+  const cost = { Good: 0, Acceptable: 2, Poor: 4 };
+  if (v.impedance && v.impedance !== "N/A")
+    rows.push({ check: "Impedance match", grade: v.impedance, reason: reason("IMPEDANCE MATCH"), points: -cost[v.impedance], tags: ["impedance"] });
+  if (v.sensitivity && v.sensitivity !== "N/A")
+    rows.push({ check: "Sensitivity match", grade: v.sensitivity, reason: reason("SENSITIVITY MATCH"), points: -cost[v.sensitivity], tags: ["gain", "power"] });
+  if (resonance && resonance.ok) {
+    const g = resonance.grade.split(" ")[0];
+    rows.push({ check: "Phono resonance", grade: g, reason: `${resonance.hz.toFixed(1)} Hz (target 8–12 Hz)`,
+      points: g === "Poor" ? -3 : g === "Borderline" ? -1 : 0, look: { section: "Phono chain" } });
+  }
+  if (!rows.length) return { score: null, breakdown: [] };
+  const breakdown = rows
+    .map(({ tags, ...r }) => ({ ...r, look: r.points ? (r.look || rec(tags) || { section: "Issues & recommendations" }) : null }))
+    .sort((a, b) => a.points - b.points);
+  return { score: Math.max(1, 10 + rows.reduce((sum, r) => sum + r.points, 0)), breakdown };
 }
 
 exports.handler = async (event) => {
@@ -135,11 +176,10 @@ Connections: ${connectionList}
 
 Work out every number before writing; the summary must use exactly the same values as the sections below it. When comparing figures, lower THD, IMD and noise are better and higher SNR is better. Check which way each figure points before calling a setting better, and if a setting you recommend is worse on a figure, say so as a trade-off.${hasPhono ? ` The phono resonance has already been calculated: copy the Resonance line below exactly and use only that figure and grade wherever resonance is mentioned.` : ""}
 
-Output EXACTLY:
+Output EXACTLY (do not give an overall score; it is calculated separately):
 
-OVERALL SCORE: [X/10]
-IMPEDANCE MATCH: [Good/Acceptable/Poor or N/A]
-SENSITIVITY MATCH: [Good/Acceptable/Poor or N/A]
+IMPEDANCE MATCH: [Good/Acceptable/Poor or N/A] — [reason in under 12 words, with the key figures]
+SENSITIVITY MATCH: [Good/Acceptable/Poor or N/A] — [reason in under 12 words, with the key figures]
 
 COMPATIBILITY SUMMARY
 [2 sentences: verdict with key numbers]${hasPhono ? `
@@ -189,11 +229,15 @@ Keep each recommendation to 1–2 sentences with the exact setting and key figur
     const rawText = (parsed.content || []).filter(b => b.type === "text").map(b => b.text).join("");
     // truncated: thinking + text hit max_tokens, so the page can say the section was cut off
     const truncated = parsed.stop_reason === "max_tokens";
-    const { text, issues } = takeIssueTags(rawText);
+    const tagged = takeIssueTags(rawText.replace(/^.*OVERALL SCORE:.*\n?/im, ""));
+    const issues = tagged.issues;
+    const { score, breakdown } = computeScore(tagged.text, resonance, issues);
+    // The page reads the score from this line, as it did when the model wrote it.
+    const text = (score != null ? `OVERALL SCORE: ${score}/10\n` : "") + tagged.text;
     // Only the first summary of an analysis carries `run` (re-analyze runs don't), so one row per analysis.
     if (run) await logResult({ run, visit, truncated, issues, resonance: resonance && resonance.ok ? resonance.grade.split(" ")[0] : null,
       resonanceHz: resonance && resonance.ok ? Math.round(resonance.hz * 10) / 10 : null, ...readVerdicts(text) });
-    return { statusCode: 200, headers, body: JSON.stringify({ text, truncated }) };
+    return { statusCode: 200, headers, body: JSON.stringify({ text, truncated, breakdown }) };
   } catch (e) {
     return { statusCode: 500, headers, body: JSON.stringify({ error: e.message }) };
   }
