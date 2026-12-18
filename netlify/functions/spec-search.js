@@ -2,6 +2,7 @@ const https = require("https");
 const { URL } = require("url");
 const { logEvent } = require("./_lib/log-event");
 const { brandOf } = require("./_lib/brands");
+const { nameFilter } = require("./_lib/name-filter");
 
 // Specs database page (/specs). No AI. Four GET forms:
 //   ?q=<text>[&category=<cat>]  search component_specs by name (every word must
@@ -95,8 +96,9 @@ exports.handler = async (event) => {
     // Same word rules as component-lookup: strip PostgREST syntax, Trio = Kenwood, B&W = Bowers & Wilkins, ARC = Audio Research.
     const words = String(q || "").replace(/^\s*(?:b\s*&\s*w|b\s+and\s+w|bw|bowers\s*(?:&|and)?\s*wilkins)(?=[\s-]|$)/i, "Bowers Wilkins").replace(/^\s*arc(?=[\s-]|$)/i, "Audio Research").replace(/[*,()%\\"]/g, " ").trim().split(/\s+/).filter(Boolean).slice(0, 5)
       .map(w => /^trio$/i.test(w) ? "Kenwood" : w);
-    if (!words.length || words.join("").length < 2) return reply(200, { results: [] }, "public, max-age=300");
-    const filter = `and=(${words.map(w => `name.ilike.*${encodeURIComponent(w)}*`).join(",")})`;
+    const filters = words.map(nameFilter).filter(Boolean);
+    if (!filters.length || words.join("").length < 2) return reply(200, { results: [] }, "public, max-age=300");
+    const filter = `and=(${filters.join(",")})`;
     const cat = CATEGORIES.includes(category) ? `&category=eq.${category}` : "";
     const rows = await fetchRows(`/rest/v1/component_specs?select=name,category&${filter}${cat}&order=name&limit=31`, 4000);
     return reply(200, { results: rows.slice(0, 30), more: rows.length > 30 }, "public, max-age=300");
