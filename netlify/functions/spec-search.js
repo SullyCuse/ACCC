@@ -2,7 +2,7 @@ const https = require("https");
 const { URL } = require("url");
 const { logEvent } = require("./_lib/log-event");
 const { brandOf } = require("./_lib/brands");
-const { nameFilter } = require("./_lib/name-filter");
+const { nameFilter, joinMarks } = require("./_lib/name-filter");
 
 // Specs database page (/specs). No AI. Four GET forms:
 //   ?q=<text>[&category=<cat>]  search component_specs by name (every word must
@@ -94,7 +94,7 @@ exports.handler = async (event) => {
     }
 
     // Same word rules as component-lookup: strip PostgREST syntax, Trio = Kenwood, B&W = Bowers & Wilkins, ARC = Audio Research.
-    const words = String(q || "").replace(/^\s*(?:b\s*&\s*w|b\s+and\s+w|bw|bowers\s*(?:&|and)?\s*wilkins)(?=[\s-]|$)/i, "Bowers Wilkins").replace(/^\s*arc(?=[\s-]|$)/i, "Audio Research").replace(/[*,()%\\"]/g, " ").trim().split(/\s+/).filter(Boolean).slice(0, 5)
+    const words = joinMarks(String(q || "")).replace(/^\s*(?:b\s*&\s*w|b\s+and\s+w|bw|bowers\s*(?:&|and)?\s*wilkins)(?=[\s-]|$)/i, "Bowers Wilkins").replace(/^\s*arc(?=[\s-]|$)/i, "Audio Research").replace(/[*,()%\\"]/g, " ").trim().split(/\s+/).filter(Boolean).slice(0, 5)
       .map(w => /^trio$/i.test(w) ? "Kenwood" : w);
     const filters = words.map(nameFilter).filter(Boolean);
     if (!filters.length || words.join("").length < 2) return reply(200, { results: [] }, "public, max-age=300");
