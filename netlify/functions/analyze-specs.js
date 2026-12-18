@@ -58,7 +58,11 @@ function findCorrection(name, corrections) {
   // JDS Labs: "O2" is the Objective2, and "Element 3" the Element III.
   name = name.replace(/^(\s*jds\s*labs\s+)o2(?![a-z0-9])/i, '$1Objective2').replace(/^(\s*jds\s*labs\s+(?:the\s+)?element\s*)([234])(?![a-z0-9])/i, (m, p, d) => p + ['II', 'III', 'IV'][d - 2]);
   // Mark suffixes: Roman numerals read as digits, so "MKIII", "Mk III" and "MKⅢ" all match "MK3".
-  const mk = s => s.replace(/(?<![a-z])(mk)[\s.\-]*(iv|iii|ii|i|[ⅰ-ⅳⅠ-Ⅳ])(?![a-z])/gi, (m, p, r) => p + ({ i: 1, ii: 2, iii: 3, iv: 4, 'ⅰ': 1, 'ⅱ': 2, 'ⅲ': 3, 'ⅳ': 4, 'Ⅰ': 1, 'Ⅱ': 2, 'Ⅲ': 3, 'Ⅳ': 4 })[/[a-z]/i.test(r) ? r.toLowerCase() : r]);
+  // Applied before roman(), which would otherwise read the "II" of "Mk II" as a second mark.
+  // "Mark" is the long form, and a digit can follow too, so "Mark II", "Mk 2" and
+  // "Mk.II" all read "mk2". The numeral must end there (Mk1 is not Mk10).
+  const mk = s => s.replace(/(?<![a-z])(?:mk|mark)[\s.\-]*(viii|vii|vi|v|iv|iii|ii|i|[ⅰ-ⅷⅠ-Ⅷ]|[1-9])(?![a-z0-9])/gi,
+    (m, r) => 'mk' + (/\d/.test(r) ? r : /[ⅰ-ⅷ]/.test(r = r.toLowerCase()) ? r.charCodeAt(0) - 0x216f : ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii'].indexOf(r) + 1));
   // Number signs before a model number read alike, so "No. 3", "No 3", "#3", "Nº3"
   // and "№3" match "N°3" (Focal) and "N°3" matches "No. 3" (Sumiko). "No" counts
   // only with a dot or a space, so model codes like "TX-NR1008" are untouched.
@@ -69,8 +73,8 @@ function findCorrection(name, corrections) {
   // A standalone "II"/"III"/"IV" after a model reads as a mark ("VT100 II" =
   // "VT100 Mk II"); "PowerPlant" and "Power Plant" are the same words.
   const roman = s => s.replace(/(?<=[a-z0-9][\s\-]+|\d[a-z]?)(iv|iii|ii)(?![a-z0-9])/gi, r => 'mk' + ({ ii: 2, iii: 3, iv: 4 })[r.toLowerCase()]).replace(/powerplant/gi, 'power plant');
-  const normalize = s => mk(num(greek(roman(s)))).toLowerCase().replace(/[^a-z0-9]/g, '');
-  const tokenize = s => mk(num(greek(roman(s)))).toLowerCase().split(/[\s\-_.]+/).map(t => t.replace(/[^a-z0-9]/g,'')).filter(Boolean);
+  const normalize = s => roman(mk(num(greek(s)))).toLowerCase().replace(/[^a-z0-9]/g, '');
+  const tokenize = s => roman(mk(num(greek(s)))).toLowerCase().split(/[\s\-_.]+/).map(t => t.replace(/[^a-z0-9]/g,'')).filter(Boolean);
   const digits = s => (s.match(/[0-9]/g) || []).join('');
   const n = normalize(name);
   const nd = digits(n);
