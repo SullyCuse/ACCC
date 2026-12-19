@@ -24638,7 +24638,7 @@
   },
   "Grado DJ200i": {
    "type": "MM",
-   "outputMv": 5,
+   "outputMv": 4,
    "internalOhms": 475,
    "loadOhms": 47000
   },
