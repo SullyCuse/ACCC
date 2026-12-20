@@ -23,6 +23,7 @@ const CATEGORY_LABELS = {
   "phono-stage": "Phono stages", streamer: "Streamers", cdplayer: "CD players", "cd-player": "CD players",
   cassettedeck: "Cassette decks", "cassette-deck": "Cassette decks", recorder: "Recorders",
   cables: "Cables", headphones: "Headphones", headphone: "Headphones", subwoofer: "Subwoofers",
+  poweramp: "Power amplifiers", avr: "AV receivers", headamp: "Headphone amps", tv: "TVs", computer: "Computers / tablets",
   equalizer: "Equalizers", power: "Power", network: "Network", tuner: "Tuners", clock: "Clocks", other: "Other"
 };
 const PAIR_LABELS = {

@@ -7,7 +7,7 @@ const { URL } = require("url");
 
 const headers = { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" };
 
-const TYPES = ["amp", "preamp", "speakers", "dac", "turntable", "tonearm", "cartridge", "phonopre", "streamer", "cdplayer", "cassettedeck", "recorder", "cables", "headphones", "other"];
+const TYPES = ["amp", "poweramp", "avr", "preamp", "headamp", "speakers", "subwoofer", "dac", "turntable", "tonearm", "cartridge", "phonopre", "streamer", "cdplayer", "tuner", "cassettedeck", "recorder", "tv", "computer", "cables", "headphones", "other"];
 const CONN_TYPES = require("./_lib/conn-types");
 const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
 

@@ -11,7 +11,7 @@ const https = require("https");
 const headers = { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" };
 
 // Keep in sync with the #comp-type select (and TYPES in share-system.js).
-const TYPES = ["amp", "preamp", "speakers", "dac", "turntable", "tonearm", "cartridge", "phonopre", "streamer", "cdplayer", "cassettedeck", "recorder", "cables", "headphones", "other"];
+const TYPES = ["amp", "poweramp", "avr", "preamp", "headamp", "speakers", "subwoofer", "dac", "turntable", "tonearm", "cartridge", "phonopre", "streamer", "cdplayer", "tuner", "cassettedeck", "recorder", "tv", "computer", "cables", "headphones", "other"];
 const CONN_TYPES = require("./_lib/conn-types");
 const { logEvent } = require("./_lib/log-event");
 const MEDIA = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
@@ -40,7 +40,7 @@ const PROMPT = `The attached file should show a hi-fi or home-theater system: a 
 Components:
 - One entry per piece of equipment shown, in the order they appear (left to right, top to bottom). Do not add equipment that is not shown.
 - name: manufacturer and model as written, joined into one name (e.g. a box labeled "Arcam" over "AVR11" is "Arcam AVR11"). Leave out category labels such as "DAC" or "Streamer". When the line where the brand usually goes is a description instead (e.g. "Studio Interface" over "RME Fireface+"), use only the real manufacturer and model ("RME Fireface+"). Fix obvious spacing only; never guess a different model.
-- type, the closest of: amp (integrated, power and stereo amplifiers, AV receivers), preamp, speakers (including subwoofers, centers and surrounds), dac, turntable, tonearm, cartridge, phonopre, streamer (streamers, network players, game consoles, media players, other digital sources), cdplayer, cassettedeck, recorder, cables, headphones, other (TVs, computers, audio interfaces, extenders, switches, anything else).
+- type, the closest of: amp (integrated and stereo amplifiers with a volume control), poweramp (power amplifiers and monoblocks, no volume control), avr (AV and stereo receivers), preamp, headamp (headphone amplifiers), speakers (including centers and surrounds), subwoofer, dac, turntable, tonearm, cartridge, phonopre, streamer (streamers, network players, game consoles, media players, other digital sources), cdplayer, tuner (FM/AM/DAB tuners), cassettedeck, recorder, tv (TVs and projectors), computer (computers, laptops, tablets, phones), cables, headphones, other (audio interfaces, extenders, switches, anything else).
 
 Connections:
 - One per cable, from the component sending the signal to the one receiving it (follow arrowheads; without arrows, sources feed amplifiers and amplifiers feed speakers). from and to are 0-based positions in your components list.

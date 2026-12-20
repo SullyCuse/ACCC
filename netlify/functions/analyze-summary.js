@@ -155,7 +155,7 @@ exports.handler = async (event) => {
   try {
     const { components, connections, specsText, run, visit } = JSON.parse(event.body);
     const typeLabels = {
-      amp:"Amplifier",preamp:"Preamplifier",speakers:"Speakers",dac:"DAC",
+      amp:"Integrated Amplifier",poweramp:"Power Amplifier",avr:"AV Receiver",headamp:"Headphone Amplifier",subwoofer:"Subwoofer",tuner:"Tuner",tv:"TV",computer:"Computer / Tablet / Phone",preamp:"Preamplifier",speakers:"Speakers",dac:"DAC",
       turntable:"Turntable",tonearm:"Tonearm",cartridge:"Cartridge",
       phonopre:"Phono Preamp",streamer:"Streamer",cdplayer:"CD Player",cassettedeck:"Cassette Deck",recorder:"Recorder",
       cables:"Cables",headphones:"Headphones",other:"Other"
@@ -165,6 +165,7 @@ exports.handler = async (event) => {
       ? connections.map(c=>`- ${c.fromName} → ${c.toName} via ${c.type}`).join("\n")
       : "Not specified";
     const hasPhono = components.some(c=>["cartridge","phonopre","turntable","tonearm"].includes(c.type));
+    const hasPowerAmp = components.some(c=>c.type==="poweramp");
     const resonance = hasPhono ? computeResonance(specsText) : null;
 
     const prompt = `Hi-fi compatibility expert. Use ONLY the exact specs below — never substitute values.
@@ -174,7 +175,7 @@ ${specsText || componentList}
 
 Connections: ${connectionList}
 
-Work out every number before writing; the summary must use exactly the same values as the sections below it. When comparing figures, lower THD, IMD and noise are better and higher SNR is better. Check which way each figure points before calling a setting better, and if a setting you recommend is worse on a figure, say so as a trade-off.${hasPhono ? ` The phono resonance has already been calculated: copy the Resonance line below exactly and use only that figure and grade wherever resonance is mentioned.` : ""}
+Work out every number before writing; the summary must use exactly the same values as the sections below it. When comparing figures, lower THD, IMD and noise are better and higher SNR is better. Check which way each figure points before calling a setting better, and if a setting you recommend is worse on a figure, say so as a trade-off.${hasPhono ? ` The phono resonance has already been calculated: copy the Resonance line below exactly and use only that figure and grade wherever resonance is mentioned.` : ""}${hasPowerAmp ? ` A Power Amplifier has no volume control. Follow the connections into it: if nothing before it sets the level (a preamplifier, an integrated amp or AV receiver pre-out, or a DAC or streamer with a variable output), say so as an issue with the {gain} tag.` : ""}
 
 Output EXACTLY (do not give an overall score; it is calculated separately):
 

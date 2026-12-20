@@ -11,7 +11,7 @@ exports.handler = async (event) => {
   try {
     const { components, connections, specsText } = JSON.parse(event.body);
     const typeLabels = {
-      amp:"Amplifier",preamp:"Preamplifier",speakers:"Speakers",dac:"DAC",
+      amp:"Integrated Amplifier",poweramp:"Power Amplifier",avr:"AV Receiver",headamp:"Headphone Amplifier",subwoofer:"Subwoofer",tuner:"Tuner",tv:"TV",computer:"Computer / Tablet / Phone",preamp:"Preamplifier",speakers:"Speakers",dac:"DAC",
       turntable:"Turntable",tonearm:"Tonearm",cartridge:"Cartridge",
       phonopre:"Phono Preamp",streamer:"Streamer",cdplayer:"CD Player",cassettedeck:"Cassette Deck",recorder:"Recorder",
       cables:"Cables",headphones:"Headphones",other:"Other"
