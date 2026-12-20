@@ -24750,7 +24750,31 @@
    "internalOhms": null,
    "loadOhms": 47000
   },
+  "Nagaoka MP-150": {
+   "type": "MM",
+   "outputMv": 4.5,
+   "internalOhms": null,
+   "loadOhms": 47000
+  },
   "Nagaoka MP-200": {
+   "type": "MM",
+   "outputMv": 4,
+   "internalOhms": null,
+   "loadOhms": 47000
+  },
+  "Nagaoka MP-300": {
+   "type": "MM",
+   "outputMv": 3,
+   "internalOhms": null,
+   "loadOhms": 47000
+  },
+  "Nagaoka MP-500": {
+   "type": "MM",
+   "outputMv": 3,
+   "internalOhms": null,
+   "loadOhms": 47000
+  },
+  "Nagaoka MP-700": {
    "type": "MM",
    "outputMv": 4,
    "internalOhms": null,
