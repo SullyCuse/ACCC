@@ -473,7 +473,7 @@ select {
 /* "Include in analysis" tick on each component and connection */
 .inc-toggle { flex-shrink: 0; width: 16px; height: 16px; margin: 0; accent-color: var(--blue); cursor: pointer; }
 .inc-toggle:disabled { cursor: not-allowed; }
-.comp-entry.is-off > span, .conn-entry.is-off > span { opacity: .45; }
+.comp-entry.is-off > span, .conn-entry.is-off > span, .conn-entry.is-off .conn-type-badge { opacity: .45; }
 .inc-hint { font-size: 12px; color: var(--text-3); line-height: 1.55; margin: -6px 0 16px; }
 
 /* ── CONNECTIONS ── */
@@ -489,8 +489,10 @@ select {
 .conn-type-badge {
   font-size: 10px; font-weight: 700; letter-spacing:.05em;
   text-transform: uppercase; padding: 2px 8px; border-radius: 6px;
-  background: #eff6ff; color: var(--blue); margin-left: auto;
+  background: #eff6ff; color: var(--blue);
 }
+/* Cable label and remove button wrap together, pushed to the right */
+.conn-end { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 
 /* ── EMPTY ── */
 .empty {
@@ -1857,7 +1859,7 @@ function renderComponents(){
 function renderConnections(){
   const el=document.getElementById('conn-list');if(!el)return;
   if(connections.length===0){el.innerHTML='<div class="empty">No connections defined yet.</div>';return;}
-  el.innerHTML=`<div class="conn-list">${connections.map(c=>{const endOff=connOff(c)&&!c.off;return `<div class="conn-entry fadein${connOff(c)?' is-off':''}"><input type="checkbox" class="inc-toggle"${c.off?'':' checked'}${endOff?' disabled':''} onchange="toggleIncluded('conn',${c.id})" title="${endOff?'Left out because one of its components is unticked':'Include in analysis'}" aria-label="Include this connection in the analysis"><span class="conn-from">${esc(c.fromName)}</span><span class="conn-arr">→</span><span class="conn-to">${esc(c.toName)}</span><span class="conn-type-badge">${esc(c.type)}</span><button class="btn-remove" onclick="removeConnection(${c.id})" title="Remove">✕</button></div>`;}).join('')}</div>`;
+  el.innerHTML=`<div class="conn-list">${connections.map(c=>{const endOff=connOff(c)&&!c.off;return `<div class="conn-entry fadein${connOff(c)?' is-off':''}"><input type="checkbox" class="inc-toggle"${c.off?'':' checked'}${endOff?' disabled':''} onchange="toggleIncluded('conn',${c.id})" title="${endOff?'Left out because one of its components is unticked':'Include in analysis'}" aria-label="Include this connection in the analysis"><span class="conn-from">${esc(c.fromName)}</span><span class="conn-arr">→</span><span class="conn-to">${esc(c.toName)}</span><div class="conn-end"><span class="conn-type-badge">${esc(c.type)}</span><button class="btn-remove" onclick="removeConnection(${c.id})" title="Remove">✕</button></div></div>`;}).join('')}</div>`;
 }
 function updateConnDropdowns(){
   const fS=document.getElementById('conn-from'),tS=document.getElementById('conn-to');if(!fS||!tS)return;
