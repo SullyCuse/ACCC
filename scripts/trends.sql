@@ -65,7 +65,7 @@ pairs as (
     select kind, a, b, count(distinct visit) n from (
       select 'amp-speakers' kind, x.db_name a, y.db_name b, x.visit
         from comp x join comp y on x.id = y.id
-       where x.category = 'amp' and y.category = 'speakers' and x.db_name is not null and y.db_name is not null
+       where x.category in ('amp', 'poweramp', 'avr') and y.category = 'speakers' and x.db_name is not null and y.db_name is not null
       union all
       select 'cartridge-turntable', x.db_name, y.db_name, x.visit
         from comp x join comp y on x.id = y.id

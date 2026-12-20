@@ -447,6 +447,13 @@ select {
 }
 
 .badge-amp       { background:#eff6ff; color:#1d4ed8; }
+.badge-poweramp  { background:#eef2ff; color:#4338ca; }
+.badge-avr       { background:#f0fdfa; color:#115e59; }
+.badge-headamp   { background:#faf5ff; color:#7e22ce; }
+.badge-subwoofer { background:#ecfdf5; color:#065f46; }
+.badge-tuner     { background:#fff7ed; color:#c2410c; }
+.badge-tv        { background:#f1f5f9; color:#1e293b; }
+.badge-computer  { background:#f0f9ff; color:#075985; }
 .badge-preamp    { background:#f5f3ff; color:#6d28d9; }
 .badge-speakers  { background:#f0fdf4; color:#166534; }
 .badge-dac       { background:#fffbeb; color:#92400e; }
@@ -797,9 +804,13 @@ select {
               <label id="comp-type-label">Component Type</label>
               <div class="type-pills" id="type-pills" role="radiogroup" aria-labelledby="comp-type-label"></div>
               <select id="comp-type" onchange="updateHint()" hidden>
-                <option value="amp">Amplifier / Integrated Amp</option>
+                <option value="amp">Integrated Amplifier</option>
+                <option value="poweramp">Power Amplifier</option>
+                <option value="avr">AV Receiver</option>
                 <option value="preamp">Preamplifier</option>
+                <option value="headamp">Headphone Amplifier</option>
                 <option value="speakers">Speakers</option>
+                <option value="subwoofer">Subwoofer</option>
                 <option value="dac">DAC</option>
                 <option value="turntable">Turntable</option>
                 <option value="tonearm">Tonearm</option>
@@ -807,8 +818,11 @@ select {
                 <option value="phonopre">Phono Preamplifier</option>
                 <option value="streamer">Streamer / Source</option>
                 <option value="cdplayer">CD Player</option>
+                <option value="tuner">Tuner</option>
                 <option value="cassettedeck">Cassette Deck</option>
                 <option value="recorder">Recorder</option>
+                <option value="tv">TV</option>
+                <option value="computer">Computer / Tablet / Phone</option>
                 <option value="cables">Cables / Interconnects</option>
                 <option value="headphones">Headphones</option>
                 <option value="other">Other</option>
@@ -1466,8 +1480,8 @@ const connections=[];
 const VISIT_ID=(function(){try{var a=new Uint8Array(8);crypto.getRandomValues(a);return Array.from(a,function(b){return(b<16?'0':'')+b.toString(16)}).join('')}catch(e){return null}})();
 // One random id per analysis run, so its logged verdicts (analysis_results) join to its components (analysis_events).
 function newRunId(){try{var a=new Uint8Array(8);crypto.getRandomValues(a);return Array.from(a,function(b){return(b<16?'0':'')+b.toString(16)}).join('')}catch(e){return null}}
-const typeLabels={amp:'Amplifier',preamp:'Preamplifier',speakers:'Speakers',dac:'DAC',turntable:'Turntable',tonearm:'Tonearm',cartridge:'Cartridge',phonopre:'Phono Preamp',streamer:'Streamer',cdplayer:'CD Player',cassettedeck:'Cassette Deck',recorder:'Recorder',cables:'Cables',headphones:'Headphones',other:'Other'};
-const specHints={amp:'Key specs: power output (W/ch), impedance range (Ω), input sensitivity (mV)',preamp:'Key specs: gain (dB), output impedance (Ω), input sensitivity (mV)',speakers:'Key specs: impedance (Ω), sensitivity (dB/W/m), power handling (W)',dac:'Key specs: output voltage (Vrms), output impedance (Ω), supported inputs',turntable:'Key specs: drive type, tonearm effective mass (g), speeds (RPM)',tonearm:'Key specs: effective mass (g), effective length (mm), offset angle, brand and model',cartridge:'Key specs: type (MM/MC), output voltage (mV), compliance (µm/mN), tracking force (g)',phonopre:'Key specs: gain (dB), input impedance (Ω/kΩ), MM/MC support, output voltage',streamer:'Key specs: digital outputs (AES/USB/COAX), supported formats and sample rates',cdplayer:'Key specs: digital outputs (COAX/optical/AES), analog output voltage (Vrms), output impedance (Ω), DAC type',cassettedeck:'Key specs: heads, noise reduction (Dolby/dbx), frequency response by tape type, wow & flutter (%), S/N ratio (dB), line output level',recorder:'Reel-to-reel, DAT, MiniDisc or 8-track. Key specs: format, frequency response, wow & flutter (%), S/N ratio (dB), analog/digital inputs and outputs',cables:'Key specs: type (RCA/XLR/speaker), length, shielding',headphones:'Key specs: impedance (Ω), sensitivity (dB/mW), driver type, connection (3.5mm/4.4mm/XLR)',other:'Describe the component and its relevant electrical or mechanical specs'};
+const typeLabels={amp:'Integrated Amp',poweramp:'Power Amp',avr:'AV Receiver',headamp:'Headphone Amp',subwoofer:'Subwoofer',tuner:'Tuner',tv:'TV',computer:'Computer / Tablet',preamp:'Preamplifier',speakers:'Speakers',dac:'DAC',turntable:'Turntable',tonearm:'Tonearm',cartridge:'Cartridge',phonopre:'Phono Preamp',streamer:'Streamer',cdplayer:'CD Player',cassettedeck:'Cassette Deck',recorder:'Recorder',cables:'Cables',headphones:'Headphones',other:'Other'};
+const specHints={amp:'Key specs: power output (W/ch), impedance range (Ω), input sensitivity (mV)',poweramp:'No volume control: something before it must set the level. Key specs: power output (W/ch into 8/4 Ω), input sensitivity (V), input impedance (kΩ), gain (dB)',avr:'Key specs: channels, power output (W/ch, 2 channels driven), impedance range (Ω), HDMI/eARC, pre-outs',headamp:'Key specs: power output (mW into 32/300 Ω), output impedance (Ω), gain (dB), outputs (6.35mm/4.4mm/XLR)',subwoofer:'Key specs: amplifier power (W), driver size, low-frequency extension (Hz), inputs (LFE/RCA/speaker level)',tuner:'FM/AM or DAB tuner. Key specs: FM sensitivity (dBf/µV), S/N ratio (dB), stereo separation (dB), output level (mV)',tv:'Key specs: audio outputs (HDMI eARC/ARC, optical, headphone/line out), fixed or variable output',computer:'Laptop, desktop, tablet or phone. Key specs: audio output (USB, headphone jack, Bluetooth codecs), playback software',preamp:'Key specs: gain (dB), output impedance (Ω), input sensitivity (mV)',speakers:'Key specs: impedance (Ω), sensitivity (dB/W/m), power handling (W)',dac:'Key specs: output voltage (Vrms), output impedance (Ω), supported inputs',turntable:'Key specs: drive type, tonearm effective mass (g), speeds (RPM)',tonearm:'Key specs: effective mass (g), effective length (mm), offset angle, brand and model',cartridge:'Key specs: type (MM/MC), output voltage (mV), compliance (µm/mN), tracking force (g)',phonopre:'Key specs: gain (dB), input impedance (Ω/kΩ), MM/MC support, output voltage',streamer:'Key specs: digital outputs (AES/USB/COAX), supported formats and sample rates',cdplayer:'Key specs: digital outputs (COAX/optical/AES), analog output voltage (Vrms), output impedance (Ω), DAC type',cassettedeck:'Key specs: heads, noise reduction (Dolby/dbx), frequency response by tape type, wow & flutter (%), S/N ratio (dB), line output level',recorder:'Reel-to-reel, DAT, MiniDisc or 8-track. Key specs: format, frequency response, wow & flutter (%), S/N ratio (dB), analog/digital inputs and outputs',cables:'Key specs: type (RCA/XLR/speaker), length, shielding',headphones:'Key specs: impedance (Ω), sensitivity (dB/mW), driver type, connection (3.5mm/4.4mm/XLR)',other:'Describe the component and its relevant electrical or mechanical specs'};
 
 function esc(s){
   return String(s)
@@ -2068,8 +2082,8 @@ function buildDiagram(){
 
   // No connections yet: show a guessed chain in signal-flow order, unlabeled
   if(!edges.length){
-    const typeFlowOrder={turntable:0,cdplayer:0,streamer:0,cassettedeck:0,recorder:0,phonopre:1,dac:1,preamp:2,amp:3,speakers:4,headphones:4,cables:99,other:99};
-    const grp=c=>['streamer','dac','cdplayer'].includes(c.type)?0:['turntable','phonopre'].includes(c.type)?1:2;
+    const typeFlowOrder={turntable:0,cdplayer:0,streamer:0,cassettedeck:0,recorder:0,tuner:0,tv:0,computer:0,phonopre:1,dac:1,preamp:2,amp:3,poweramp:3,avr:3,headamp:3,speakers:4,subwoofer:4,headphones:4,cables:99,other:99};
+    const grp=c=>['streamer','dac','cdplayer','tv','computer'].includes(c.type)?0:['turntable','phonopre'].includes(c.type)?1:2;
     const seq=[...nodes].sort((a,b)=>grp(a)-grp(b)||(typeFlowOrder[a.type]??99)-(typeFlowOrder[b.type]??99));
     edges=seq.slice(1).map((c,i)=>({from:seq[i].id,to:c.id,type:null}));
   }
@@ -2168,9 +2182,15 @@ function buildDiagram(){
     headphones:rc=>SH+'<path d="M36 40V30a24 24 0 0148 0v10" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/><rect x="28" y="32" width="14" height="22" rx="6" fill="#1e293b"/><rect x="78" y="32" width="14" height="22" rx="6" fill="#1e293b"/><rect x="31" y="38" width="3" height="10" rx="1.5" fill="'+rc+'"/><rect x="86" y="38" width="3" height="10" rx="1.5" fill="'+rc+'"/>',
     cassettedeck:rc=>SH+'<rect x="8" y="14" width="104" height="34" rx="2.5" fill="#1e293b"/><rect x="16" y="19" width="46" height="24" rx="2" fill="#020617"/><circle cx="29" cy="31" r="5" fill="#475569"/><circle cx="49" cy="31" r="5" fill="#475569"/><circle cx="29" cy="31" r="1.6" fill="#020617"/><circle cx="49" cy="31" r="1.6" fill="#020617"/><rect x="70" y="20" width="34" height="8" rx="1" fill="#020617"/><rect x="73" y="23" width="18" height="2.5" fill="'+rc+'"/>'+[0,1,2,3,4].map(i=>'<rect x="'+(70+i*7)+'" y="35" width="5" height="4" rx=".8" fill="#64748b"/>').join('')+ft(14,98,48),
     recorder:rc=>SH+'<rect x="16" y="26" width="88" height="22" rx="2.5" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>'+[38,82].map(x=>'<circle cx="'+x+'" cy="16" r="13" fill="#334155"/><circle cx="'+x+'" cy="16" r="9" fill="#475569"/><circle cx="'+x+'" cy="16" r="2" fill="#0f172a"/>').join('')+'<rect x="50" y="34" width="20" height="6" rx="1" fill="#0f172a"/><circle cx="26" cy="37" r="2" fill="'+rc+'"/>'+ft(22,90,48),
+    poweramp:rc=>SH+'<rect x="8" y="12" width="104" height="36" rx="2.5" fill="#0f172a"/><rect x="8" y="12" width="104" height="3.5" rx="1" fill="#1e293b"/>'+[18,64].map(x=>'<rect x="'+x+'" y="19" width="38" height="20" rx="1.5" fill="#fef3c7" stroke="#334155" stroke-width="1.2"/><path d="M'+(x+5)+' 33a15 15 0 0128 0" fill="none" stroke="#d6b26e" stroke-width=".8"/><line x1="'+(x+19)+'" y1="37" x2="'+(x+27)+'" y2="25" stroke="'+rc+'" stroke-width="1.3" stroke-linecap="round"/><circle cx="'+(x+19)+'" cy="37" r="1.4" fill="#0f172a"/>').join('')+'<circle cx="60" cy="43.5" r="1.6" fill="'+rc+'"/>'+ft(14,98,48),
+    avr:rc=>SH+'<rect x="6" y="10" width="108" height="38" rx="2.5" fill="#1e293b"/><rect x="6" y="10" width="108" height="3.5" rx="1" fill="#334155"/>'+knob(20,26,7,'#334155','#64748b')+'<rect x="34" y="18" width="52" height="13" rx="1" fill="#020617"/><rect x="38" y="21" width="20" height="3" fill="'+rc+'"/><rect x="38" y="26" width="30" height="2" rx="1" fill="#475569"/><rect x="72" y="21" width="10" height="7" rx="1" fill="none" stroke="'+rc+'" stroke-width="1"/>'+knob(100,28,10,'#334155','#94a3b8')+[0,1,2,3,4,5].map(i=>'<rect x="'+(34+i*9)+'" y="37" width="6" height="3.5" rx="1" fill="#475569"/>').join('')+'<circle cx="20" cy="41" r="1.8" fill="#020617" stroke="#64748b" stroke-width=".8"/>'+ft(12,100,48),
+    headamp:rc=>SH+'<path d="M38 22V16a22 22 0 0144 0v6" fill="none" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round"/><rect x="32" y="18" width="8" height="12" rx="3.5" fill="#64748b"/><rect x="80" y="18" width="8" height="12" rx="3.5" fill="#64748b"/><rect x="28" y="28" width="64" height="20" rx="2.5" fill="#1e293b"/><rect x="28" y="28" width="64" height="2.5" rx="1" fill="#334155"/><circle cx="42" cy="38" r="4" fill="#020617" stroke="#94a3b8" stroke-width="1.4"/><circle cx="54" cy="38" r="1.5" fill="'+rc+'"/>'+knob(76,38,7,'#334155','#94a3b8')+ft(34,78,48),
+    tuner:rc=>SH+'<rect x="8" y="16" width="104" height="32" rx="2.5" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="8" y="16" width="104" height="3.5" rx="1" fill="#f8fafc"/><rect x="14" y="23" width="70" height="14" rx="1.5" fill="#0f172a"/>'+[0,1,2,3,4,5,6,7,8].map(i=>'<line x1="'+(19+i*7.5)+'" y1="'+(i%2?27:25.5)+'" x2="'+(19+i*7.5)+'" y2="29" stroke="#94a3b8" stroke-width=".8"/>').join('')+'<rect x="18" y="31.5" width="62" height="1.2" fill="#475569"/><rect x="49" y="24" width="1.8" height="11" fill="'+rc+'"/>'+knob(98,32,9,'#cbd5e1','#64748b')+'<circle cx="18" cy="42" r="1.6" fill="'+rc+'"/><rect x="24" y="41" width="18" height="2" rx="1" fill="#94a3b8"/>'+ft(14,98,48),
+    tv:rc=>SH+'<rect x="10" y="2" width="100" height="44" rx="2.5" fill="#0f172a"/><rect x="13" y="5" width="94" height="38" rx="1" fill="#1e293b"/><polygon points="13,5 52,5 26,43 13,43" fill="'+rc+'" opacity=".22"/><circle cx="60" cy="44.5" r=".9" fill="'+rc+'"/><rect x="56" y="46" width="8" height="6" fill="#334155"/><rect x="38" y="52" width="44" height="3" rx="1.5" fill="#475569"/>',
+    computer:rc=>SH+'<rect x="16" y="6" width="64" height="40" rx="2.5" fill="#334155"/><rect x="19" y="9" width="58" height="34" rx="1" fill="#0f172a"/><rect x="23" y="13" width="24" height="3" rx="1" fill="'+rc+'"/><rect x="23" y="19" width="40" height="2" rx="1" fill="#475569"/><rect x="23" y="24" width="32" height="2" rx="1" fill="#475569"/><rect x="23" y="33" width="50" height="5" rx="1" fill="#1e293b"/><rect x="23" y="34.5" width="18" height="2" rx="1" fill="'+rc+'"/><polygon points="8,47 88,47 84,53 12,53" fill="#64748b"/><rect x="40" y="47" width="16" height="1.6" rx=".8" fill="#334155"/><rect x="92" y="20" width="18" height="32" rx="3" fill="#0f172a"/><rect x="94" y="24" width="14" height="23" rx="1" fill="#1e293b"/><circle cx="101" cy="35.5" r="4" fill="none" stroke="'+rc+'" stroke-width="1.2"/><circle cx="101" cy="35.5" r="1.2" fill="'+rc+'"/>',
     other:rc=>SH+'<rect x="24" y="18" width="72" height="30" rx="3" fill="#1e293b"/><rect x="24" y="18" width="72" height="3" rx="1" fill="#334155"/><circle cx="34" cy="33" r="2" fill="'+rc+'"/><rect x="42" y="31.5" width="26" height="3" rx="1.5" fill="#475569"/>'+ft(30,82,48)
   };
-  const art=(c,cx,y,rc)=>{const k=c.type==='speakers'&&/\bsub|subwoofer|\bSB-|\bPB-/i.test(c.name)?'sub':(ARTS[c.type]?c.type:'other');return '<g transform="translate('+(cx-54)+','+(y+10)+') scale(0.9)">'+ARTS[k](rc)+'<\/g>';};
+  const art=(c,cx,y,rc)=>{const k=c.type==='subwoofer'||c.type==='speakers'&&/\bsub|subwoofer|\bSB-|\bPB-/i.test(c.name)?'sub':(ARTS[c.type]?c.type:'other');return '<g transform="translate('+(cx-54)+','+(y+10)+') scale(0.9)">'+ARTS[k](rc)+'<\/g>';};
 
   // Box renderer — accepts optional width; the stripe and icon take the role colour
   const box=(x,y,c,rc,w=BW)=>{
@@ -2201,10 +2221,10 @@ function buildDiagram(){
   const ROLE_LABEL={source:'Source',convert:'Converter',control:'Pre / control',power:'Amplifier',output:'Output'};
   const roleOf=c=>{
     const t=c.type;
-    if(['turntable','cdplayer','streamer','cassettedeck','recorder'].includes(t))return'source';
+    if(['turntable','cdplayer','streamer','cassettedeck','recorder','tuner','tv','computer'].includes(t))return'source';
     if(['dac','phonopre'].includes(t))return'convert';
-    if(t==='amp')return'power';
-    if(['speakers','headphones'].includes(t))return'output';
+    if(['amp','poweramp','avr','headamp'].includes(t))return'power';
+    if(['speakers','subwoofer','headphones'].includes(t))return'output';
     if(t==='other'&&!edges.some(e=>e.to===c.id))return'source';
     return'control';
   };
@@ -2314,7 +2334,7 @@ updateHint();
 // no AI) for the chosen type. On Enter/Add, a name that matches several models
 // and none exactly ("Totem Bison") opens a "Which one?" list, because the
 // matcher would otherwise pick the shortest name. Same logic as compare.html.
-const SG_CATS={amp:['amplifier'],preamp:['amplifier'],speakers:['speaker','subwoofer'],dac:['dac'],turntable:['turntable'],tonearm:['tonearm'],cartridge:['cartridge'],phonopre:['phono-stage'],streamer:['streamer','tuner','cd-player'],cdplayer:['cd-player'],cassettedeck:['cassette-deck'],recorder:['recorder'],headphones:['headphone'],other:[]};
+const SG_CATS={amp:['amplifier'],poweramp:['amplifier'],avr:['amplifier'],headamp:['amplifier'],subwoofer:['subwoofer'],tuner:['tuner'],preamp:['amplifier'],speakers:['speaker','subwoofer'],dac:['dac'],turntable:['turntable'],tonearm:['tonearm'],cartridge:['cartridge'],phonopre:['phono-stage'],streamer:['streamer','tuner','cd-player'],cdplayer:['cd-player'],cassettedeck:['cassette-deck'],recorder:['recorder'],headphones:['headphone'],other:[]};
 const SG_MAX=8;
 const _sgCache=new Map();
 // A number sign before a model number: N°3, Nº3, №3, No. 3, No 3, #3 (not the

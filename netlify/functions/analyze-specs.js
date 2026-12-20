@@ -226,13 +226,20 @@ exports.handler = async (event) => {
       return { statusCode: 400, headers, body: JSON.stringify({ error: "Bad system" }) };
     }
     const typeLabels = {
-      amp:"Amplifier", preamp:"Preamplifier", speakers:"Speakers", dac:"DAC",
+      amp:"Integrated Amplifier", poweramp:"Power Amplifier", avr:"AV Receiver", headamp:"Headphone Amplifier", subwoofer:"Subwoofer", tuner:"Tuner", tv:"TV", computer:"Computer / Tablet / Phone", preamp:"Preamplifier", speakers:"Speakers", dac:"DAC",
       turntable:"Turntable", tonearm:"Tonearm", cartridge:"Cartridge",
       phonopre:"Phono Preamp", streamer:"Streamer", cdplayer:"CD Player", cassettedeck:"Cassette Deck", recorder:"Recorder",
       cables:"Cables", headphones:"Headphones", other:"Other"
     };
     const specFields = {
       amp:       "power output (W/ch), input impedance (Ω), input sensitivity (mV)",
+      poweramp:  "power output (W/ch into 8 Ω and 4 Ω), input sensitivity (V), input impedance (kΩ), gain (dB)",
+      avr:       "channels, power output (W/ch, 2 channels driven, 8 Ω), minimum speaker impedance (Ω), HDMI/eARC inputs, pre-outs",
+      headamp:   "power output (mW into 32 Ω and 300 Ω), output impedance (Ω), gain (dB), input impedance (kΩ)",
+      subwoofer: "amplifier power (W), driver size, frequency response (Hz), inputs (LFE/RCA/speaker level), input impedance",
+      tuner:     "bands, FM usable sensitivity, S/N ratio (dB), stereo separation (dB), output level (mV)",
+      tv:        "audio outputs (HDMI eARC/ARC, optical, line/headphone out), fixed or variable output level",
+      computer:  "audio outputs (USB, headphone jack, Bluetooth codecs)",
       preamp:    "gain (dB), input impedance (kΩ), output impedance (Ω)",
       speakers:  "nominal impedance (Ω), minimum impedance (Ω), sensitivity (dB/W/m), power handling (W)",
       dac:       "output voltage (Vrms), output impedance (Ω), THD+N",
