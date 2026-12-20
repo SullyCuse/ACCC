@@ -58,13 +58,18 @@ exports.handler = async (event) => {
   // those whose specs actually parse for this kind.
   const cats = `or=(category.in.(${CATEGORIES[kind].join(",")}),category.is.null)`;
 
+  // The amp+speakers check needs rated power. Preamps, headphone amps and amps
+  // whose specs give no power figure share the "amplifier" category; hide them
+  // there (fetch extra rows so up to 8 remain) and say how many were hidden.
+  const needsPower = kind === "amp";
   try {
-    const rows = await fetchRows(`/rest/v1/component_specs?select=name,category,specs&${cats}&${filter}&order=name&limit=8`, 4000);
-    const results = rows
+    const rows = await fetchRows(`/rest/v1/component_specs?select=name,category,specs&${cats}&${filter}&order=name&limit=${needsPower ? 30 : 8}`, 4000);
+    const all = rows
       .map(r => ({ name: r.name, category: r.category, values: parse(r.specs) }))
-      .filter(r => r.category || r.values)
-      .map(({ name, values }) => ({ name, values }));
-    return { statusCode: 200, headers, body: JSON.stringify({ results }) };
+      .filter(r => r.category || r.values);
+    const kept = needsPower ? all.filter(r => r.values && (r.values.power8 != null || r.values.power4 != null)) : all;
+    const results = kept.slice(0, 8).map(({ name, values }) => ({ name, values }));
+    return { statusCode: 200, headers, body: JSON.stringify({ results, hidden: all.length - kept.length }) };
   } catch (e) {
     return { statusCode: 500, headers: { ...headers, "Cache-Control": "no-store" }, body: JSON.stringify({ error: e.message }) };
   }
