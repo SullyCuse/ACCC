@@ -1698,6 +1698,7 @@ function rememberSystem(){
   updateRememberUI('saved');
 }
 function forgetSystem(){
+  if(!confirm("Forget your saved system? This deletes it from this browser and can't be undone."))return;
   try{localStorage.removeItem(SAVED_KEY);}catch(e){}
   document.getElementById('saved-bar').style.display='none';
   updateRememberUI();
@@ -1719,8 +1720,8 @@ function renderSavedBar(d,changes){
   const bar=document.getElementById('saved-bar');
   if(!d){bar.style.display='none';return;}
   const n=d.components.length,when=savedDate(d);
-  const actions=`<a href="#" onclick="loadSavedSystem();return false;">Load it<\/a> &middot; <a href="#" onclick="forgetSystem();return false;">Forget<\/a>`;
-  let msg=`Welcome back. Your saved system (${n} component${n===1?'':'s'}${when?', saved '+esc(when):''}): ${actions}`;
+  const actions=`<div style="margin-top:8px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;"><button type="button" class="btn btn-blue btn-sm" onclick="loadSavedSystem()">Load my saved system<\/button><a href="#" onclick="forgetSystem();return false;" style="font-size:12px;color:var(--text-2);">Forget it<\/a><\/div>`;
+  let msg=`Welcome back. Your saved system (${n} component${n===1?'':'s'}${when?', saved '+esc(when):''}) is ready to load.${actions}`;
   if(changes&&(changes.added.length||changes.updated.length)){
     const parts=[];
     if(changes.added.length)parts.push(`${nameList(changes.added)} now ${changes.added.length===1?'has':'have'} verified specs from our database`);
