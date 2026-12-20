@@ -470,6 +470,11 @@ select {
   flex-shrink: 0; border-radius: 6px; transition: all .15s;
 }
 .btn-remove:hover { color: #dc2626; background: #fef2f2; }
+/* "Include in analysis" tick on each component and connection */
+.inc-toggle { flex-shrink: 0; width: 16px; height: 16px; margin: 0; accent-color: var(--blue); cursor: pointer; }
+.inc-toggle:disabled { cursor: not-allowed; }
+.comp-entry.is-off > span, .conn-entry.is-off > span { opacity: .45; }
+.inc-hint { font-size: 12px; color: var(--text-3); line-height: 1.55; margin: -6px 0 16px; }
 
 /* ── CONNECTIONS ── */
 .conn-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
@@ -1502,8 +1507,11 @@ function addConnection(){
   const errEl=document.getElementById('conn-err');errEl.textContent='';
   if(fromId===toId){errEl.textContent='Source and destination must be different.';return;}
   const fromComp=components.find(c=>c.id===fromId),toComp=components.find(c=>c.id===toId);
-  const dupe=connections.find(c=>c.fromId===fromId&&c.toId===toId);
-  if(dupe){dupe.type=type;}else{connections.push({id:Date.now(),fromId,toId,fromName:fromComp.name,toName:toComp.name,type});}
+  // Two components can share several cables of different types (HDMI and optical
+  // from a TV); only the exact same cable twice is refused.
+  const dupe=connections.find(c=>c.fromId===fromId&&c.toId===toId&&c.type===type);
+  if(dupe){errEl.textContent='That connection is already in the list.';return;}
+  connections.push({id:Date.now(),fromId,toId,fromName:fromComp.name,toName:toComp.name,type});
   renderConnections();
   const toSel=document.getElementById('conn-to'),fromSel=document.getElementById('conn-from');
   const lastIdx=Array.from(toSel.options).findIndex(o=>parseInt(o.value)===toId);
@@ -1512,6 +1520,19 @@ function addConnection(){
   toSel.selectedIndex=next;
 }
 function removeConnection(id){const i=connections.findIndex(c=>c.id===id);if(i>-1)connections.splice(i,1);renderConnections();}
+// Alternate setups: an unticked component or connection (off:true) stays in the
+// system, the diagram (faded), shares and saves, but is left out of the analysis.
+// A connection is also left out when either end is.
+function toggleIncluded(kind,id){
+  const it=(kind==='comp'?components:connections).find(x=>x.id===id);if(!it)return;
+  if(it.off)delete it.off;else it.off=true;
+  renderComponents();renderConnections();
+  if(document.getElementById('diagram-panel').style.display==='block')updateDiagram();
+}
+function connOff(c){return !!(c.off||components.some(x=>x.off&&(x.id===c.fromId||x.id===c.toId)));}
+function activeSystem(){
+  return {components:components.filter(c=>!c.off),connections:connections.filter(c=>!connOff(c))};
+}
 function renderAll(){
   renderComponents();
   renderConnections();
@@ -1567,19 +1588,20 @@ async function loadSharedSystem(){
   }
 }
 loadSharedSystem();
-// {components:[{type,name}], connections:[{from,to,type}]} with connection ends as
+// {components:[{type,name,off?}], connections:[{from,to,type,off?}]} with connection ends as
 // component indices: the shape share-system stores and the saved system uses.
 function serializeSystem(){
   const idx=new Map(components.map((c,i)=>[c.id,i]));
-  return {components:components.map(c=>({type:c.type,name:c.name})),connections:connections.map(c=>({from:idx.get(c.fromId),to:idx.get(c.toId),type:c.type}))};
+  const off=c=>c.off?{off:true}:{};
+  return {components:components.map(c=>({type:c.type,name:c.name,...off(c)})),connections:connections.map(c=>({from:idx.get(c.fromId),to:idx.get(c.toId),type:c.type,...off(c)}))};
 }
 function restoreSystem(d){
   components.length=0;connections.length=0;
   const base=Date.now();
-  d.components.forEach((c,i)=>components.push({id:base+i,type:c.type,name:c.name}));
+  d.components.forEach((c,i)=>components.push({id:base+i,type:c.type,name:c.name,...(c.off?{off:true}:{})}));
   d.connections.forEach((c,i)=>{
     const f=components[c.from],t=components[c.to];
-    if(f&&t)connections.push({id:base+1000+i,fromId:f.id,toId:t.id,fromName:f.name,toName:t.name,type:c.type});
+    if(f&&t)connections.push({id:base+1000+i,fromId:f.id,toId:t.id,fromName:f.name,toName:t.name,type:c.type,...(c.off?{off:true}:{})});
   });
   renderAll();
 }
@@ -1696,12 +1718,14 @@ async function checkSavedSystem(){
   if(/^\/s\//.test(location.pathname))return;   // a shared link takes priority
   const d=readSaved();if(!d)return;
   renderSavedBar(d,null);
+  // Unticked components weren't analyzed, so the saved copy has no specs to compare them with
+  const comps=d.components.filter(c=>!c.off);
   try{
-    const r=await fetch('/.netlify/functions/analyze-specs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({components:d.components,checkOnly:true})});
+    const r=await fetch('/.netlify/functions/analyze-specs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({components:comps,checkOnly:true})});
     const now=await r.json();
     if(!r.ok||!now.dbOk)return;
     const added=[],updated=[];
-    d.components.forEach(c=>{
+    comps.forEach(c=>{
       const was=d.dbNames&&d.dbNames[c.name],is=now.dbNames&&now.dbNames[c.name];
       if(!is)return;
       if(!was)added.push(c.name);
@@ -1796,7 +1820,7 @@ function printDiagram(){
   const f=diagramExportSVG(1);
   if(!f){alert('Generate the signal chain diagram first.');return;}
   const date=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
-  const compList=components.map(c=>`<li><strong>${esc(typeLabels[c.type])}:<\/strong> ${esc(c.name)}<\/li>`).join('');
+  const compList=components.map(c=>`<li><strong>${esc(typeLabels[c.type])}:<\/strong> ${esc(c.name)}${c.off?' (left out of the analysis)':''}<\/li>`).join('');
   const win=window.open('','_blank');
   if(!win){alert('Please allow pop-ups to print the diagram.');return;}
   win.document.write(`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>AudioChainHiFi.com — Signal Chain Diagram<\/title>
@@ -1828,12 +1852,12 @@ li strong{color:#1e293b;font-size:11px;text-transform:uppercase;letter-spacing:.
 function renderComponents(){
   const el=document.getElementById('comp-list');
   if(components.length===0){el.innerHTML='<div class="empty">No components yet.<br>Add at least two to begin.</div>';return;}
-  el.innerHTML=`<div class="components-list">${components.map(c=>`<div class="comp-entry fadein"><span class="comp-badge badge-${c.type}">${typeLabels[c.type]}</span><span class="comp-name">${esc(c.name)}</span><button class="btn-remove" onclick="removeComponent(${c.id})" title="Remove">✕</button></div>`).join('')}</div>`;
+  el.innerHTML=`<div class="components-list">${components.map(c=>`<div class="comp-entry fadein${c.off?' is-off':''}"><input type="checkbox" class="inc-toggle"${c.off?'':' checked'} onchange="toggleIncluded('comp',${c.id})" title="Include in analysis" aria-label="Include ${esc(c.name)} in the analysis"><span class="comp-badge badge-${c.type}">${typeLabels[c.type]}</span><span class="comp-name">${esc(c.name)}</span><button class="btn-remove" onclick="removeComponent(${c.id})" title="Remove">✕</button></div>`).join('')}</div>${components.length>=2?'<p class="inc-hint">Untick anything you&rsquo;re not using right now, such as a spare DAC or a second cable, to leave it out of the analysis without removing it.<\/p>':''}`;
 }
 function renderConnections(){
   const el=document.getElementById('conn-list');if(!el)return;
   if(connections.length===0){el.innerHTML='<div class="empty">No connections defined yet.</div>';return;}
-  el.innerHTML=`<div class="conn-list">${connections.map(c=>`<div class="conn-entry fadein"><span class="conn-from">${esc(c.fromName)}</span><span class="conn-arr">→</span><span class="conn-to">${esc(c.toName)}</span><span class="conn-type-badge">${esc(c.type)}</span><button class="btn-remove" onclick="removeConnection(${c.id})" title="Remove">✕</button></div>`).join('')}</div>`;
+  el.innerHTML=`<div class="conn-list">${connections.map(c=>{const endOff=connOff(c)&&!c.off;return `<div class="conn-entry fadein${connOff(c)?' is-off':''}"><input type="checkbox" class="inc-toggle"${c.off?'':' checked'}${endOff?' disabled':''} onchange="toggleIncluded('conn',${c.id})" title="${endOff?'Left out because one of its components is unticked':'Include in analysis'}" aria-label="Include this connection in the analysis"><span class="conn-from">${esc(c.fromName)}</span><span class="conn-arr">→</span><span class="conn-to">${esc(c.toName)}</span><span class="conn-type-badge">${esc(c.type)}</span><button class="btn-remove" onclick="removeConnection(${c.id})" title="Remove">✕</button></div>`;}).join('')}</div>`;
 }
 function updateConnDropdowns(){
   const fS=document.getElementById('conn-from'),tS=document.getElementById('conn-to');if(!fS||!tS)return;
@@ -1846,7 +1870,12 @@ function updateConnDropdowns(){
 }
 async function analyze(){
   const btn=document.getElementById('analyze-btn'),errEl=document.getElementById('analyze-err'),rEl=document.getElementById('results-content');
-  errEl.textContent='';btn.disabled=true;
+  errEl.textContent='';
+  // Only the ticked components and connections are analyzed; kept for re-analyze and the printed report
+  const {components,connections}=activeSystem();
+  if(components.length<2){errEl.textContent='Tick at least two components to include in the analysis.';return;}
+  window._lastSystem={components,connections};
+  btn.disabled=true;
   rEl.innerHTML=`<div class="loading-box"><div class="vu-meter">${Array(6).fill('<div class="vu-bar"></div>').join('')}</div><p class="loading-caption">Analyzing signal chain…</p></div>`;
   try{
     // Step 1: get specs first so chain + summary can use the same confirmed values
@@ -2025,8 +2054,9 @@ function buildDiagram(){
   const tt=components.find(c=>c.type==='turntable');
   const sub=c=>tt&&(c.type==='cartridge'||c.type==='tonearm');
   const remap=id=>{const c=components.find(x=>x.id===id);return c&&sub(c)?tt.id:id;};
-  let edges=connections.map(cn=>({from:remap(cn.fromId),to:remap(cn.toId),type:cn.type})).filter(e=>e.from!==e.to);
-  edges=edges.filter((e,i)=>edges.findIndex(x=>x.from===e.from&&x.to===e.to)===i);
+  // off: left out of the analysis, drawn faded
+  let edges=connections.map(cn=>({from:remap(cn.fromId),to:remap(cn.toId),type:cn.type,off:connOff(cn)})).filter(e=>e.from!==e.to);
+  edges=edges.filter((e,i)=>edges.findIndex(x=>x.from===e.from&&x.to===e.to&&x.type===e.type)===i);
   // A signal-chain diagram shows only components that are part of the chain.
   // Once any connection exists, drop orphaned (unconnected) components so
   // removing a sub-chain's connections removes its boxes too. With no
@@ -2100,8 +2130,10 @@ function buildDiagram(){
     return[e.slice(0,sp),e.slice(sp).trim().slice(0,mc)+(e.slice(sp).trim().length>mc?'…':'')];
   };
 
-  const cartridge=components.find(c=>c.type==='cartridge');
-  const tonearm=components.find(c=>c.type==='tonearm');
+  // With a spare cartridge or tonearm, show the one that is ticked
+  const pick=t=>components.find(c=>c.type===t&&!c.off)||components.find(c=>c.type===t);
+  const cartridge=pick('cartridge');
+  const tonearm=pick('tonearm');
 
   // Box height — accepts optional width (defaults to BW), affects line-wrapping estimate
   const boxH=(c,w=BW)=>{
@@ -2208,20 +2240,21 @@ function buildDiagram(){
     return PAIR(t)?`<polyline fill="none" stroke="${colOf(t)}" stroke-width="5" points="${P}"${m}/><polyline fill="none" stroke="#fff" stroke-width="1.6" points="${arrow?pts.map((q,i)=>i===pts.length-1?[q[0],q[1]-7]:q).map(q=>q.join(',')).join(' '):P}"/>`
       :`<polyline fill="none" stroke="${colOf(t)}" stroke-width="2"${dash(t)} points="${P}"${m}/>`;};
   let pills='';
-  const pill=(x,y,t)=>{if(!t)return;const s=SHORT[t]||t.split(' ')[0].toUpperCase(),w=s.length*6+12;
-    pills+=`<rect x="${x-w/2}" y="${y-7}" width="${w}" height="14" rx="7" fill="#fff" stroke="${colOf(t)}" stroke-width="1.25"/><text x="${x}" y="${y+0.5}" text-anchor="middle" dominant-baseline="central" style="font-family:ui-monospace,Menlo,monospace;font-size:8.5px;font-weight:700;fill:${colOf(t)}">${esc(s)}</text>`;};
+  const dim=(s,off)=>off?`<g opacity=".3">${s}</g>`:s;
+  const pill=(x,y,t,off)=>{if(!t)return;const s=SHORT[t]||t.split(' ')[0].toUpperCase(),w=s.length*6+12;
+    pills+=dim(`<rect x="${x-w/2}" y="${y-7}" width="${w}" height="14" rx="7" fill="#fff" stroke="${colOf(t)}" stroke-width="1.25"/><text x="${x}" y="${y+0.5}" text-anchor="middle" dominant-baseline="central" style="font-family:ui-monospace,Menlo,monospace;font-size:8.5px;font-weight:700;fill:${colOf(t)}">${esc(s)}</text>`,off);};
 
   rows.forEach((r,L)=>r.forEach(v=>{
-    if(v.c){b+=box(v.x-v.w/2,rowY[L],v.c,ROLE[roleOf(v.c)],v.w);ext(v.x-v.w/2,v.x+v.w/2);}
-    else p+=wire([[v.x,rowY[L]],[v.x,rowY[L]+rowH[L]]],v.par[0].e.type,false);
+    if(v.c){b+=dim(box(v.x-v.w/2,rowY[L],v.c,ROLE[roleOf(v.c)],v.w),v.c.off);ext(v.x-v.w/2,v.x+v.w/2);}
+    else p+=dim(wire([[v.x,rowY[L]],[v.x,rowY[L]+rowH[L]]],v.par[0].e.type,false),v.par[0].e.off);
   }));
   for(let L=1;L<nL;L++){
     const rb=rowY[L-1]+rowH[L-1],top=rowY[L];
     rows[L].forEach(v=>v.par.forEach(q=>{
       const t=q.e.type,y0=bot(q.v),k=jogs[L].indexOf(q);
-      if(k<0)p+=wire([[q.x1,y0],[q.x2,top]],t,!!v.c);
-      else{const y=rb+40+(multi(L)?16:0)+k*6;p+=wire([[q.x1,y0],[q.x1,y],[q.x2,y],[q.x2,top]],t,!!v.c);}
-      if(q.v.c)pill(q.x1,rb+20+(q.v.outs.length>1?(q.v.outs.indexOf(q)%2)*16:0),t);
+      if(k<0)p+=dim(wire([[q.x1,y0],[q.x2,top]],t,!!v.c),q.e.off);
+      else{const y=rb+40+(multi(L)?16:0)+k*6;p+=dim(wire([[q.x1,y0],[q.x1,y],[q.x2,y],[q.x2,top]],t,!!v.c),q.e.off);}
+      if(q.v.c)pill(q.x1,rb+20+(q.v.outs.length>1?(q.v.outs.indexOf(q)%2)*16:0),t,q.e.off);
     }));
   }
   // Return lines: out of the bottom of the source, along the gap under its row to a lane
@@ -2231,8 +2264,8 @@ function buildDiagram(){
   back.forEach((e,i)=>{
     const f=V.get(e.from),t=V.get(e.to),lx=lane0+i*14,off=14+i*8;
     const fx=f.x+f.w/2-off,tx=t.x+t.w/2-off,ys=bot(f)+8+i*4,top=rowY[t.L],yt=top-8-i*4;
-    p+=wire([[fx,bot(f)],[fx,ys],[lx,ys],[lx,yt],[tx,yt],[tx,top]],e.type,true);
-    pill(lx,(ys+yt)/2,e.type);
+    p+=dim(wire([[fx,bot(f)],[fx,ys],[lx,ys],[lx,yt],[tx,yt],[tx,top]],e.type,true),e.off);
+    pill(lx,(ys+yt)/2,e.type,e.off);
     ext(fx,lx+(((SHORT[e.type]||'').length*6+12)/2));
   });
 
@@ -2262,6 +2295,7 @@ function buildDiagram(){
   // Role key: what the box stripes mean
   const roles=Object.keys(ROLE).filter(r=>nodes.some(c=>roleOf(c)===r));
   {let x=(VW-roles.length*96)/2;roles.forEach(r=>{key+=`<rect x="${x}" y="${H-5}" width="4" height="10" rx="1" fill="${ROLE[r]}"/><text class="dv-label" x="${x+10}" y="${H}" dominant-baseline="central">${ROLE_LABEL[r]}</text>`;x+=96;});H+=24;}
+  if(nodes.some(c=>c.off)||[...edges,...back].some(e=>e.off)){key+=`<text class="dv-label" x="${VW/2}" y="${H-6}" text-anchor="middle" dominant-baseline="central">Faded items are left out of the analysis</text>`;H+=16;}
   return `<svg width="100%" viewBox="0 0 ${Math.round(VW)} ${H}" xmlns="http://www.w3.org/2000/svg">${ARR}<g transform="translate(${Math.round(tx)},0)">${p}${b}${pills}</g>${key}</svg>`;
 }
 renderAll();
@@ -2608,7 +2642,7 @@ function applySpecCorrections(submit){
   if(chainEl)chainEl.innerHTML='<p style="font-size:13px;color:var(--text-3);padding:12px;">⏳ Re-analyzing with corrected specs…</p>';
   if(summaryEl)summaryEl.innerHTML='<p style="font-size:13px;color:var(--text-3);padding:12px;">⏳ Re-analyzing…</p>';
 
-  const payload=JSON.stringify({components,connections,specsText});
+  const payload=JSON.stringify({...(window._lastSystem||activeSystem()),specsText});
   Promise.all([
     fetch('/.netlify/functions/analyze-chain',{method:'POST',headers:{'Content-Type':'application/json'},body:payload}),
     fetch('/.netlify/functions/analyze-summary',{method:'POST',headers:{'Content-Type':'application/json'},body:payload})
@@ -2645,6 +2679,7 @@ function printReport(){
   const summaryEl=document.getElementById('panel-summary-body');
   const scoreEl=document.getElementById('results-scores');
   const date=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+  const {components,connections}=window._lastSystem||activeSystem();
   const compList=components.map(c=>`<li><strong>${esc(typeLabels[c.type])}:</strong> ${esc(c.name)}</li>`).join('');
   const win=window.open('','_blank');
   win.document.write(`<!DOCTYPE html><html lang="en"><head>

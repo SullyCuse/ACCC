@@ -21,14 +21,14 @@ function validate(body) {
   for (const c of components) {
     const name = c && typeof c.name === "string" ? c.name.trim().slice(0, 120) : "";
     if (!name || !TYPES.includes(c.type)) return null;
-    comps.push({ type: c.type, name });
+    comps.push({ type: c.type, name, ...(c.off === true ? { off: true } : {}) });
   }
   const conns = [];
   for (const c of connections) {
     if (!c || !Number.isInteger(c.from) || !Number.isInteger(c.to) || c.from === c.to) return null;
     if (c.from < 0 || c.to < 0 || c.from >= comps.length || c.to >= comps.length) return null;
     if (!CONN_TYPES.includes(c.type)) return null;
-    conns.push({ from: c.from, to: c.to, type: c.type });
+    conns.push({ from: c.from, to: c.to, type: c.type, ...(c.off === true ? { off: true } : {}) });
   }
   return { components: comps, connections: conns };
 }
