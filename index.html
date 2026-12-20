@@ -1949,7 +1949,7 @@ function renderResults(text,breakdown){
   const cp=[secs['SIGNAL CHAIN ANALYSIS']&&{label:'Signal chain',text:secs['SIGNAL CHAIN ANALYSIS']},secs['PHONO CHAIN']&&{label:'Phono chain',text:secs['PHONO CHAIN']}].filter(Boolean);
   document.getElementById('panel-chain-body').innerHTML=renderPanelSections(cp.length?cp:[{label:'Signal chain',text:'No content.'}]);
   const sp=[secs['COMPATIBILITY SUMMARY']&&{label:'Overall verdict',text:secs['COMPATIBILITY SUMMARY']},secs['ISSUES & RECOMMENDATIONS']&&{label:'Issues & recommendations',text:secs['ISSUES & RECOMMENDATIONS']}].filter(Boolean);
-  document.getElementById('panel-summary-body').innerHTML=renderPanelSections(sp.length?sp:[{label:'Summary',text:'No content.'}]);
+  document.getElementById('panel-summary-body').innerHTML=renderPanelSections(sp.length?sp:[{label:'Summary',text:'No content.'}])+(sp.length?settingsTip():'');
 
   fullEl.style.display='block';
   document.getElementById('edit-specs-btn').style.display='inline-flex';
@@ -2059,6 +2059,12 @@ function renderPanelSections(parts){
       .trim();
     return `<div class="fadein"><div class="panel-sub-hdr">${esc(label)}</div><div class="panel-analysis">${html}</div></div>`;
   }).join('');
+}
+// Points users to Edit Specs for entering their current switch/knob settings,
+// which the re-analysis then checks against its recommendations.
+function settingsTip(){
+  const LT='\u003C';
+  return LT+'p class="settings-tip" style="font-size:12px;color:var(--text-2);background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-top:12px;line-height:1.6;">💡 '+LT+'strong>Know your current settings?'+LT+'/strong> If a component has switches or controls (phono gain and loading, amp gain, DAC output level), click '+LT+'a href="#" onclick="toggleSpecEdit();return false;">✏️ Edit Specs'+LT+'/a>, add a line such as '+LT+'code>Current gain setting: 60 dB'+LT+'/code> under that component, then choose '+LT+'strong>Re-analyze Only'+LT+'/strong>. The recommendations will check your actual settings.'+LT+'/p>';
 }
 function updateDiagram(){const wrap=document.getElementById('diagram-wrap');if(components.length<2){wrap.innerHTML='';return;}wrap.innerHTML=buildDiagram();}
 function buildDiagram(){
@@ -2695,7 +2701,7 @@ function applySpecCorrections(submit){
     if(summaryEl)summaryEl.innerHTML=renderPanelSections([
       secs['COMPATIBILITY SUMMARY']&&{label:'Overall verdict',text:secs['COMPATIBILITY SUMMARY']},
       secs['ISSUES & RECOMMENDATIONS']&&{label:'Issues & recommendations',text:secs['ISSUES & RECOMMENDATIONS']}
-    ].filter(Boolean));
+    ].filter(Boolean))+settingsTip();
     // Clear textarea so it repopulates fresh next time
     document.getElementById('spec-corrections').value='';
   }).catch(e=>{
@@ -2764,6 +2770,7 @@ h2{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;c
 .panel-sub-hdr{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#2563eb;margin:14px 0 6px;padding-bottom:4px;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;gap:8px;}
 .panel-sub-hdr:first-child{margin-top:0;}
 .panel-sub-hdr::after{content:'';flex:1;height:1px;background:#e2e8f0;}
+.settings-tip{display:none;}
 .page-break{page-break-before:always;height:0;}
 .rpt-footer{margin-top:28px;padding-top:10px;border-top:1px solid #e2e8f0;font-size:11px;color:#94a3b8;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;}
 </style></head><body>
