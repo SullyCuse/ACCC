@@ -45,7 +45,7 @@ Components:
 Connections:
 - One per cable, from the component sending the signal to the one receiving it (follow arrowheads; without arrows, sources feed amplifiers and amplifiers feed speakers). from and to are 0-based positions in your components list.
 - type, the closest of: ${CONN_TYPES.join(", ")}. Map labels: SPK WR or speaker cable = Speaker wire; COAX = Coaxial S/PDIF; OPT or TOSLINK = Optical / TOSLINK; HDMI or eARC = HDMI / I2S; Ethernet, LAN or network = Wi-Fi / Network; SUB or LFE cable = RCA single-ended; a turntable's output cable = Phono / RCA.
-- Only one connection per pair of components. If two cables join the same pair, keep the main audio one and mention the other in notes.
+- When two components are joined by cables of different types (e.g. HDMI and optical from a TV to a receiver), list each cable. Never list the same cable type twice between the same pair.
 
 notes: short plain sentences for anything the user should check, such as a label you could not read, a cable you could not place, or a model name that looks cut off. If the file does not show an audio system, return empty lists and say so in notes.`;
 
@@ -80,7 +80,7 @@ function callClaude(mediaType, data) {
 }
 
 // The schema fixes the shape; this drops anything that still can't be used
-// (blank names, bad indices, self-links, a second cable between the same pair).
+// (blank names, bad indices, self-links, a second cable of the same type between the same pair).
 function clean(out) {
   const components = [];
   for (const c of Array.isArray(out.components) ? out.components : []) {
@@ -91,8 +91,9 @@ function clean(out) {
   for (const c of Array.isArray(out.connections) ? out.connections : []) {
     if (!Number.isInteger(c.from) || !Number.isInteger(c.to) || c.from === c.to) continue;
     if (c.from < 0 || c.to < 0 || c.from >= components.length || c.to >= components.length) continue;
-    if (!CONN_TYPES.includes(c.type) || seen.has(c.from + ">" + c.to)) continue;
-    seen.add(c.from + ">" + c.to);
+    const key = c.from + ">" + c.to + ">" + c.type;
+    if (!CONN_TYPES.includes(c.type) || seen.has(key)) continue;
+    seen.add(key);
     if (connections.length < MAX_CONNECTIONS) connections.push({ from: c.from, to: c.to, type: c.type });
   }
   const notes = (Array.isArray(out.notes) ? out.notes : [])
