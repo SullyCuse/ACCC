@@ -2153,10 +2153,11 @@ function buildDiagram(){
     return[e.slice(0,sp),e.slice(sp).trim().slice(0,mc)+(e.slice(sp).trim().length>mc?'…':'')];
   };
 
-  // With a spare cartridge or tonearm, show the one that is ticked
-  const pick=t=>components.find(c=>c.type===t&&!c.off)||components.find(c=>c.type===t);
-  const cartridge=pick('cartridge');
-  const tonearm=pick('tonearm');
+  // Ticked tonearms and cartridges are listed inside the turntable box; unticked
+  // spares go in their own list under the key (some people own many cartridges)
+  const listed=t=>components.filter(c=>c.type===t&&!c.off);
+  const ttSubs=[...listed('tonearm').map(c=>({c,mark:'⟳ '})),...listed('cartridge').map(c=>({c,mark:'◆ '}))];
+  const spares=components.filter(c=>(c.type==='tonearm'||c.type==='cartridge')&&c.off).sort((a,b)=>(a.type==='tonearm'?0:1)-(b.type==='tonearm'?0:1));
 
   // Box height — accepts optional width (defaults to BW), affects line-wrapping estimate
   const boxH=(c,w=BW)=>{
@@ -2164,7 +2165,7 @@ function buildDiagram(){
     const lines=wrapNameW(c.name,mc).length;
     const h=76+ART+(lines>1?16:0);
     if(c.type==='turntable'){
-      const subs=(tonearm?1:0)+(cartridge?1:0);
+      const subs=ttSubs.length;
       return h+(subs>0?6+subs*17:0);
     }
     return h;
@@ -2209,14 +2210,11 @@ function buildDiagram(){
     inner+=`<text class="dv-sub" x="${cx}" y="${y+46+ART}" text-anchor="middle" dominant-baseline="central" style="font-size:8.5px;font-weight:700;letter-spacing:1px;fill:#64748b">${esc(typeLabels[c.type].toUpperCase())}</text>`;
     lines.forEach((ln,i)=>{inner+=`<text class="dv-title" x="${cx}" y="${y+62+ART+i*16}" text-anchor="middle" dominant-baseline="central">${ln}</text>`;});
     if(c.type==='turntable'){
-      const subs=[];
       const smc=Math.floor((w-16)/5.5);
-      if(tonearm)subs.push('⟳ '+wrapNameW(tonearm.name,smc)[0]);
-      if(cartridge)subs.push('◆ '+wrapNameW(cartridge.name,smc)[0]);
-      if(subs.length>0){
+      if(ttSubs.length>0){
         const divY=y+76+ART+(lines.length>1?16:0)-4;
         inner+=`<line x1="${x+10}" x2="${x+w-10}" y1="${divY}" y2="${divY}" stroke="#e2e8f0" stroke-width="1"/>`;
-        subs.forEach((t,i)=>{inner+=`<text class="dv-sub" x="${cx}" y="${divY+11+i*17}" text-anchor="middle" dominant-baseline="central" style="font-size:9px;">${esc(t)}</text>`;});
+        ttSubs.forEach((s,i)=>{inner+=`<text class="dv-sub" x="${cx}" y="${divY+11+i*17}" text-anchor="middle" dominant-baseline="central" style="font-size:9px;">${esc(s.mark+wrapNameW(s.c.name,smc)[0])}</text>`;});
       }
     }
     const cid='dvclip'+c.id;
@@ -2331,6 +2329,23 @@ function buildDiagram(){
   // Role key: what the box stripes mean
   const roles=Object.keys(ROLE).filter(r=>nodes.some(c=>roleOf(c)===r));
   {let x=(VW-roles.length*96)/2;roles.forEach(r=>{key+=`<rect x="${x}" y="${H-5}" width="4" height="10" rx="1" fill="${ROLE[r]}"/><text class="dv-label" x="${x+10}" y="${H}" dominant-baseline="central">${ROLE_LABEL[r]}</text>`;x+=96;});H+=24;}
+  // Spare tonearms and cartridges (unticked): a wrapped list, so many fit
+  if(spares.length){
+    const ctx=document.createElement('canvas').getContext('2d');
+    if(ctx)ctx.font="10px 'Plus Jakarta Sans',sans-serif";
+    const tw=t=>ctx?ctx.measureText(t).width:t.length*6;
+    key+=`<text class="dv-label" x="${VW/2}" y="${H}" text-anchor="middle" dominant-baseline="central" style="font-weight:700;">Spare ${spares.some(c=>c.type==='tonearm')?'tonearms and cartridges':'cartridges'} (not in this analysis)</text>`;
+    H+=18;
+    const items=spares.map(c=>{const t=(c.type==='tonearm'?'⟳ ':'◆ ')+c.name;return{t,w:Math.ceil(tw(t))+24};});
+    const lines=[[]];let lw=0;
+    items.forEach(it=>{if(lw+it.w>VW-20&&lines[lines.length-1].length){lines.push([]);lw=0;}lines[lines.length-1].push(it);lw+=it.w;});
+    lines.forEach(ln=>{
+      let x=(VW-ln.reduce((s,it)=>s+it.w,0))/2;
+      ln.forEach(it=>{key+=`<text class="dv-label" x="${x+12}" y="${H}" dominant-baseline="central">${esc(it.t)}</text>`;x+=it.w;});
+      H+=16;
+    });
+    H+=10;
+  }
   if(nodes.some(c=>c.off)||[...edges,...back].some(e=>e.off)){key+=`<text class="dv-label" x="${VW/2}" y="${H-6}" text-anchor="middle" dominant-baseline="central">Faded items are left out of the analysis</text>`;H+=16;}
   return `<svg width="100%" viewBox="0 0 ${Math.round(VW)} ${H}" xmlns="http://www.w3.org/2000/svg">${ARR}<g transform="translate(${Math.round(tx)},0)">${p}${b}${pills}</g>${key}</svg>`;
 }
