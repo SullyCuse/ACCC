@@ -559,6 +559,10 @@ select {
 .dv-title { fill:#0f172a; font-family:'Plus Jakarta Sans',sans-serif; font-size:12px; font-weight:700; }
 .dv-sub   { fill:#94a3b8; font-family:'Plus Jakarta Sans',sans-serif; font-size:10px; }
 .dv-label { fill:#64748b; font-family:'Plus Jakarta Sans',sans-serif; font-size:10px; }
+.dv-dark .dv-box   { fill:url(#dgCard); stroke:#5b9bb5; }
+.dv-dark .dv-title { fill:#fff; }
+.dv-dark .dv-sub   { fill:#b9d6e3; }
+.dv-dark .dv-label { fill:#cfe2ec; }
 .dv-node  { cursor:pointer; }
 .dv-node:hover .dv-box { stroke:var(--blue); stroke-width:2; }
 
@@ -918,6 +922,7 @@ select {
           </span>
         </div>
         <div class="card-body" style="padding:14px;">
+          <input type="text" id="system-name" maxlength="40" placeholder="System name (optional)" aria-label="System name (optional), shown as the diagram title" oninput="updateDiagram();autoSave()" style="max-width:320px;margin-bottom:12px;">
           <div class="diagram-wrap" id="diagram-wrap"></div>
         </div>
       </div>
@@ -1618,6 +1623,7 @@ function serializeSystem(){
   return {components:components.map(c=>({type:c.type,name:c.name,...off(c)})),connections:connections.map(c=>({from:idx.get(c.fromId),to:idx.get(c.toId),type:c.type,...off(c)}))};
 }
 function restoreSystem(d){
+  document.getElementById('system-name').value=d.name||'';
   components.length=0;connections.length=0;
   const base=Date.now();
   d.components.forEach((c,i)=>components.push({id:base+i,type:c.type,name:c.name,...(c.off?{off:true}:{})}));
@@ -1696,7 +1702,7 @@ function writeSaved(d){try{localStorage.setItem(SAVED_KEY,JSON.stringify(d));ret
 function savedDate(d){try{return new Date(d.savedAt).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});}catch(e){return '';}}
 function snapshotSystem(){
   const sys=serializeSystem();
-  return {v:1,savedAt:new Date().toISOString(),components:sys.components,connections:sys.connections,dbNames:_lastSnapshot.dbNames||{},specHashes:_lastSnapshot.specHashes||{}};
+  return {v:1,savedAt:new Date().toISOString(),name:systemName(),components:sys.components,connections:sys.connections,dbNames:_lastSnapshot.dbNames||{},specHashes:_lastSnapshot.specHashes||{}};
 }
 function rememberSystem(){
   if(!_lastSnapshot||!_lastSnapshot.dbOk)return;
@@ -1713,7 +1719,7 @@ function rememberSystem(){
 let _autoSave=false,_fpTimer=null;
 function writeSystemNow(){
   const prev=readSaved(),sys=serializeSystem();
-  const ok=writeSaved({v:1,savedAt:new Date().toISOString(),components:sys.components,connections:sys.connections,dbNames:prev&&prev.dbNames||{},specHashes:prev&&prev.specHashes||{},pending:true});
+  const ok=writeSaved({v:1,savedAt:new Date().toISOString(),name:systemName(),components:sys.components,connections:sys.connections,dbNames:prev&&prev.dbNames||{},specHashes:prev&&prev.specHashes||{},pending:true});
   if(ok){clearTimeout(_fpTimer);_fpTimer=setTimeout(refreshFingerprints,1500);}
   return ok;
 }
@@ -1832,17 +1838,19 @@ function afterAnalysis(specsData){
   else updateRememberUI();
 }
 function generateDiagram(){
+  document.getElementById('diagram-panel').style.display='block';   // shown first: the layout depends on its width
   updateDiagram();
-  document.getElementById('diagram-panel').style.display='block';
   document.getElementById('diagram-panel').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 // Standalone copy of the diagram SVG for export: inlines the dv-* styles (an
-// SVG drawn as an image can't see page CSS or web fonts), adds a white
-// background and sets pixel dimensions.
-const DIAGRAM_EXPORT_CSS='.dv-box{fill:#fff;stroke:#e2e8f0;stroke-width:1.25}.dv-title{fill:#0f172a;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:700}.dv-sub{fill:#94a3b8;font-family:Arial,Helvetica,sans-serif;font-size:10px}.dv-label{fill:#64748b;font-family:Arial,Helvetica,sans-serif;font-size:10px}';
-function diagramExportSVG(scale){
-  const svg=document.querySelector('#diagram-wrap svg');
+// SVG drawn as an image can't see page CSS or web fonts), adds a background
+// and sets pixel dimensions. PNG uses the diagram on screen; print passes
+// light=true for the white version, which saves ink.
+const DIAGRAM_EXPORT_CSS='.dv-box{fill:#fff;stroke:#e2e8f0;stroke-width:1.25}.dv-title{fill:#0f172a;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:700}.dv-sub{fill:#94a3b8;font-family:Arial,Helvetica,sans-serif;font-size:10px}.dv-label{fill:#64748b;font-family:Arial,Helvetica,sans-serif;font-size:10px}.dv-dark .dv-box{fill:url(#dgCard);stroke:#5b9bb5}.dv-dark .dv-title{fill:#fff}.dv-dark .dv-sub{fill:#b9d6e3}.dv-dark .dv-label{fill:#cfe2ec}';
+function diagramExportSVG(scale,light){
+  let svg=document.querySelector('#diagram-wrap svg');
   if(!svg)return null;
+  if(light){const d=document.createElement('div');d.innerHTML=buildDiagram('light');svg=d.firstChild;}
   const ns='http://www.w3.org/2000/svg',vb=svg.viewBox.baseVal,c=svg.cloneNode(true);
   // Extra strip at the bottom for the credit line
   const CREDIT_H=22,h=vb.height+CREDIT_H;
@@ -1855,7 +1863,7 @@ function diagramExportSVG(scale){
   const bg=document.createElementNS(ns,'rect');
   bg.setAttribute('x',vb.x);bg.setAttribute('y',vb.y);
   bg.setAttribute('width',vb.width);bg.setAttribute('height',h);
-  bg.setAttribute('fill','#ffffff');
+  bg.setAttribute('fill',light?'#ffffff':'#050d1c');
   const credit=document.createElementNS(ns,'text');
   credit.setAttribute('x',vb.x+vb.width-10);credit.setAttribute('y',vb.y+h-8);
   credit.setAttribute('text-anchor','end');
@@ -1885,7 +1893,7 @@ function downloadDiagramPNG(){
   img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(f.markup);
 }
 function printDiagram(){
-  const f=diagramExportSVG(1);
+  const f=diagramExportSVG(1,true);
   if(!f){alert('Generate the signal chain diagram first.');return;}
   const date=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
   const compList=components.map(c=>`<li><strong>${esc(typeLabels[c.type])}:<\/strong> ${esc(c.name)}${c.off?' (left out of the analysis)':''}<\/li>`).join('');
@@ -1910,7 +1918,7 @@ li strong{color:#1e293b;font-size:11px;text-transform:uppercase;letter-spacing:.
 <\/style><\/head><body>
 <div class="toolbar"><button class="btn-p" onclick="window.print()">🖨️ Print / Save as PDF<\/button><button class="btn-c" onclick="window.close()">✕ Close<\/button><\/div>
 <div class="hdr"><div class="logo">AudioChain<span>HiFi<\/span>.com<\/div><div class="date">Generated<br>${date}<\/div><\/div>
-<h1>Signal Chain Diagram<\/h1>
+<h1>${systemName()?esc(systemName())+' — ':''}Signal Chain Diagram<\/h1>
 <div class="diagram">${f.markup}<\/div>
 <ul>${compList}<\/ul>
 <div class="foot">AudioChainHiFi.com · Signal chain compatibility analysis<\/div>
@@ -1925,7 +1933,7 @@ function renderComponents(){
 function renderConnections(){
   const el=document.getElementById('conn-list');if(!el)return;
   if(connections.length===0){el.innerHTML='<div class="empty">No connections defined yet.</div>';return;}
-  el.innerHTML=`<div class="conn-list">${connections.map(c=>{const endOff=connOff(c)&&!c.off;return `<div class="conn-entry fadein${connOff(c)?' is-off':''}"><input type="checkbox" class="inc-toggle"${c.off?'':' checked'}${endOff?' disabled':''} onchange="toggleIncluded('conn',${c.id})" title="${endOff?'Left out because one of its components is unticked':'Include in analysis'}" aria-label="Include this connection in the analysis"><span class="conn-from">${esc(c.fromName)}</span><span class="conn-arr">→</span><span class="conn-to">${esc(c.toName)}</span><div class="conn-end"><span class="conn-type-badge">${esc(c.type)}</span><button class="btn-remove" onclick="removeConnection(${c.id})" title="Remove">✕</button></div></div>`;}).join('')}</div>`;
+  el.innerHTML=`<div class="conn-list">${connections.map(c=>{const endOff=connOff(c)&&!c.off;return `<div class="conn-entry fadein${connOff(c)?' is-off':''}"><input type="checkbox" class="inc-toggle"${c.off?'':' checked'}${endOff?' disabled':''} onchange="toggleIncluded('conn',${c.id})" title="${endOff?'Left out because one of its components is unticked':'Include in analysis'}" aria-label="Include this connection in the analysis"><span class="conn-from">${esc(c.fromName)}</span><span class="conn-arr">${c.type===NET?'↔':'→'}</span><span class="conn-to">${esc(c.toName)}</span><div class="conn-end"><span class="conn-type-badge">${esc(c.type)}</span><button class="btn-remove" onclick="removeConnection(${c.id})" title="Remove">✕</button></div></div>`;}).join('')}</div>`;
 }
 function updateConnDropdowns(){
   const fS=document.getElementById('conn-from'),tS=document.getElementById('conn-to');if(!fS||!tS)return;
@@ -2117,8 +2125,181 @@ function settingsTip(){
   const LT='\u003C';
   return LT+'p class="settings-tip" style="font-size:12px;color:var(--text-2);background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-top:12px;line-height:1.6;">💡 '+LT+'strong>Know your current settings?'+LT+'/strong> If a component has switches or controls (phono gain and loading, amp gain, DAC output level), click '+LT+'a href="#" onclick="toggleSpecEdit();return false;">✏️ Edit Specs'+LT+'/a>, add a line such as '+LT+'code>Current gain setting: 60 dB'+LT+'/code> under that component, then choose '+LT+'strong>Re-analyze Only'+LT+'/strong>. The recommendations will check your actual settings.'+LT+'/p>';
 }
-function updateDiagram(){const wrap=document.getElementById('diagram-wrap');if(components.length<2){wrap.innerHTML='';return;}wrap.innerHTML=buildDiagram();}
-function buildDiagram(){
+const NET='Wi-Fi / Network';   // data flows both ways, so the diagram draws it with an arrow at each end
+function systemName(){return document.getElementById('system-name').value.trim();}
+// Left to right where it fits at a readable size; otherwise (phones, very long chains) top down
+function updateDiagram(){
+  const wrap=document.getElementById('diagram-wrap');
+  if(components.length<2){wrap.innerHTML='';return;}
+  const wide=buildDiagram('wide'),vw=+(wide.match(/viewBox="0 0 (\d+)/)||[])[1];
+  wrap.innerHTML=wrap.clientWidth>=vw*0.68?wide:buildDiagram('dark');
+}
+window.addEventListener('resize',()=>{clearTimeout(window._dgResize);window._dgResize=setTimeout(()=>{if(document.getElementById('diagram-panel').style.display==='block')updateDiagram();},200);});
+// Left-to-right version of the diagram for wide screens: one column per row of
+// the shared layout, stage headers on top, unconnected gear along the bottom.
+// Text styles are inline, so the PNG export needs no extra CSS.
+function drawWide({nodes,rows,nL,V,edges,back,loose,pairs,net,ttSubs,spares,art,wrapNameW,roleOf,ROLE,colOf,dash,SHORT,defs}){
+  const BW=168,G=22,LINE='#5b9bb5',cx0=24;
+  const txt=(x,y,s,size,fill,wt=400)=>`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" style="font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:${size}px;font-weight:${wt};fill:${fill}">${s}<\/text>`;
+  const panel=(x,y,w,h,fill)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="url(#${fill})" stroke="${LINE}" stroke-width="1.3"/>`;
+  const dim=(s,off)=>off?`<g opacity=".35">${s}<\/g>`:s;
+  const cardH=c=>104+(wrapNameW(c.name,21).length>1?16:0)+(c.type==='turntable'?ttSubs.length*14:0);
+  const card=(x,y,c)=>{
+    const cx=x+BW/2,ls=wrapNameW(c.name,21);
+    let s=panel(x,y,BW,cardH(c),'dgCard')+art(c,cx,y,ROLE[roleOf(c)],70),ty=y+75;
+    ls.forEach(l=>{s+=txt(cx,ty,l,13.5,'#fff',700);ty+=16;});
+    s+=txt(cx,ty,esc(typeLabels[c.type]),10.5,'#b9d6e3');
+    if(c.type==='turntable')ttSubs.forEach(t=>{ty+=14;s+=txt(cx,ty,esc(t.mark)+wrapNameW(t.c.name,26)[0],10.5,'#b9d6e3');});
+    return dim(s,c.off);
+  };
+
+  // Vertical centres: the same neighbour averaging as the top-down layout. Here v.x is a height.
+  const pars=v=>v.par.map(q=>q.v);
+  rows.forEach(r=>r.forEach(v=>v.w=v.c?cardH(v.c):16));
+  const place=(r,want)=>{
+    const n=r.length,sep=i=>(r[i-1].w+r[i].w)/2+G,A=want.slice(),B=want.slice();
+    for(let i=1;i<n;i++)A[i]=Math.max(A[i],A[i-1]+sep(i));
+    for(let i=n-2;i>=0;i--)B[i]=Math.min(B[i],B[i+1]-sep(i+1));
+    r.forEach((v,i)=>v.x=(A[i]+B[i])/2);
+  };
+  const mean=(v,ns)=>ns.length?ns.reduce((s,n)=>s+n.x,0)/ns.length:v.x;
+  rows.forEach(r=>{let y=0;r.forEach((v,i)=>{if(i)y+=(r[i-1].w+v.w)/2+G;v.x=y;});r.forEach(v=>v.x-=y/2);});
+  for(let L=1;L<nL;L++)place(rows[L],rows[L].map(v=>mean(v,pars(v))));
+  for(let L=nL-2;L>=0;L--)place(rows[L],rows[L].map(v=>mean(v,v.kid)));
+  for(let L=1;L<nL;L++)place(rows[L],rows[L].map(v=>mean(v,pars(v))));
+  const HY=84,HH=46,dy=HY+HH+22-Math.min(...rows.flatMap(r=>r.map(v=>v.x-v.w/2)));
+  rows.forEach(r=>r.forEach(v=>v.x+=dy));
+  const spread=(v,list,end,key)=>{
+    list.sort((a,b)=>end(a).x-end(b).x);
+    const n=list.length,s=n>1?Math.min(24,(v.w-24)/(n-1)):0;
+    list.forEach((q,k)=>q[key]=v.x+(k-(n-1)/2)*s);
+  };
+  rows.forEach(r=>r.forEach(v=>{spread(v,v.par,q=>q.v,'x2');spread(v,v.outs,q=>q.b,'x1');}));
+
+  // Columns: each gap holds the cable labels, then one lane per line that changes height
+  const jogs=rows.map(r=>{
+    const s=r.flatMap(v=>v.par).filter(q=>Math.abs(q.x1-q.x2)>=1);
+    return[...s.filter(q=>q.x2>q.x1).sort((a,b)=>b.x1-a.x1),...s.filter(q=>q.x2<q.x1).sort((a,b)=>a.x1-b.x1)];
+  });
+  const short=t=>SHORT[t]||t.split(' ')[0].toUpperCase(),tagW=t=>t?short(t).length*6.6+16:0;
+  const labW=rows.map(r=>Math.max(0,...r.flatMap(v=>v.par).filter(q=>q.v.c).map(q=>tagW(q.e.type)+(q.e.type===NET?8:0))));
+  // Loops: one lane under the chain each, with room beside both boxes for the turns
+  const pos=id=>net.cs.findIndex(c=>c.id===id),beside=e=>pos(e.from)>=0&&pos(e.to)>=0&&Math.abs(pos(e.from)-pos(e.to))===1;
+  const netUp=net.es.filter((e,i)=>!beside(e)||net.es.findIndex(x=>beside(x)&&[x.from,x.to].includes(e.from)&&[x.from,x.to].includes(e.to))!==i);
+  const loopPad=(back.length+netUp.length)*6;
+  const X=[cx0+loopPad];
+  for(let L=1;L<nL;L++)X[L]=X[L-1]+BW+10+loopPad+labW[L]+10+jogs[L].length*9+18+loopPad;
+  const chainW=X[nL-1]+BW+cx0+(loopPad?loopPad+8:0);
+  let bottom=Math.max(...rows.flatMap(r=>r.map(v=>v.x+v.w/2)));
+
+  const used=[...new Set([...edges,...back,...net.es,...pairs.map(p=>p.e)].map(e=>e.type))],mk=t=>'dgm'+used.indexOf(t);
+  const path=pts=>pts.reduce((d,b,i)=>{
+    if(!i)return'M'+b;
+    const a=pts[i-1],c=pts[i+1];if(!c)return d+'L'+b;
+    const l1=Math.hypot(b[0]-a[0],b[1]-a[1]),l2=Math.hypot(c[0]-b[0],c[1]-b[1]),r=Math.min(8,l1/2,l2/2);
+    if(!l1||!l2)return d+'L'+b;
+    return d+'L'+[b[0]-(b[0]-a[0])/l1*r,b[1]-(b[1]-a[1])/l1*r]+'Q'+b+' '+[b[0]+(c[0]-b[0])/l2*r,b[1]+(c[1]-b[1])/l2*r];
+  },'');
+  // start: this piece leaves a component (false for the later pieces of a line that passes a column)
+  const wire=(pts,t,arrow,start=arrow)=>{
+    const two=start&&t===NET;
+    if(two){const [a,b]=pts,l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;pts=[[a[0]+(b[0]-a[0])/l*3,a[1]+(b[1]-a[1])/l*3],...pts.slice(1)];}
+    const d=path(pts);return `<path d="${d}" fill="none" stroke="${colOf(t)}" stroke-width="7" opacity=".16"/><path d="${d}" fill="none" stroke="${colOf(t)}" stroke-width="2.2"${dash(t)}${arrow?` marker-end="url(#${mk(t)})"`:''}${two?` marker-start="url(#${mk(t)})"`:''}/>`;
+  };
+  const tag=(x,y,t,off)=>{
+    if(!t)return'';
+    const w=tagW(t),r=f=>`<rect x="${x-w/2}" y="${y-9}" width="${w}" height="18" rx="6" ${f}/>`;
+    return dim(r('fill="#0b2233"')+r(`fill="${colOf(t)}" fill-opacity=".22" stroke="${colOf(t)}" stroke-width="1.2"`)+txt(x,y+.5,esc(short(t)),10,'#fff',700),off);
+  };
+  let w='',b='',tags='',head='';
+  rows.forEach((r,L)=>r.forEach(v=>{
+    if(v.c)b+=card(X[L],v.x-v.w/2,v.c);
+    else w+=dim(wire([[X[L]-1,v.x],[X[L]+BW+1,v.x]],v.par[0].e.type,false),v.par[0].e.off);
+    v.par.forEach(q=>{
+      const a=X[L-1]+BW,z=X[L]-(v.c?3:0),k=jogs[L].indexOf(q),t=q.e.type,lx=a+20+loopPad+labW[L]+k*9;
+      w+=dim(wire(k<0?[[a,q.x1],[z,q.x2]]:[[a,q.x1],[lx,q.x1],[lx,q.x2],[z,q.x2]],t,!!v.c,!!q.v.c),q.e.off);
+      if(q.v.c)tags+=tag(a+10+loopPad+labW[L]/2,q.x1,t,q.e.off);
+    });
+  }));
+  back.forEach((e,i)=>{
+    const f=V.get(e.from),t=V.get(e.to),y=bottom+18+i*22,k=9+i*6,fx=X[f.L]+BW,tx=X[t.L],fy=f.x+f.w/2-10-i*8,ty=t.x+t.w/2-10-i*8;
+    w+=dim(wire([[fx,fy],[fx+k,fy],[fx+k,y],[tx-k-5,y],[tx-k-5,ty],[tx-3,ty]],e.type,true),e.off);
+    tags+=tag((fx+tx)/2,y,e.type,e.off);
+  });
+  const netY=i=>laneTop+(back.length+i)*22,laneTop=bottom+18;
+  if(loopPad)bottom+=18+(back.length+netUp.length)*22;
+
+  // Stage headers, named from what is in each column
+  const STAGE={phonopre:'Phono',dac:'D/A conversion',preamp:'Preamplification',subwoofer:'Subwoofer',headphones:'Headphones',speakers:'Speakers',headamp:'Headphone amp'};
+  const ROLE_STAGE={source:'Sources',power:'Amplification',control:'Switching / other'};
+  const stage=v=>['cassettedeck','recorder'].includes(v.c.type)&&v.par.length?'Recording':STAGE[v.c.type]||ROLE_STAGE[roleOf(v.c)];
+  rows.forEach((r,L)=>{
+    const cs=r.filter(v=>v.c),cx=X[L]+BW/2;
+    const lines=['Stage '+(L+1)],names=[...new Set(cs.map(stage))].join(', ').replace(/, ([^,]*)$/,' & $1').toUpperCase().split(' ');
+    names.forEach(n=>{const l=lines[lines.length-1];if(lines.length>1&&(l+' '+n).length<=21)lines[lines.length-1]+=' '+n;else lines.push(n);});
+    if(lines.length>3){lines.length=3;lines[2]=lines[2].replace(/[ ,&]*$/,'')+'…';}
+    head+=`<line x1="${cx}" x2="${cx}" y1="${HY+HH}" y2="${Math.min(...cs.map(v=>v.x-v.w/2))}" stroke="${LINE}" stroke-width="1.2" opacity=".6"/>`+panel(X[L],HY,BW,HH,'dgHd');
+    lines.forEach((l,i)=>{head+=txt(cx,HY+HH/2+(i-(lines.length-1)/2)*13.5,esc(i?l:l.toUpperCase()),11,i?'#fff':'#9fd3e6',700);});
+  });
+
+  // Bottom rows: linked pairs outside the main chain, unconnected gear, spare cartridges
+  const netStep=BW+34+tagW('Wi-Fi / Network'),netW=netStep*(net.cs.length-1)+BW;
+  const VW=Math.max(chainW,1040,netW+48);
+  const drawNet=(x,y)=>{
+    const cx=id=>x+pos(id)*netStep;
+    let s=net.cs.map((c,i)=>card(x+i*netStep,y,c)).join('');
+    net.es.filter(e=>!netUp.includes(e)).forEach(e=>{
+      const a=cx(e.from),z=cx(e.to),right=z>a,x1=right?a+BW:a,x2=right?z-3:z+BW+3;
+      s+=dim(wire([[x1,y+52],[x2,y+52]],e.type,true),e.off)+tag((x1+x2)/2+(right?1.5:-1.5),y+52,e.type,e.off);
+    });
+    netUp.forEach((e,i)=>{
+      const ends=[e.from,e.to].map(id=>{
+        if(pos(id)>=0){const px=cx(id)+BW/2+(i-(netUp.length-1)/2)*10;return[[px,y-(id===e.to?3:0)],[px,netY(i)]];}
+        const t=V.get(id),tx=X[t.L]+(VW-chainW)/2,lx=tx-14-(back.length+i)*6,ty=t.x+t.w/2-10-(back.length+i)*8;
+        return[[tx-(id===e.to?3:0),ty],[lx,ty],[lx,netY(i)]];
+      });
+      const pts=[...ends[0],...ends[1].reverse()],a=ends[0][ends[0].length-1][0],z=ends[1][0][0];
+      s+=dim(wire(pts,e.type,true),e.off)+tag((a+z)/2,netY(i),e.type,e.off);
+    });
+    return s;
+  };
+  const units=[...(net.cs.length?[{w:netW,h:Math.max(...net.cs.map(cardH)),draw:drawNet}]:[]),...pairs.map(p=>({w:BW*2+34+tagW(p.e.type),h:Math.max(cardH(p.a),cardH(p.b)),draw:(x,y)=>{
+      const x2=x+BW+34+tagW(p.e.type);
+      return card(x,y,p.a)+card(x2,y,p.b)+dim(wire([[x+BW,y+52],[x2-3,y+52]],p.e.type,true),p.e.off)+tag((x+BW+x2)/2-(p.e.type===NET?0:4),y+52,p.e.type,p.e.off);}})),
+    ...loose.map(c=>({w:BW,h:cardH(c),draw:(x,y)=>card(x,y,c)}))];
+  if(spares.length)units.push({w:BW+20,h:Math.max(104,44+spares.length*17),draw:(x,y)=>panel(x,y,BW+20,Math.max(104,44+spares.length*17),'dgCard')
+    +txt(x+BW/2+10,y+18,spares.some(c=>c.type==='tonearm')?'SPARE ARMS &amp; CARTRIDGES':'SPARE CARTRIDGES',11,'#9fd3e6',700)
+    +spares.map((c,i)=>txt(x+BW/2+10,y+40+i*17,wrapNameW(c.name,26)[0],11.5,'#fff',600)).join('')});
+  const wrap=(items,gap,max)=>items.reduce((ls,u)=>{const l=ls[ls.length-1];if(l.length&&l.reduce((s,x)=>s+x.w+gap,0)+u.w>max)ls.push([u]);else l.push(u);return ls;},[[]]);
+  let extra='';
+  if(units.length)wrap(units,G,VW-48).forEach((ln,i)=>{
+    bottom+=i?G:32;
+    let x=(VW-ln.reduce((s,u)=>s+u.w,0)-(ln.length-1)*G)/2;
+    ln.forEach(u=>{extra+=u.draw(x,bottom);x+=u.w+G;});
+    bottom+=Math.max(...ln.map(u=>u.h));
+  });
+
+  // Cable key
+  let key='',H=bottom+20;
+  const types=used.filter(Boolean);
+  if(types.length){
+    const lines=wrap(types.map(t=>({t,w:t.length*6.2+48})),0,VW-80),kw=Math.max(...lines.map(l=>l.reduce((s,u)=>s+u.w,0)));
+    key+=`<rect x="${(VW-kw)/2-12}" y="${H}" width="${kw+16}" height="${lines.length*20+8}" rx="6" fill="#0d2a3d" stroke="${LINE}"/>`;
+    lines.forEach((ln,i)=>{
+      const y=H+14+i*20;let x=(VW-ln.reduce((s,u)=>s+u.w,0))/2;
+      ln.forEach(u=>{key+=`<line x1="${x}" x2="${x+22}" y1="${y}" y2="${y}" stroke="${colOf(u.t)}" stroke-width="3"${dash(u.t)}/><text x="${x+29}" y="${y}" dominant-baseline="central" style="font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:11px;fill:#e2eef5">${esc(u.t)}<\/text>`;x+=u.w;});
+    });
+    H+=lines.length*20+8;
+  }
+  if([...nodes,...loose,...net.cs].some(c=>c.off)||[...edges,...back,...net.es,...pairs.map(p=>p.e)].some(e=>e.off)){key+=txt(VW/2,H+14,'Faded items are left out of the analysis',11,'#b9d6e3');H+=20;}
+  H+=22;
+  const markers=used.map(t=>`<marker id="${mk(t)}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${colOf(t)}"/><\/marker>`).join('');
+  const trace=`<g fill="none" stroke="#2f6f8f" opacity=".35"><path d="M${VW-190} 22h60l18 18h70M${VW-150} 36h30l16 16h84M16 ${H-60}h40l16 16v28M16 ${H-40}h24l14 14"/><circle cx="${VW-193}" cy="22" r="3"/><circle cx="${VW-153}" cy="36" r="3"/><\/g>`;
+  return `<svg class="dv-dark" width="100%" viewBox="0 0 ${Math.round(VW)} ${Math.round(H)}" xmlns="http://www.w3.org/2000/svg">${defs}<defs>${markers}<\/defs><rect width="${VW}" height="${H}" rx="12" fill="url(#dgBg)"/><rect x="8" y="8" width="${VW-16}" height="${H-16}" rx="9" fill="none" stroke="#3c7a96" stroke-width="1.2" opacity=".8"/>${trace}${txt(VW/2,34,esc(systemName()||'Hi-Fi System'),23,'#fff',800)}${txt(VW/2,59,'Signal chain diagram',13,'#9fb9c8')}<g transform="translate(${(VW-chainW)/2},0)">${head}${w}${b}${tags}<\/g>${extra}${key}<\/svg>`;
+}
+// mode: 'light' (print), 'dark' (top down on screen) or 'wide' (left to right on screen)
+function buildDiagram(mode){
+  const dark=mode!=='light';
   const W=600,BW=176,BH=50,G=20,SBW=Math.floor((Math.round(BW*1.6)-G)/2);
   // Layout follows the connections, not component types: each component sits
   // one row below the deepest component feeding it, so an iPad, laptop or NAS
@@ -2130,13 +2311,13 @@ function buildDiagram(){
   const remap=id=>{const c=components.find(x=>x.id===id);return c&&sub(c)?tt.id:id;};
   // off: left out of the analysis, drawn faded
   let edges=connections.map(cn=>({from:remap(cn.fromId),to:remap(cn.toId),type:cn.type,off:connOff(cn)})).filter(e=>e.from!==e.to);
-  edges=edges.filter((e,i)=>edges.findIndex(x=>x.from===e.from&&x.to===e.to&&x.type===e.type)===i);
+  edges=edges.filter((e,i)=>edges.findIndex(x=>x.type===e.type&&(x.from===e.from&&x.to===e.to||e.type===NET&&x.from===e.to&&x.to===e.from))===i);
   // A signal-chain diagram shows only components that are part of the chain.
   // Once any connection exists, drop orphaned (unconnected) components so
   // removing a sub-chain's connections removes its boxes too. With no
   // connections at all, fall back to showing every component.
   const connIds=new Set();edges.forEach(e=>{connIds.add(e.from);connIds.add(e.to);});
-  const nodes=edges.length?components.filter(c=>connIds.has(c.id)&&!sub(c)):components.filter(c=>c.type!=='cartridge'&&c.type!=='tonearm');
+  let nodes=edges.length?components.filter(c=>connIds.has(c.id)&&!sub(c)):components.filter(c=>c.type!=='cartridge'&&c.type!=='tonearm');
 
   // No connections yet: show a guessed chain in signal-flow order, unlabeled
   if(!edges.length){
@@ -2144,6 +2325,34 @@ function buildDiagram(){
     const grp=c=>['streamer','dac','cdplayer','tv','computer'].includes(c.type)?0:['turntable','phonopre'].includes(c.type)?1:2;
     const seq=[...nodes].sort((a,b)=>grp(a)-grp(b)||(typeFlowOrder[a.type]??99)-(typeFlowOrder[b.type]??99));
     edges=seq.slice(1).map((c,i)=>({from:seq[i].id,to:c.id,type:null}));
+  }
+
+  if(!nodes.length)return '';
+  // Gear outside the chain is shown apart from it: anything with no connections, and
+  // a lone linked pair (e.g. a server and its router) when there is a longer chain
+  const loose=components.filter(c=>!sub(c)&&!nodes.includes(c)&&!['cartridge','tonearm','cables'].includes(c.type));
+  const pairs=[],deg=id=>edges.filter(e=>e.from===id||e.to===id).length;
+  const lone=edges.filter(e=>deg(e.from)===1&&deg(e.to)===1);
+  if(lone.length<edges.length)lone.forEach(e=>{
+    const [a,b]=[e.from,e.to].map(id=>nodes.find(c=>c.id===id));
+    pairs.push({a,b,e});nodes=nodes.filter(c=>c!==a&&c!==b);edges=edges.filter(x=>x!==e);
+  });
+  // Wide only: a router, switch or server ("Other", network cables only) and the network-only
+  // gear linked to it aren't audio stages, so they go in the bottom row with a line to the chain
+  const net={cs:[],es:[]};
+  if(mode==='wide'){
+    const at=id=>edges.filter(e=>e.from===id||e.to===id),end=(e,id)=>nodes.find(c=>c.id===(e.from===id?e.to:e.from));
+    const only=c=>at(c.id).every(e=>e.type===NET),out=c=>['speakers','subwoofer','headphones'].includes(c.type);
+    const ok=c=>only(c)&&!out(c)&&!at(c.id).some(e=>{const o=end(e,c.id);return only(o)&&out(o);});
+    const cs=nodes.filter(c=>c.type==='other'&&ok(c));
+    for(const c of cs)at(c.id).forEach(e=>{const o=end(e,c.id);if(ok(o)&&!cs.includes(o))cs.push(o);});
+    if(cs.length&&cs.length<nodes.length){
+      const inNet=e=>cs.some(c=>c.id===e.from||c.id===e.to);
+      cs.sort((a,b)=>at(a.id).length-at(b.id).length);
+      if(cs.length>2)cs.splice(1,0,cs.pop());   // busiest one second, so it sits beside two others
+      net.cs=cs;net.es=edges.filter(inNet);
+      nodes=nodes.filter(c=>!cs.includes(c));edges=edges.filter(e=>!inNet(e));
+    }
   }
 
   // Set aside any connection that closes a loop (e.g. amp rec-out -> tape deck -> amp) so the
@@ -2249,7 +2458,12 @@ function buildDiagram(){
     computer:rc=>SH+'<rect x="16" y="6" width="64" height="40" rx="2.5" fill="#334155"/><rect x="19" y="9" width="58" height="34" rx="1" fill="#0f172a"/><rect x="23" y="13" width="24" height="3" rx="1" fill="'+rc+'"/><rect x="23" y="19" width="40" height="2" rx="1" fill="#475569"/><rect x="23" y="24" width="32" height="2" rx="1" fill="#475569"/><rect x="23" y="33" width="50" height="5" rx="1" fill="#1e293b"/><rect x="23" y="34.5" width="18" height="2" rx="1" fill="'+rc+'"/><polygon points="8,47 88,47 84,53 12,53" fill="#64748b"/><rect x="40" y="47" width="16" height="1.6" rx=".8" fill="#334155"/><rect x="92" y="20" width="18" height="32" rx="3" fill="#0f172a"/><rect x="94" y="24" width="14" height="23" rx="1" fill="#1e293b"/><circle cx="101" cy="35.5" r="4" fill="none" stroke="'+rc+'" stroke-width="1.2"/><circle cx="101" cy="35.5" r="1.2" fill="'+rc+'"/>',
     other:rc=>SH+'<rect x="24" y="18" width="72" height="30" rx="3" fill="#1e293b"/><rect x="24" y="18" width="72" height="3" rx="1" fill="#334155"/><circle cx="34" cy="33" r="2" fill="'+rc+'"/><rect x="42" y="31.5" width="26" height="3" rx="1.5" fill="#475569"/>'+ft(30,82,48)
   };
-  const art=(c,cx,y,rc)=>{const k=c.type==='subwoofer'||c.type==='speakers'&&/\bsub|subwoofer|\bSB-|\bPB-/i.test(c.name)?'sub':(ARTS[c.type]?c.type:'other');return '<g transform="translate('+(cx-54)+','+(y+10)+') scale(0.9)">'+ARTS[k](rc)+'<\/g>';};
+  // On the dark cards the drawings get a light behind them and metal/wood shading
+  const shade=(id,a,b)=>`<linearGradient id="dg${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+  const defs=dark?`<defs>${shade('Card','#1d5266','#113044')}${shade('Hd','#1c4a60','#12324a')}${shade('Blk','#465162','#0a0e15')}${shade('Drk','#5a667a','#141b27')}${shade('Slv','#f8fafc','#9aa7b8')}${shade('Wd1','#c08a5a','#8f6038')}${shade('Wd2','#94623a','#54351d')}<radialGradient id="dgLit"><stop offset="0" stop-color="#a5dcf0" stop-opacity=".5"/><stop offset="1" stop-color="#a5dcf0" stop-opacity="0"/></radialGradient><radialGradient id="dgBg" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#0c2c44"/><stop offset="1" stop-color="#050d1c"/></radialGradient></defs>`:'';
+  const LIT={'#0f172a':'Blk','#1e293b':'Drk','#e2e8f0':'Slv','#a3734b':'Wd1','#7c5434':'Wd2'};
+  const art=(c,cx,y,rc,glow)=>dark?`<ellipse cx="${cx}" cy="${y+40}" rx="${glow}" ry="32" fill="url(#dgLit)"/>`+plainArt(c,cx,y,rc).replace(/fill="(#\w{6})"/g,(m,h)=>LIT[h]?`fill="url(#dg${LIT[h]})"`:m):plainArt(c,cx,y,rc);
+  const plainArt=(c,cx,y,rc)=>{const k=c.type==='subwoofer'||c.type==='speakers'&&/\bsub|subwoofer|\bSB-|\bPB-/i.test(c.name)?'sub':(ARTS[c.type]?c.type:'other');return '<g transform="translate('+(cx-54)+','+(y+10)+') scale(0.9)">'+ARTS[k](rc)+'<\/g>';};
 
   // Box renderer — accepts optional width; the stripe and icon take the role colour
   const box=(x,y,c,rc,w=BW)=>{
@@ -2257,14 +2471,14 @@ function buildDiagram(){
     const mc=Math.max(10,Math.floor((w-16)/7));
     const lines=wrapNameW(c.name,mc);
     const bh=boxH(c,w);
-    let inner=art(c,cx,y,rc);
-    inner+=`<text class="dv-sub" x="${cx}" y="${y+46+ART}" text-anchor="middle" dominant-baseline="central" style="font-size:8.5px;font-weight:700;letter-spacing:1px;fill:#64748b">${esc(typeLabels[c.type].toUpperCase())}</text>`;
+    let inner=art(c,cx,y,rc,w*.42);
+    inner+=`<text class="dv-sub" x="${cx}" y="${y+46+ART}" text-anchor="middle" dominant-baseline="central" style="font-size:8.5px;font-weight:700;letter-spacing:1px;fill:${dark?'#b9d6e3':'#64748b'}">${esc(typeLabels[c.type].toUpperCase())}</text>`;
     lines.forEach((ln,i)=>{inner+=`<text class="dv-title" x="${cx}" y="${y+62+ART+i*16}" text-anchor="middle" dominant-baseline="central">${ln}</text>`;});
     if(c.type==='turntable'){
       const smc=Math.floor((w-16)/5.5);
       if(ttSubs.length>0){
         const divY=y+76+ART+(lines.length>1?16:0)-4;
-        inner+=`<line x1="${x+10}" x2="${x+w-10}" y1="${divY}" y2="${divY}" stroke="#e2e8f0" stroke-width="1"/>`;
+        inner+=`<line x1="${x+10}" x2="${x+w-10}" y1="${divY}" y2="${divY}" stroke="${dark?'#5b9bb5':'#e2e8f0'}" stroke-width="1"/>`;
         ttSubs.forEach((s,i)=>{inner+=`<text class="dv-sub" x="${cx}" y="${divY+11+i*17}" text-anchor="middle" dominant-baseline="central" style="font-size:9px;">${esc(s.mark+wrapNameW(s.c.name,smc)[0])}</text>`;});
       }
     }
@@ -2273,7 +2487,7 @@ function buildDiagram(){
   };
 
   // Colour by role in the chain; an "Other" device is a source if nothing feeds it, otherwise pre/control
-  const ROLE={source:'#6366f1',convert:'#0d9488',control:'#d97706',power:'#e11d48',output:'#475569'};
+  const ROLE=dark?{source:'#818cf8',convert:'#2dd4bf',control:'#fbbf24',power:'#fb7185',output:'#94a3b8'}:{source:'#6366f1',convert:'#0d9488',control:'#d97706',power:'#e11d48',output:'#475569'};
   const ROLE_LABEL={source:'Source',convert:'Converter',control:'Pre / control',power:'Amplifier',output:'Output'};
   const roleOf=c=>{
     const t=c.type;
@@ -2287,9 +2501,13 @@ function buildDiagram(){
 
   // Every connection gets its own line, coloured by cable type, with a key below.
   // Wireless links are dashed.
-  const CABLE={'RCA single-ended':'#dc2626','XLR balanced':'#ca8a04','USB':'#7c3aed','Optical / TOSLINK':'#ea580c','AES/EBU':'#2563eb','I2S':'#db2777','Speaker wire':'#334155','Phono / RCA':'#b45309','Coaxial S/PDIF':'#16a34a','HDMI / I2S':'#0891b2','Bluetooth':'#0284c7','Wi-Fi / Network':'#65a30d'};
+  const CABLE=dark?{'RCA single-ended':'#ff5a5f','XLR balanced':'#facc15','USB':'#b98cff','Optical / TOSLINK':'#fb923c','AES/EBU':'#4db5ff','I2S':'#f472b6','Speaker wire':'#ffffff','Phono / RCA':'#f0a35e','Coaxial S/PDIF':'#4ade80','HDMI / I2S':'#22d3ee','Bluetooth':'#60a5fa','Wi-Fi / Network':'#a3e635'}
+    :{'RCA single-ended':'#dc2626','XLR balanced':'#ca8a04','USB':'#7c3aed','Optical / TOSLINK':'#ea580c','AES/EBU':'#2563eb','I2S':'#db2777','Speaker wire':'#334155','Phono / RCA':'#b45309','Coaxial S/PDIF':'#16a34a','HDMI / I2S':'#0891b2','Bluetooth':'#0284c7','Wi-Fi / Network':'#65a30d'};
   const colOf=t=>CABLE[t]||'#94a3b8',dash=t=>t==='Bluetooth'||t==='Wi-Fi / Network'?' stroke-dasharray="5 3"':'';
   const PAIR=t=>t==='Speaker wire'||t==='XLR balanced';
+
+  const SHORT={'RCA single-ended':'RCA','XLR balanced':'XLR','USB':'USB','Optical / TOSLINK':'OPT','AES/EBU':'AES/EBU','I2S':'I2S','Speaker wire':'SPK WIRE','Phono / RCA':'PHONO RCA','Coaxial S/PDIF':'COAX','HDMI / I2S':'HDMI','Bluetooth':'BT','Wi-Fi / Network':'NET'};
+  if(mode==='wide')return drawWide({nodes,rows,nL,V,edges,back,loose,pairs,net,ttSubs,spares,art,wrapNameW,roleOf,ROLE,colOf,dash,SHORT,defs});
 
   // Ports: spread a box's incoming lines across its top edge and its outgoing
   // lines across its bottom edge, ordered by where the other end sits
@@ -2320,14 +2538,13 @@ function buildDiagram(){
   const used=[...new Set([...edges,...back].map(e=>e.type))];
   const mk=t=>'da'+used.indexOf(t);
   const ARR=`<defs>${used.map(t=>`<marker id="${mk(t)}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="${PAIR(t)?2.2:4}" markerHeight="${PAIR(t)?2.2:4}" orient="auto-start-reverse"><path d="M2 2L8 5L2 8" fill="none" stroke="${colOf(t)}" stroke-width="1.5" stroke-linecap="round"/></marker>`).join('')}</defs>`;
-  const SHORT={'RCA single-ended':'RCA','XLR balanced':'XLR','USB':'USB','Optical / TOSLINK':'OPT','AES/EBU':'AES/EBU','I2S':'I2S','Speaker wire':'SPK WIRE','Phono / RCA':'PHONO RCA','Coaxial S/PDIF':'COAX','HDMI / I2S':'HDMI','Bluetooth':'BT','Wi-Fi / Network':'NET'};
-  const wire=(pts,t,arrow)=>{const P=pts.map(q=>q.join(',')).join(' '),m=arrow?` marker-end="url(#${mk(t)})"`:'';
-    return PAIR(t)?`<polyline fill="none" stroke="${colOf(t)}" stroke-width="5" points="${P}"${m}/><polyline fill="none" stroke="#fff" stroke-width="1.6" points="${arrow?pts.map((q,i)=>i===pts.length-1?[q[0],q[1]-7]:q).map(q=>q.join(',')).join(' '):P}"/>`
+  const wire=(pts,t,arrow,start=arrow)=>{const P=pts.map(q=>q.join(',')).join(' '),m=(arrow?` marker-end="url(#${mk(t)})"`:'')+(start&&t===NET?` marker-start="url(#${mk(t)})"`:'');
+    return PAIR(t)?`<polyline fill="none" stroke="${colOf(t)}" stroke-width="5" points="${P}"${m}/><polyline fill="none" stroke="${dark?'#0a1b2c':'#fff'}" stroke-width="1.6" points="${arrow?pts.map((q,i)=>i===pts.length-1?[q[0],q[1]-7]:q).map(q=>q.join(',')).join(' '):P}"/>`
       :`<polyline fill="none" stroke="${colOf(t)}" stroke-width="2"${dash(t)} points="${P}"${m}/>`;};
   let pills='';
   const dim=(s,off)=>off?`<g opacity=".3">${s}</g>`:s;
   const pill=(x,y,t,off)=>{if(!t)return;const s=SHORT[t]||t.split(' ')[0].toUpperCase(),w=s.length*6+12;
-    pills+=dim(`<rect x="${x-w/2}" y="${y-7}" width="${w}" height="14" rx="7" fill="#fff" stroke="${colOf(t)}" stroke-width="1.25"/><text x="${x}" y="${y+0.5}" text-anchor="middle" dominant-baseline="central" style="font-family:ui-monospace,Menlo,monospace;font-size:8.5px;font-weight:700;fill:${colOf(t)}">${esc(s)}</text>`,off);};
+    pills+=dim(`<rect x="${x-w/2}" y="${y-7}" width="${w}" height="14" rx="7" fill="${dark?'#0b2233':'#fff'}" stroke="${colOf(t)}" stroke-width="1.25"/><text x="${x}" y="${y+0.5}" text-anchor="middle" dominant-baseline="central" style="font-family:ui-monospace,Menlo,monospace;font-size:8.5px;font-weight:700;fill:${colOf(t)}">${esc(s)}</text>`,off);};
 
   rows.forEach((r,L)=>r.forEach(v=>{
     if(v.c){b+=dim(box(v.x-v.w/2,rowY[L],v.c,ROLE[roleOf(v.c)],v.w),v.c.off);ext(v.x-v.w/2,v.x+v.w/2);}
@@ -2337,8 +2554,8 @@ function buildDiagram(){
     const rb=rowY[L-1]+rowH[L-1],top=rowY[L];
     rows[L].forEach(v=>v.par.forEach(q=>{
       const t=q.e.type,y0=bot(q.v),k=jogs[L].indexOf(q);
-      if(k<0)p+=dim(wire([[q.x1,y0],[q.x2,top]],t,!!v.c),q.e.off);
-      else{const y=rb+40+(multi(L)?16:0)+k*6;p+=dim(wire([[q.x1,y0],[q.x1,y],[q.x2,y],[q.x2,top]],t,!!v.c),q.e.off);}
+      if(k<0)p+=dim(wire([[q.x1,y0],[q.x2,top]],t,!!v.c,!!q.v.c),q.e.off);
+      else{const y=rb+40+(multi(L)?16:0)+k*6;p+=dim(wire([[q.x1,y0],[q.x1,y],[q.x2,y],[q.x2,top]],t,!!v.c,!!q.v.c),q.e.off);}
       if(q.v.c)pill(q.x1,rb+20+(q.v.outs.length>1?(q.v.outs.indexOf(q)%2)*16:0),t,q.e.off);
     }));
   }
@@ -2380,14 +2597,15 @@ function buildDiagram(){
   // Role key: what the box stripes mean
   const roles=Object.keys(ROLE).filter(r=>nodes.some(c=>roleOf(c)===r));
   {let x=(VW-roles.length*96)/2;roles.forEach(r=>{key+=`<rect x="${x}" y="${H-5}" width="4" height="10" rx="1" fill="${ROLE[r]}"/><text class="dv-label" x="${x+10}" y="${H}" dominant-baseline="central">${ROLE_LABEL[r]}</text>`;x+=96;});H+=24;}
-  // Spare tonearms and cartridges (unticked): a wrapped list, so many fit
-  if(spares.length){
+  // Wrapped lists under the key, so many fit: unconnected gear, then unticked tonearms and cartridges
+  const list=(title,names)=>{
+    if(!names.length)return;
     const ctx=document.createElement('canvas').getContext('2d');
     if(ctx)ctx.font="10px 'Plus Jakarta Sans',sans-serif";
     const tw=t=>ctx?ctx.measureText(t).width:t.length*6;
-    key+=`<text class="dv-label" x="${VW/2}" y="${H}" text-anchor="middle" dominant-baseline="central" style="font-weight:700;">Spare ${spares.some(c=>c.type==='tonearm')?'tonearms and cartridges':'cartridges'} (not in this analysis)</text>`;
+    key+=`<text class="dv-label" x="${VW/2}" y="${H}" text-anchor="middle" dominant-baseline="central" style="font-weight:700;">${title}</text>`;
     H+=18;
-    const items=spares.map(c=>{const t=(c.type==='tonearm'?'⟳ ':'◆ ')+c.name;return{t,w:Math.ceil(tw(t))+24};});
+    const items=names.map(t=>({t,w:Math.ceil(tw(t))+24}));
     const lines=[[]];let lw=0;
     items.forEach(it=>{if(lw+it.w>VW-20&&lines[lines.length-1].length){lines.push([]);lw=0;}lines[lines.length-1].push(it);lw+=it.w;});
     lines.forEach(ln=>{
@@ -2396,9 +2614,11 @@ function buildDiagram(){
       H+=16;
     });
     H+=10;
-  }
+  };
+  list('Outside the signal chain',[...pairs.map(p=>`${p.a.name} ${p.e.type===NET?'↔':'→'} ${p.b.name} (${p.e.type})`),...loose.map(c=>c.name)]);
+  list(`Spare ${spares.some(c=>c.type==='tonearm')?'tonearms and cartridges':'cartridges'} (not in this analysis)`,spares.map(c=>(c.type==='tonearm'?'⟳ ':'◆ ')+c.name));
   if(nodes.some(c=>c.off)||[...edges,...back].some(e=>e.off)){key+=`<text class="dv-label" x="${VW/2}" y="${H-6}" text-anchor="middle" dominant-baseline="central">Faded items are left out of the analysis</text>`;H+=16;}
-  return `<svg width="100%" viewBox="0 0 ${Math.round(VW)} ${H}" xmlns="http://www.w3.org/2000/svg">${ARR}<g transform="translate(${Math.round(tx)},0)">${p}${b}${pills}</g>${key}</svg>`;
+  return `<svg${dark?' class="dv-dark"':''} width="100%" viewBox="0 0 ${Math.round(VW)} ${H}" xmlns="http://www.w3.org/2000/svg">${dark?`${defs}<rect width="${Math.round(VW)}" height="${H}" rx="12" fill="url(#dgBg)"/>`:''}${ARR}<g transform="translate(${Math.round(tx)},0)">${p}${b}${pills}</g>${key}</svg>`;
 }
 renderAll();
 updateHint();
@@ -2855,7 +3075,7 @@ h2{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;c
 <ul class="comp-list">${compList}</ul>
 ${scoreEl&&scoreEl.querySelector('.score-row')?'<h2>Compatibility Scores</h2>'+scoreEl.querySelector('.score-row').outerHTML+(scoreEl.querySelector('.score-bd')?scoreEl.querySelector('.score-bd').outerHTML:''):''}
 <h2>Signal Chain Diagram</h2>
-<div class="diagram-wrap">${diagramEl&&diagramEl.innerHTML?diagramEl.innerHTML:'<p style="color:#94a3b8;font-size:13px;font-style:italic;">Diagram not generated. Click Generate Signal Chain Diagram before printing.</p>'}</div>
+<div class="diagram-wrap">${diagramEl&&diagramEl.innerHTML?buildDiagram('light'):'<p style="color:#94a3b8;font-size:13px;font-style:italic;">Diagram not generated. Click Generate Signal Chain Diagram before printing.</p>'}</div>
 <div class="page-break"></div>
 <h2>Component Specifications</h2>
 <div>${specsEl&&specsEl.innerHTML?specsEl.innerHTML:'<p style="color:#94a3b8;font-size:13px;font-style:italic;">Run the analysis first.</p>'}</div>
