@@ -446,6 +446,13 @@ select {
   text-transform: uppercase; padding: 3px 8px; border-radius: 6px; flex-shrink: 0;
 }
 
+/* The badge in the component list is a type picker: a see-through select lies over it */
+.comp-type-pick { position:relative; flex-shrink:0; display:inline-flex; border-radius:6px; }
+.comp-type-pick select { position:absolute; inset:-6px 0; width:100%; height:calc(100% + 12px); min-width:0; padding:0; opacity:0; cursor:pointer; font-size:16px; }
+.comp-type-pick .comp-badge::after { content:'▾'; margin-left:5px; }
+.comp-type-pick:hover .comp-badge { box-shadow:0 0 0 1px currentColor; }
+.comp-type-pick:focus-within { outline:2px solid #2563eb; outline-offset:2px; }
+
 .badge-amp       { background:#eff6ff; color:#1d4ed8; }
 .badge-poweramp  { background:#eef2ff; color:#4338ca; }
 .badge-avr       { background:#f0fdfa; color:#115e59; }
@@ -470,6 +477,7 @@ select {
 .badge-other     { background:#fdf4ff; color:#7e22ce; }
 
 .comp-name { font-size: 14px; font-weight: 500; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--text); }
+@media(max-width:600px){ .comp-name { white-space:normal; font-size:13px; line-height:1.3; } }
 
 .btn-remove {
   background: none; border: none; color: var(--text-3);
@@ -1521,6 +1529,18 @@ function addComponent(picked){
   renderAll();
   autoSave();
 }
+// Correct a component's type in the list; its name, cables and tick are kept
+function setCompType(id,type){
+  const c=components.find(x=>x.id===id);if(!c)return;
+  c.type=type;
+  renderAll();
+  if(document.getElementById('diagram-panel').style.display==='block')updateDiagram();
+  autoSave();
+}
+function typeOptions(type){
+  const tt=components.some(c=>c.type==='turntable');
+  return Array.from(document.getElementById('comp-type').options).map(o=>`<option value="${o.value}"${o.value===type?' selected':''}${o.value==='tonearm'&&!tt&&type!=='tonearm'?' disabled':''}>${o.value==='tonearm'&&tt?'Tonearm':esc(o.textContent)}<\/option>`).join('');
+}
 function removeComponent(id){
   const i=components.findIndex(c=>c.id===id);if(i>-1)components.splice(i,1);
   connections.filter(c=>c.fromId===id||c.toId===id).forEach(c=>{const j=connections.findIndex(x=>x.id===c.id);if(j>-1)connections.splice(j,1);});
@@ -1928,7 +1948,7 @@ li strong{color:#1e293b;font-size:11px;text-transform:uppercase;letter-spacing:.
 function renderComponents(){
   const el=document.getElementById('comp-list');
   if(components.length===0){el.innerHTML='<div class="empty">No components yet.<br>Add at least two to begin.</div>';return;}
-  el.innerHTML=`<div class="components-list">${components.map(c=>`<div class="comp-entry fadein${c.off?' is-off':''}"><input type="checkbox" class="inc-toggle"${c.off?'':' checked'} onchange="toggleIncluded('comp',${c.id})" title="Include in analysis" aria-label="Include ${esc(c.name)} in the analysis"><span class="comp-badge badge-${c.type}">${typeLabels[c.type]}</span><span class="comp-name">${esc(c.name)}</span><button class="btn-remove" onclick="removeComponent(${c.id})" title="Remove">✕</button></div>`).join('')}</div>${components.length>=2?'<p class="inc-hint">Untick anything you&rsquo;re not using right now, such as a spare DAC or a second cable, to leave it out of the analysis without removing it.<\/p>':''}`;
+  el.innerHTML=`<div class="components-list">${components.map(c=>`<div class="comp-entry fadein${c.off?' is-off':''}"><input type="checkbox" class="inc-toggle"${c.off?'':' checked'} onchange="toggleIncluded('comp',${c.id})" title="Include in analysis" aria-label="Include ${esc(c.name)} in the analysis"><span class="comp-type-pick" title="Change type"><span class="comp-badge badge-${c.type}">${typeLabels[c.type]}</span><select onchange="setCompType(${c.id},this.value)" aria-label="Type of ${esc(c.name)}">${typeOptions(c.type)}</select></span><span class="comp-name">${esc(c.name)}</span><button class="btn-remove" onclick="removeComponent(${c.id})" title="Remove">✕</button></div>`).join('')}</div>${components.length>=2?'<p class="inc-hint">Untick anything you&rsquo;re not using right now, such as a spare DAC or a second cable, to leave it out of the analysis without removing it.<\/p>':''}`;
 }
 function renderConnections(){
   const el=document.getElementById('conn-list');if(!el)return;
@@ -2307,7 +2327,10 @@ function buildDiagram(mode){
   // Tonearm and cartridge render inside the turntable box, so their connections
   // count as the turntable's.
   const tt=components.find(c=>c.type==='turntable');
-  const sub=c=>tt&&(c.type==='cartridge'||c.type==='tonearm');
+  // A "cartridge" with speaker wire on it is something else added under the wrong type
+  // (e.g. a speaker switch), so it gets its own box instead of rewiring the turntable
+  const armPart=c=>(c.type==='cartridge'||c.type==='tonearm')&&!connections.some(n=>n.type==='Speaker wire'&&(n.fromId===c.id||n.toId===c.id));
+  const sub=c=>tt&&armPart(c);
   const remap=id=>{const c=components.find(x=>x.id===id);return c&&sub(c)?tt.id:id;};
   // off: left out of the analysis, drawn faded
   let edges=connections.map(cn=>({from:remap(cn.fromId),to:remap(cn.toId),type:cn.type,off:connOff(cn)})).filter(e=>e.from!==e.to);
@@ -2415,9 +2438,9 @@ function buildDiagram(mode){
 
   // Ticked tonearms and cartridges are listed inside the turntable box; unticked
   // spares go in their own list under the key (some people own many cartridges)
-  const listed=t=>components.filter(c=>c.type===t&&!c.off);
+  const listed=t=>components.filter(c=>armPart(c)&&c.type===t&&!c.off);
   const ttSubs=[...listed('tonearm').map(c=>({c,mark:'⟳ '})),...listed('cartridge').map(c=>({c,mark:'◆ '}))];
-  const spares=components.filter(c=>(c.type==='tonearm'||c.type==='cartridge')&&c.off).sort((a,b)=>(a.type==='tonearm'?0:1)-(b.type==='tonearm'?0:1));
+  const spares=components.filter(c=>armPart(c)&&c.off).sort((a,b)=>(a.type==='tonearm'?0:1)-(b.type==='tonearm'?0:1));
 
   // Box height — accepts optional width (defaults to BW), affects line-wrapping estimate
   const boxH=(c,w=BW)=>{
