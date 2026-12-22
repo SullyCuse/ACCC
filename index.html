@@ -2965,7 +2965,7 @@ function submitCorrectionToNetlify(correctedSpecsText){
       'db-upsert-sql':sqlLines.join('\n')
     }).toString();
 
-    fetch('/index.html',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});
   }catch(e){/* silent */}
 }
 
