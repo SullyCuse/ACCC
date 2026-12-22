@@ -1471,11 +1471,13 @@ select {
 </div>
 
 <!-- HIDDEN SPEC CORRECTION FORM (Netlify Forms) -->
-<form name="spec-correction" data-netlify="true" style="display:none;">
+<form name="spec-correction" data-netlify="true" netlify-honeypot="comments" style="display:none;">
   <input type="hidden" name="form-name" value="spec-correction">
   <input type="text" name="component-name">
   <textarea name="changes-summary"></textarea>
   <textarea name="db-upsert-sql"></textarea>
+  <!-- Spam trap: bots fill it, the page never sends it; Netlify drops any submission where it isn't empty -->
+  <textarea name="comments"></textarea>
 </form>
 
 <!-- COOKIE BANNER -->
@@ -2963,7 +2965,7 @@ function submitCorrectionToNetlify(correctedSpecsText){
       'db-upsert-sql':sqlLines.join('\n')
     }).toString();
 
-    fetch('/index.html',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});
   }catch(e){/* silent */}
 }
 
