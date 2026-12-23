@@ -44,7 +44,7 @@ Components:
 
 Connections:
 - One per cable, from the component sending the signal to the one receiving it (follow arrowheads; without arrows, sources feed amplifiers and amplifiers feed speakers). from and to are 0-based positions in your components list.
-- type, the closest of: ${CONN_TYPES.join(", ")}. Map labels: SPK WR or speaker cable = Speaker wire; COAX = Coaxial S/PDIF; OPT or TOSLINK = Optical / TOSLINK; HDMI or eARC = HDMI / I2S; Ethernet, LAN or network = Wi-Fi / Network; SUB or LFE cable = RCA single-ended; a turntable's output cable = Phono / RCA.
+- type, the closest of: ${CONN_TYPES.join(", ")}. Map labels: SPK WR or speaker cable = Speaker wire; COAX = Coaxial S/PDIF; OPT or TOSLINK = Optical / TOSLINK; HDMI or eARC = HDMI / I2S; Ethernet, LAN or network = Wi-Fi / Network; SUB or LFE cable = RCA single-ended; a turntable's output cable = Phono / RCA; cables to headphones = the matching Headphone type (1/8-inch = 3.5 mm, 1/4-inch = 6.35 mm, Pentaconn = 4.4 mm balanced), or Headphone 6.35 mm plus a note when no plug is given.
 - When two components are joined by cables of different types (e.g. HDMI and optical from a TV to a receiver), list each cable. Never list the same cable type twice between the same pair.
 
 notes: short plain sentences for anything the user should check, such as a label you could not read, a cable you could not place, or a model name that looks cut off. If the file does not show an audio system, return empty lists and say so in notes.`;
