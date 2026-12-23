@@ -433,6 +433,7 @@ select {
 /* My systems row (same pills) */
 .type-pill[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
 .sys-new { border-style: dashed; color: var(--blue); }
+.type-pill.sys-unsaved, .type-pill.sys-unsaved:hover { background: var(--blue); border-color: var(--blue); color: #fff; cursor: default; }
 .sys-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; margin-left: 7px; }
 .sys-link { font: 600 12px var(--font); color: var(--blue); background: none; border: 0; padding: 6px 8px; cursor: pointer; }
 .sys-link:hover { text-decoration: underline; }
@@ -1721,7 +1722,11 @@ async function importDiagram(input){
     let d;try{d=JSON.parse(raw);}catch(e){throw new Error('The import took too long or failed. Please try again.');}
     if(d.error)throw new Error(d.error);
     if(!d.components||!d.components.length)throw new Error(d.notes&&d.notes.length?d.notes.join(' '):'No components were found in that file.');
+    // A system just created and still empty takes the import; otherwise it opens
+    // as a new unsaved one, so it can't overwrite a save
+    const into=!components.length&&_sysId&&getSystem(_sysId);
     restoreSystem(d);
+    if(into){_sysId=into.id;showSystemName(into.name);autoSave();}
     const n=d.components.length,m=d.connections.length;
     const notes=(d.notes||[]).length?'<ul style="margin:6px 0 0 18px;">'+d.notes.map(x=>'<li>'+esc(x)+'<\/li>').join('')+'<\/ul>':'';
     show('<strong>Imported '+n+' component'+(n===1?'':'s')+' and '+m+' connection'+(m===1?'':'s')+'.<\/strong> Check each name and cable type below before you analyze, since the import can misread labels.'+notes);
@@ -1789,7 +1794,7 @@ async function refreshFingerprints(){
 }
 function autoSave(){
   if(_sysId&&!getSystem(_sysId))_sysId=null;   // deleted in another tab
-  if(_sysId&&components.length&&patchSystem(_sysId,{...serializeSystem(),name:systemName(),savedAt:new Date().toISOString(),pending:true}))scheduleFingerprints();
+  if(_sysId&&patchSystem(_sysId,{...serializeSystem(),name:systemName(),savedAt:new Date().toISOString(),pending:true}))scheduleFingerprints();
   renderSystems();
 }
 function newSystemId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
@@ -1849,9 +1854,9 @@ function openSystem(s){
   else document.querySelector('#sys-pills [aria-pressed="true"]').focus({preventScroll:true});
 }
 function pickSystem(id){
-  if(id&&id===_sysId)return;
+  if(id===_sysId)return;
   if(!_sysId&&components.length){_sysNext=id;setSysMode('leave');return;}
-  openSystem(id&&getSystem(id));
+  openSystem(getSystem(id));
 }
 function duplicateSystem(){
   const s=getSystem(_sysId);if(!s)return;
@@ -1871,7 +1876,7 @@ function deleteSystem(){
   delete _sysAlerts[id];
   openSystem();
 }
-function setSysMode(mode){_sysMode=mode;renderSystems();}
+function setSysMode(mode){_sysMode=mode;document.getElementById('sys-panel').innerHTML='';renderSystems();}
 function sysBox(inner){return `<div style="font-size:13px;color:var(--text-2);background:var(--blue-lt);border:1px solid var(--border);border-radius:8px;padding:10px 14px;line-height:1.6;margin-top:10px;">${inner}<\/div>`;}
 function renderSystems(){
   const bar=document.getElementById('saved-bar'),list=readSystems(),unsaved=!_sysId&&components.length>0;
@@ -1879,8 +1884,8 @@ function renderSystems(){
   bar.style.display='block';
   const pill=(label,on,click)=>`<button type="button" class="type-pill" aria-pressed="${on}" onclick="${click}">${label}<\/button>`;
   document.getElementById('sys-pills').innerHTML=list.map(s=>pill(esc(s.name)+(_sysAlerts[s.id]?'<span class="sys-dot" role="img" aria-label="has new spec data"><\/span>':''),s.id===_sysId,`pickSystem('${s.id}')`)).join('')
-    +(unsaved?pill('Unsaved system',true,''):'')
-    +(unsaved||_sysId?`<button type="button" class="type-pill sys-new" onclick="pickSystem(null)">+ New system<\/button>`:'');
+    +(unsaved?'<span class="type-pill sys-unsaved">New system (not saved yet)<\/span>'
+      :`<button type="button" class="type-pill sys-new" onclick="setSysMode('new')">+ New system<\/button>`);
   document.getElementById('sys-alerts').innerHTML=list.filter(s=>_sysAlerts[s.id]).map(s=>{
     const a=_sysAlerts[s.id],when=savedDate(s),parts=[];
     if(a.added.length)parts.push(`${nameList(a.added)} now ${a.added.length===1?'has':'have'} verified specs from our database`);
@@ -1895,6 +1900,15 @@ function renderSystems(){
       if(!err){showSystemName(name);setSysMode('');}
       return err;
     });
+  }else if(_sysMode==='new'&&!unsaved){
+    // Named first, so everything added to it is saved from the start
+    if(!el.querySelector('form'))nameForm(el,'','Create','',name=>{
+      const err=nameError(name);if(err)return err;
+      openSystem();
+      const failed=addSystem(name);if(failed)return failed;
+      _sysNote=`<strong>${esc(name)} is ready.<\/strong> Add its components below. ${SAVED_NOTE}`;setSysMode('');
+      return '';
+    });
   }else if(_sysMode==='save'&&unsaved){
     if(!el.querySelector('form'))nameForm(el,systemName(),'Save','',name=>{
       const err=nameError(name)||addSystem(name);
@@ -1905,11 +1919,11 @@ function renderSystems(){
     el.innerHTML=confirmBox(`Delete <strong>${esc(cur.name)}<\/strong> from this browser? This can&rsquo;t be undone.`,'Delete','deleteSystem()');
   }else if(_sysMode==='leave'&&unsaved){
     const next=list.find(s=>s.id===_sysNext);
-    el.innerHTML=confirmBox(`This system isn&rsquo;t saved. Leave it and ${next?`open <strong>${esc(next.name)}<\/strong>`:'start a new one'}?`,'Leave without saving','openSystem(getSystem(_sysNext))');
+    el.innerHTML=sysBox(`<div style="margin-bottom:8px;">Your new system isn&rsquo;t saved yet. Save it before you open <strong>${next?esc(next.name):'another one'}<\/strong>?<\/div><button type="button" class="btn btn-blue btn-sm" onclick="setSysMode('save')">Name and save it<\/button> <button type="button" class="btn btn-sm" onclick="openSystem(getSystem(_sysNext))">Leave without saving<\/button> <button type="button" class="btn btn-sm" onclick="setSysMode('')">Cancel<\/button>`);
   }else{
     _sysMode='';
     el.innerHTML=(cur?`<button type="button" class="sys-link" onclick="setSysMode('rename')">Rename<\/button><button type="button" class="sys-link" onclick="duplicateSystem()">Duplicate<\/button><button type="button" class="sys-link" style="color:#b91c1c;" onclick="setSysMode('delete')">Delete<\/button><span style="font-size:12px;color:var(--text-2);margin-left:6px;">Changes are saved automatically.<\/span>`
-      :unsaved?`<button type="button" class="btn btn-blue btn-sm" onclick="setSysMode('save')">Save this system<\/button>`:'<span style="font-size:13px;color:var(--text-2);">Pick a system to load it, or add components below to start a new one.<\/span>')+(_sysNote?sysBox(_sysNote):'');
+      :unsaved?`<button type="button" class="btn btn-blue btn-sm" onclick="setSysMode('save')">Name and save it<\/button>`:'<span style="font-size:13px;color:var(--text-2);">Pick a system to load it, or start a new one.<\/span>')+(_sysNote?sysBox(_sysNote):'');
   }
 }
 function nameList(a){return a.map(n=>`<strong>${esc(n)}<\/strong>`).join(', ');}
