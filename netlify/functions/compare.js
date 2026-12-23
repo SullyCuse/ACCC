@@ -67,6 +67,7 @@ function findCorrection(name, corrections) {
   if (/^\s*klipsch(?![a-z])/i.test(name)) name = name.replace(/(?<![a-z])rp[\s-]*c(\d{3})/i, 'RP-$1C').replace(/(?<![a-z])rp[\s-]*(1[0246])sw(?![a-z])/i, (m, d) => 'RP-' + d + '00SW');
   if (/^\s*ps\s*audio(?![a-z])/i.test(name)) name = name.replace(/(?<![a-z0-9])p(\d{1,2})(?![a-z0-9])/i, 'Power Plant $1');
   name = name.replace(/^(\s*jds\s*labs\s+)o2(?![a-z0-9])/i, '$1Objective2').replace(/^(\s*jds\s*labs\s+(?:the\s+)?element\s*)([234])(?![a-z0-9])/i, (m, p, d) => p + ['II', 'III', 'IV'][d - 2]);
+  name = name.replace(/^(\s*topping\s.*\d)d(?![a-z0-9])/i, '$1 Discrete');
   // "Mark" is the long form, and a digit can follow too, so "Mark II", "Mk 2" and
   // "Mk.II" all read "mk2". The numeral must end there (Mk1 is not Mk10).
   const mk = s => s.replace(/(?<![a-z])(?:mk|mark)[\s.\-]*(viii|vii|vi|v|iv|iii|ii|i|[ⅰ-ⅷⅠ-Ⅷ]|[1-9])(?![a-z0-9])/gi,
@@ -99,7 +100,7 @@ function findCorrection(name, corrections) {
     return top[0].clash ? VETO : top[0].k;
   };
 
-  const plusNorm = s => normalize(s.replace(/\+/g, 'plus'));
+  const plusNorm = s => normalize(s.replace(/\+/g, ' plus'));
   const np = plusNorm(name);
   let key = Object.keys(corrections).find(k => plusNorm(k) === np);
 
@@ -158,6 +159,12 @@ function findCorrection(name, corrections) {
     const maxDist = Math.min(2, Math.floor(n.length / 6) + 1);
     if (best && !tie && bestDist <= maxDist) key = best;
   }
+  if (key && /^topping .*\d/i.test(key)) {
+    const words = s => tokenize(s.replace(/\+/g, ' plus'));
+    const typed = words(name), model = words(key).slice(1).join('');
+    if (!typed.some((_, i) => typed.some((_, j) => typed.slice(i, j + 1).join('') === model))) return null;
+  }
+
   if (!key) {
     const desc = /\s+(?:integrated\s+|power\s+|stereo\s+)?(?:pre-?\s*amp(?:lifier)?|amp(?:lifier)?|receiver|speakers?|subwoofer|turntable)\s*$/i;
     const bare = name.replace(desc, '');

@@ -7220,6 +7220,72 @@
    "power8": 60,
    "power4": null
   },
+  "Topping A30 Pro": null,
+  "Topping A50 III": null,
+  "Topping A50s": null,
+  "Topping A70 Pro": null,
+  "Topping A90 Discrete": null,
+  "Topping A900": null,
+  "Topping B100": {
+   "power8": 70,
+   "power4": 100
+  },
+  "Topping B200": {
+   "power8": 200,
+   "power4": 200
+  },
+  "Topping EHA5": null,
+  "Topping Ext90": null,
+  "Topping L30 II": null,
+  "Topping L50": null,
+  "Topping L70": null,
+  "Topping LA90": {
+   "power8": 50,
+   "power4": 90
+  },
+  "Topping LA90 Discrete": {
+   "power8": 56,
+   "power4": 100
+  },
+  "Topping Mini 300": {
+   "power8": null,
+   "power4": 125
+  },
+  "Topping Mini 500": {
+   "power8": 120,
+   "power4": 220
+  },
+  "Topping MX3s": {
+   "power8": 30,
+   "power4": 50
+  },
+  "Topping MX5": {
+   "power8": 35,
+   "power4": 55
+  },
+  "Topping NX7": null,
+  "Topping PA3s": {
+   "power8": 37,
+   "power4": 65
+  },
+  "Topping PA5 II": {
+   "power8": 65,
+   "power4": 100
+  },
+  "Topping PA5 II Plus": {
+   "power8": 65,
+   "power4": 125
+  },
+  "Topping PA7": {
+   "power8": 125,
+   "power4": 200
+  },
+  "Topping PA7 Plus": {
+   "power8": 135,
+   "power4": 245
+  },
+  "Topping Pre90": null,
+  "Topping Pre900": null,
   "Triangle AIO PRO A50": null,
   "Unison Research Absolute 845 SE": null,
   "Unison Research Performance": null,
@@ -26560,6 +26626,32 @@
    "mcLoadMin": null,
    "mcLoadMax": null
   },
+  "Topping Groove": {
+   "hasMC": true,
+   "mmGain": [
+    31,
+    37,
+    42,
+    48,
+    52,
+    58
+   ],
+   "mcGain": [
+    26,
+    32,
+    37,
+    43,
+    45,
+    51,
+    56,
+    62,
+    66,
+    72
+   ],
+   "mmLoad": 47000,
+   "mcLoadMin": 68,
+   "mcLoadMax": 150
+  },
   "Unison Research Phono One": {
    "hasMC": true,
    "mmGain": [
@@ -29460,6 +29552,132 @@
   "Technics SL-PS840": null,
   "Technics SL-PS860": null,
   "Technics SL-Z1000": null,
+  "Topping BC3": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Topping Centaurus": {
+   "rca": 2.6,
+   "xlr": 5.2
+  },
+  "Topping D10 Balanced": {
+   "rca": null,
+   "xlr": 4.2
+  },
+  "Topping D10s": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Topping D50 III": {
+   "rca": 2.5,
+   "xlr": 5
+  },
+  "Topping D50s": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Topping D70 Pro OCTO": {
+   "rca": 2.6,
+   "xlr": 5.2
+  },
+  "Topping D70 Pro SABRE": {
+   "rca": 2.5,
+   "xlr": 5
+  },
+  "Topping D90 III Discrete": {
+   "rca": 2.6,
+   "xlr": 5.2
+  },
+  "Topping D90 III SABRE": {
+   "rca": 2.6,
+   "xlr": 5.2
+  },
+  "Topping D900": {
+   "rca": null,
+   "xlr": 5.2
+  },
+  "Topping D90LE": {
+   "rca": 2.6,
+   "xlr": 5.2
+  },
+  "Topping D90SE": {
+   "rca": 2.6,
+   "xlr": 5.2
+  },
+  "Topping DM7": {
+   "rca": null,
+   "xlr": 5
+  },
+  "Topping DX1": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Topping DX1 II": {
+   "rca": 2.4,
+   "xlr": 5.1
+  },
+  "Topping DX3 Pro+": {
+   "rca": 2.1,
+   "xlr": null
+  },
+  "Topping DX5": {
+   "rca": 2.1,
+   "xlr": 4.2
+  },
+  "Topping DX5 II": {
+   "rca": 2.5,
+   "xlr": 5
+  },
+  "Topping DX5 Lite": {
+   "rca": 2.1,
+   "xlr": 4.2
+  },
+  "Topping DX7 Pro+": {
+   "rca": 2.1,
+   "xlr": 4.2
+  },
+  "Topping DX9": {
+   "rca": 2.1,
+   "xlr": 4.2
+  },
+  "Topping DX9 Discrete": {
+   "rca": 2.5,
+   "xlr": 5.2
+  },
+  "Topping E30 II": {
+   "rca": 2.1,
+   "xlr": null
+  },
+  "Topping E30 II Lite": {
+   "rca": 2.1,
+   "xlr": null
+  },
+  "Topping E50": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "Topping E50 II": {
+   "rca": 5.6,
+   "xlr": 11.3
+  },
+  "Topping E70": {
+   "rca": 2.5,
+   "xlr": 5
+  },
+  "Topping E70 VELVET": {
+   "rca": 2.5,
+   "xlr": 5
+  },
+  "Topping EX5": {
+   "rca": 2.1,
+   "xlr": 4.3
+  },
+  "Topping G5": {
+   "rca": 2.1,
+   "xlr": null
+  },
+  "Topping M50": null,
+  "Topping U90": null,
   "Triangle AIO C": null,
   "Unison Research Unico CD Due": null,
   "Unison Research Unico CD Uno": null,
@@ -36265,6 +36483,105 @@
   "Technics SU-Z55": {
    "rca": 0.15,
    "xlr": null
+  },
+  "Topping A30 Pro": {
+   "rca": 2.7,
+   "xlr": 2.7
+  },
+  "Topping A50 III": {
+   "rca": 1.9,
+   "xlr": null
+  },
+  "Topping A50s": {
+   "rca": 3.8,
+   "xlr": null
+  },
+  "Topping A70 Pro": {
+   "rca": 2,
+   "xlr": 2
+  },
+  "Topping A90 Discrete": {
+   "rca": 3,
+   "xlr": 3
+  },
+  "Topping A900": {
+   "rca": null,
+   "xlr": 2.1
+  },
+  "Topping B100": {
+   "rca": 1.5,
+   "xlr": 3
+  },
+  "Topping B200": {
+   "rca": null,
+   "xlr": 3.9
+  },
+  "Topping EHA5": {
+   "rca": 2,
+   "xlr": 3.9
+  },
+  "Topping Ext90": null,
+  "Topping L30 II": {
+   "rca": 2,
+   "xlr": null
+  },
+  "Topping L50": {
+   "rca": 2.7,
+   "xlr": null
+  },
+  "Topping L70": {
+   "rca": 1.9,
+   "xlr": 1.9
+  },
+  "Topping LA90": {
+   "rca": null,
+   "xlr": 2.2
+  },
+  "Topping LA90 Discrete": {
+   "rca": null,
+   "xlr": 2.2
+  },
+  "Topping Mini 300": null,
+  "Topping Mini 500": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "Topping MX3s": {
+   "rca": 0.5,
+   "xlr": null
+  },
+  "Topping MX5": {
+   "rca": 0.9,
+   "xlr": 1.8
+  },
+  "Topping NX7": {
+   "rca": 1.5,
+   "xlr": null
+  },
+  "Topping PA3s": {
+   "rca": 0.92,
+   "xlr": 1.75
+  },
+  "Topping PA5 II": {
+   "rca": 1.3,
+   "xlr": 2.6
+  },
+  "Topping PA5 II Plus": {
+   "rca": 1.3,
+   "xlr": 2.6
+  },
+  "Topping PA7": {
+   "rca": 1.9,
+   "xlr": 3.8
+  },
+  "Topping PA7 Plus": {
+   "rca": 2,
+   "xlr": 4
+  },
+  "Topping Pre90": null,
+  "Topping Pre900": {
+   "rca": null,
+   "xlr": 2.3
   },
   "Triangle AIO PRO A50": null,
   "Unison Research Absolute 845 SE": null,

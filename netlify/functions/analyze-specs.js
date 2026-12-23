@@ -57,6 +57,8 @@ function findCorrection(name, corrections) {
   if (/^\s*ps\s*audio(?![a-z])/i.test(name)) name = name.replace(/(?<![a-z0-9])p(\d{1,2})(?![a-z0-9])/i, 'Power Plant $1');
   // JDS Labs: "O2" is the Objective2, and "Element 3" the Element III.
   name = name.replace(/^(\s*jds\s*labs\s+)o2(?![a-z0-9])/i, '$1Objective2').replace(/^(\s*jds\s*labs\s+(?:the\s+)?element\s*)([234])(?![a-z0-9])/i, (m, p, d) => p + ['II', 'III', 'IV'][d - 2]);
+  // Topping: "A90D" is short for "A90 Discrete".
+  name = name.replace(/^(\s*topping\s.*\d)d(?![a-z0-9])/i, '$1 Discrete');
   // Mark suffixes: Roman numerals read as digits, so "MKIII", "Mk III" and "MKⅢ" all match "MK3".
   // Applied before roman(), which would otherwise read the "II" of "Mk II" as a second mark.
   // "Mark" is the long form, and a digit can follow too, so "Mark II", "Mk 2" and
@@ -114,7 +116,7 @@ function findCorrection(name, corrections) {
 
   // 1. Exact normalized match. Here alone "+" reads as "plus", so "Halo A23+"
   //    and "Halo A23" stay different products; later steps drop "+" as before.
-  const plusNorm = s => normalize(s.replace(/\+/g, 'plus'));
+  const plusNorm = s => normalize(s.replace(/\+/g, ' plus'));
   const np = plusNorm(name);
   let key = Object.keys(corrections).find(k => plusNorm(k) === np);
 
@@ -193,6 +195,15 @@ function findCorrection(name, corrections) {
     }
     const maxDist = Math.min(2, Math.floor(n.length / 6) + 1);
     if (best && !tie && bestDist <= maxDist) key = best;
+  }
+
+  // Topping reuses a model number for each new version ("L30" / "L30 II", "MX3" /
+  // "MX3s", "DX3 Pro" / "DX3 Pro+"), and the older ones aren't in the database. A
+  // numbered Topping row must have its whole model name typed, or it is another product.
+  if (key && /^topping .*\d/i.test(key)) {
+    const words = s => tokenize(s.replace(/\+/g, ' plus'));
+    const typed = words(name), model = words(key).slice(1).join('');
+    if (!typed.some((_, i) => typed.some((_, j) => typed.slice(i, j + 1).join('') === model))) return null;
   }
 
   // A trailing product word ("Emotiva PT2 Pre-Amplifier") can keep a name from
