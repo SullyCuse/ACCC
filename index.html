@@ -430,6 +430,12 @@ select {
 .type-pill:hover:not(:disabled) { border-color: var(--blue); color: var(--blue); }
 .type-pill[aria-checked="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
 .type-pill:disabled { opacity: .45; cursor: not-allowed; }
+/* My systems row (same pills) */
+.type-pill[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+.sys-new { border-style: dashed; color: var(--blue); }
+.sys-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; margin-left: 7px; }
+.sys-link { font: 600 12px var(--font); color: var(--blue); background: none; border: 0; padding: 6px 8px; cursor: pointer; }
+.sys-link:hover { text-decoration: underline; }
 
 /* ── COMPONENT ENTRIES ── */
 .components-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
@@ -792,8 +798,18 @@ select {
 
 <!-- ANALYZER TOOL -->
 <section class="tool-section" id="analyzer">
-    <!-- Saved-system bar: shown to returning visitors who chose "Remember this system" -->
-    <div id="saved-bar" style="display:none;max-width:1400px;margin:0 auto 16px;padding:0 max(24px,3vw);"></div>
+    <!-- My systems: shown once a system has been saved in this browser -->
+    <div id="saved-bar" style="display:none;max-width:1400px;margin:0 auto 16px;padding:0 max(24px,3vw);">
+      <div class="card" style="padding:14px 18px;">
+        <div style="display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;align-items:baseline;margin-bottom:10px;">
+          <span style="font-size:15px;font-weight:700;">My systems</span>
+          <span style="font-size:12px;color:var(--text-2);">Stored only in this browser. Clearing browser data deletes them.</span>
+        </div>
+        <div class="type-pills" id="sys-pills"></div>
+        <div id="sys-panel" style="margin-top:10px;"></div>
+        <div id="sys-alerts"></div>
+      </div>
+    </div>
 
     <!-- Steps: 3 columns side by side -->
     <div class="tool-steps-row">
@@ -1645,7 +1661,9 @@ function serializeSystem(){
   return {components:components.map(c=>({type:c.type,name:c.name,...off(c)})),connections:connections.map(c=>({from:idx.get(c.fromId),to:idx.get(c.toId),type:c.type,...off(c)}))};
 }
 function restoreSystem(d){
-  document.getElementById('system-name').value=d.name||'';
+  _sysId=null;   // not a saved system until openSystem() says so
+  clearResults();
+  showSystemName(d.name||'');
   components.length=0;connections.length=0;
   const base=Date.now();
   d.components.forEach((c,i)=>components.push({id:base+i,type:c.type,name:c.name,...(c.off?{off:true}:{})}));
@@ -1654,6 +1672,7 @@ function restoreSystem(d){
     if(f&&t)connections.push({id:base+1000+i,fromId:f.id,toId:t.id,fromName:f.name,toName:t.name,type:c.type,...(c.off?{off:true}:{})});
   });
   renderAll();
+  renderSystems();
 }
 
 // ── Import from image or PDF ───────────────────────────────────────────────
@@ -1711,153 +1730,249 @@ async function importDiagram(input){
   btn.disabled=false;
 }
 
-// ── Saved system (opt-in) ──────────────────────────────────────────────────
-// Only after the visitor clicks "Remember this system" do we keep a copy in
-// this browser's localStorage, with a fingerprint of each matched component's
-// database specs. On the next visit a check-only call to analyze-specs (no AI,
-// not logged) says which components have since gained or changed verified
-// specs. Nothing is sent anywhere until that check, and "Forget" deletes it.
-const SAVED_KEY='achf_saved_system';
-let _lastSnapshot=null;    // {dbNames, specHashes, dbOk} from the latest analysis
-function readSaved(){try{const d=JSON.parse(localStorage.getItem(SAVED_KEY)||'null');return d&&Array.isArray(d.components)&&d.components.length?d:null;}catch(e){return null;}}
-function writeSaved(d){try{localStorage.setItem(SAVED_KEY,JSON.stringify(d));return true;}catch(e){return false;}}
+// ── My systems (opt-in) ────────────────────────────────────────────────────
+// Only after the visitor clicks "Save this system" do we keep a copy in this
+// browser's localStorage: a list of named systems, each with a fingerprint of
+// its matched components' database specs. On the next visit a check-only call
+// to analyze-specs (no AI, not logged) says which components have since gained
+// or changed verified specs. Delete removes a system from the list.
+// One system is open at a time (_sysId; null = what's on the page isn't saved).
+// Every edit to the open system is saved, and only that one is ever written to.
+const SYSTEMS_KEY='achf_systems';
+const OLD_SAVED_KEY='achf_saved_system';   // the single save used before My systems
+let _sysId=null,_sysMode='',_sysNext=null,_sysNote='',_sysAlerts={},_fpTimer=null;
+let _sysHidden=/^\/s\//.test(location.pathname);   // a shared link takes priority until something is saved
+let _sysEpoch=0;           // goes up when the page's system is replaced, so a late analysis is dropped
+let _lastDbOk=false;       // the latest analysis reached the specs database
+const readKey=k=>{try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}};
+function writeSystems(list){try{localStorage.setItem(SYSTEMS_KEY,JSON.stringify({v:1,systems:list}));return true;}catch(e){return false;}}
+// An earlier single save becomes the first system. The old copy stays where it
+// is until that system is deleted, so nothing is lost if this write fails.
+function readSystems(){
+  const d=readKey(SYSTEMS_KEY);
+  if(d&&Array.isArray(d.systems))return d.systems;
+  const old=readKey(OLD_SAVED_KEY);
+  if(!old||!Array.isArray(old.components)||!old.components.length)return [];
+  const list=[{...old,id:'first',name:old.name||'My system'}];
+  writeSystems(list);
+  return list;
+}
+function getSystem(id){return readSystems().find(s=>s.id===id);}
+function patchSystem(id,fields){return writeSystems(readSystems().map(s=>s.id===id?{...s,...fields}:s));}
 function savedDate(d){try{return new Date(d.savedAt).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});}catch(e){return '';}}
-function snapshotSystem(){
-  const sys=serializeSystem();
-  return {v:1,savedAt:new Date().toISOString(),name:systemName(),components:sys.components,connections:sys.connections,dbNames:_lastSnapshot.dbNames||{},specHashes:_lastSnapshot.specHashes||{}};
+function scheduleFingerprints(){clearTimeout(_fpTimer);_fpTimer=setTimeout(refreshFingerprints,1500);}
+// The spec fingerprints follow from a check-only call; until it lands the save
+// is marked pending, and a pending save raises no "new data" alert.
+async function fetchFingerprints(comps){
+  const names=[...new Set(comps.filter(c=>!c.off).map(c=>c.name))],calls=[];
+  for(let i=0;i<names.length;i+=30)calls.push(names.slice(i,i+30));   // the function takes 30 at a time
+  const parts=await Promise.all(calls.map(async part=>{
+    const r=await fetch('/.netlify/functions/analyze-specs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({components:part.map(name=>({name})),checkOnly:true})});
+    const now=await r.json();
+    return r.ok&&now.dbOk?now:null;
+  }));
+  if(parts.some(p=>!p))return null;
+  return {dbNames:Object.assign({},...parts.map(p=>p.dbNames)),specHashes:Object.assign({},...parts.map(p=>p.specHashes))};
 }
-function rememberSystem(){
-  if(!_lastSnapshot||!_lastSnapshot.dbOk)return;
-  if(!writeSaved(snapshotSystem())){document.getElementById('remember-out').textContent='This browser would not let us save the system.';return;}
-  _autoSave=true;
-  updateRememberUI('saved');
-}
-// Auto-save: once this page has the saved system in it (loaded, saved, or
-// refreshed by an analysis), every edit to the lists updates the saved copy,
-// no analysis needed. Typing a system in again without loading it never
-// overwrites the save. The spec fingerprints follow from a check-only call
-// (no AI, not logged); until it lands the save is marked pending, and a
-// pending save raises no "new data" alert on the next visit.
-let _autoSave=false,_fpTimer=null;
-function writeSystemNow(){
-  const prev=readSaved(),sys=serializeSystem();
-  const ok=writeSaved({v:1,savedAt:new Date().toISOString(),name:systemName(),components:sys.components,connections:sys.connections,dbNames:prev&&prev.dbNames||{},specHashes:prev&&prev.specHashes||{},pending:true});
-  if(ok){clearTimeout(_fpTimer);_fpTimer=setTimeout(refreshFingerprints,1500);}
-  return ok;
-}
-async function fetchFingerprints(d){
-  const r=await fetch('/.netlify/functions/analyze-specs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({components:d.components.filter(c=>!c.off),checkOnly:true})});
-  const now=await r.json();
-  return r.ok&&now.dbOk?now:null;
+function fingerprintsFor(s,now){
+  const dbNames={},specHashes={};
+  s.components.filter(c=>!c.off&&now.dbNames[c.name]).forEach(c=>{dbNames[c.name]=now.dbNames[c.name];specHashes[c.name]=now.specHashes[c.name];});
+  return {dbNames,specHashes};
 }
 async function refreshFingerprints(){
-  const d=readSaved();if(!d)return;
-  try{
-    const now=await fetchFingerprints(d);if(!now)return;
-    const cur=readSaved();if(!cur||cur.savedAt!==d.savedAt)return;   // edited again meanwhile
-    cur.dbNames=now.dbNames||{};cur.specHashes=now.specHashes||{};delete cur.pending;
-    writeSaved(cur);
-  }catch(e){}
+  for(const s of readSystems().filter(x=>x.pending)){
+    try{
+      const now=await fetchFingerprints(s.components),cur=getSystem(s.id);
+      if(now&&cur&&cur.savedAt===s.savedAt)patchSystem(s.id,{...fingerprintsFor(cur,now),pending:undefined});   // else edited again meanwhile
+    }catch(e){}
+  }
 }
 function autoSave(){
-  if(!_autoSave||!components.length||!readSaved())return;
-  writeSystemNow();
+  if(_sysId&&!getSystem(_sysId))_sysId=null;   // deleted in another tab
+  if(_sysId&&components.length&&patchSystem(_sysId,{...serializeSystem(),name:systemName(),savedAt:new Date().toISOString(),pending:true}))scheduleFingerprints();
+  renderSystems();
 }
+function newSystemId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+const SAVED_NOTE='Changes you make from now on are saved automatically. Clearing your browser data will delete all your saved systems. To keep a backup, use &ldquo;Share this system&rdquo; and save the link.';
+const NO_SAVE='This browser would not let us save the system.';
+// Returns an error message, or '' when the name is free to use
+function nameError(name,exceptId){
+  if(!name)return 'Give this system a name first.';
+  return readSystems().some(s=>s.id!==exceptId&&s.name.toLowerCase()===name.toLowerCase())?'You already have a system with that name.':'';
+}
+function nameForm(el,value,label,err,onOk){
+  el.innerHTML=`<form style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;"><input type="text" maxlength="40" placeholder="System name, e.g. Office" aria-label="System name" style="flex:1;min-width:150px;max-width:300px;"><button class="btn btn-blue btn-sm">${label}<\/button><button type="button" class="btn btn-sm">Cancel<\/button><\/form><div role="alert" style="font-size:12px;color:#dc2626;margin-top:4px;">${err}<\/div>`;
+  const inp=el.querySelector('input'),msg=el.querySelector('[role=alert]');
+  inp.value=value;inp.oninput=()=>{msg.textContent='';};
+  el.querySelector('form').onsubmit=e=>{e.preventDefault();msg.textContent=onOk(inp.value.trim())||'';};
+  el.querySelector('button[type=button]').onclick=()=>{el.innerHTML='';setSysMode('');};
+  inp.focus({preventScroll:true});
+}
+function addSystem(name){
+  const id=newSystemId();
+  if(!writeSystems([...readSystems(),{id,name,savedAt:new Date().toISOString(),...serializeSystem(),dbNames:{},specHashes:{},pending:true}]))return NO_SAVE;
+  _sysId=id;_sysHidden=false;_sysMode='';
+  showSystemName(name);
+  scheduleFingerprints();updateRememberUI();renderSystems();
+  return '';
+}
+// The Save button in step 3; its form and message show right under it (the one
+// in the My systems row uses the 'save' mode in renderSystems)
 function saveSystemClick(){
-  const out=document.getElementById('save-out'),saved=readSaved();
-  if(saved&&!_autoSave&&!isSavedSystem(saved)&&!confirm('Replace the system you saved on '+savedDate(saved)+' with this one?'))return;
-  if(!writeSystemNow()){out.textContent='This browser would not let us save the system.';return;}
-  _autoSave=true;
-  out.innerHTML=`Saved on this device. Changes you make from now on are saved automatically. <a href="#" onclick="forgetSystem();return false;">Forget it<\/a>`;
-  document.getElementById('saved-bar').style.display='none';
+  const out=document.getElementById('save-out');
+  if(_sysId&&getSystem(_sysId)){autoSave();out.innerHTML=`<strong>${esc(systemName())}<\/strong> is saved. ${SAVED_NOTE}`;return;}
+  const save=name=>{
+    const err=nameError(name)||addSystem(name);
+    if(!err)out.innerHTML=`<strong>Saved to My systems on this device.<\/strong> ${SAVED_NOTE}`;
+    return err;
+  };
+  const name=systemName();
+  if(!name){nameForm(out,'','Save','',save);return;}
+  const err=save(name);
+  if(err)nameForm(out,name,'Save',err,save);
 }
-function forgetSystem(){
-  if(!confirm("Forget your saved system? This deletes it from this browser and can't be undone."))return;
-  try{localStorage.removeItem(SAVED_KEY);}catch(e){}
-  _autoSave=false;
-  document.getElementById('save-out').textContent='';
-  document.getElementById('saved-bar').style.display='none';
-  updateRememberUI();
+// The open system's name is edited in My systems, so the box above the diagram
+// (still the source of the diagram title) shows only for an unsaved system.
+function showSystemName(name){
+  const el=document.getElementById('system-name');
+  el.value=name;el.style.display=_sysId?'none':'';
+  if(document.getElementById('diagram-panel').style.display==='block')updateDiagram();
 }
-function loadSavedSystem(){
-  const d=readSaved();if(!d)return;
-  if(components.length&&!confirm('Replace the components you have entered with your saved system?'))return;
-  restoreSystem(d);
-  _autoSave=true;
-  const bar=document.getElementById('saved-bar');
-  bar.innerHTML=savedBarBox(`Your saved system is loaded. Changes you make are saved automatically. Run the analysis to see results with the latest specs. <a href="#" onclick="forgetSystem();return false;">Forget it<\/a>`);
-  if(components.length>=2)generateDiagram();
+// Put a system on the page; no argument starts an empty one
+function openSystem(s){
+  restoreSystem(s||{components:[],connections:[]});
+  if(s){_sysId=s.id;showSystemName(s.name);}
+  document.getElementById('diagram-panel').style.display=components.length>=2?'block':'none';
+  updateDiagram();
+  renderSystems();
+  if(!s)document.getElementById('comp-name').focus({preventScroll:true});
+  else document.querySelector('#sys-pills [aria-pressed="true"]').focus({preventScroll:true});
 }
-function savedBarBox(inner){
-  return `<div style="font-size:13px;color:var(--text-2);background:var(--blue-lt);border:1px solid var(--border);border-radius:8px;padding:10px 14px;line-height:1.6;">${inner}<\/div>`;
+function pickSystem(id){
+  if(id&&id===_sysId)return;
+  if(!_sysId&&components.length){_sysNext=id;setSysMode('leave');return;}
+  openSystem(id&&getSystem(id));
+}
+function duplicateSystem(){
+  const s=getSystem(_sysId);if(!s)return;
+  const list=readSystems(),base=s.name.slice(0,32)+' copy';
+  let name=base,n=2;
+  while(nameError(name))name=base+' '+n++;
+  const copy={...s,id:newSystemId(),name,savedAt:new Date().toISOString()};
+  if(!writeSystems([...list,copy])){_sysNote=NO_SAVE;setSysMode('');return;}
+  openSystem(copy);
+  _sysNote=`<strong>Saved a copy as ${esc(name)}.<\/strong> ${SAVED_NOTE}`;
+  setSysMode('');
+}
+function deleteSystem(){
+  const id=_sysId;
+  if(!writeSystems(readSystems().filter(s=>s.id!==id)))return;
+  if(id==='first')try{localStorage.removeItem(OLD_SAVED_KEY);}catch(e){}
+  delete _sysAlerts[id];
+  openSystem();
+}
+function setSysMode(mode){_sysMode=mode;renderSystems();}
+function sysBox(inner){return `<div style="font-size:13px;color:var(--text-2);background:var(--blue-lt);border:1px solid var(--border);border-radius:8px;padding:10px 14px;line-height:1.6;margin-top:10px;">${inner}<\/div>`;}
+function renderSystems(){
+  const bar=document.getElementById('saved-bar'),list=readSystems(),unsaved=!_sysId&&components.length>0;
+  if(_sysHidden||!list.length){bar.style.display='none';return;}
+  bar.style.display='block';
+  const pill=(label,on,click)=>`<button type="button" class="type-pill" aria-pressed="${on}" onclick="${click}">${label}<\/button>`;
+  document.getElementById('sys-pills').innerHTML=list.map(s=>pill(esc(s.name)+(_sysAlerts[s.id]?'<span class="sys-dot" role="img" aria-label="has new spec data"><\/span>':''),s.id===_sysId,`pickSystem('${s.id}')`)).join('')
+    +(unsaved?pill('Unsaved system',true,''):'')
+    +(unsaved||_sysId?`<button type="button" class="type-pill sys-new" onclick="pickSystem(null)">+ New system<\/button>`:'');
+  document.getElementById('sys-alerts').innerHTML=list.filter(s=>_sysAlerts[s.id]).map(s=>{
+    const a=_sysAlerts[s.id],when=savedDate(s),parts=[];
+    if(a.added.length)parts.push(`${nameList(a.added)} now ${a.added.length===1?'has':'have'} verified specs from our database`);
+    if(a.updated.length)parts.push(`the verified specs for ${nameList(a.updated)} were updated`);
+    return sysBox(`<strong>New data for ${esc(s.name)}.<\/strong> Since ${when?esc(when):'you saved it'}, ${parts.join(', and ')}. ${s.id===_sysId?'Re-run':'Open it and re-run'} the analysis to see what changed. ${s.id===_sysId?'':`<button type="button" class="sys-link" onclick="pickSystem('${s.id}')">Open<\/button>`}<button type="button" class="sys-link" onclick="dismissAlert('${s.id}')">Dismiss<\/button>`);
+  }).join('');
+  const el=document.getElementById('sys-panel'),cur=_sysId&&list.find(s=>s.id===_sysId);
+  const confirmBox=(text,yes,click)=>sysBox(`<div style="margin-bottom:8px;">${text}<\/div><button type="button" class="btn btn-blue btn-sm" onclick="${click}">${yes}<\/button> <button type="button" class="btn btn-sm" onclick="setSysMode('')">Cancel<\/button>`);
+  if(_sysMode==='rename'&&cur){
+    if(!el.querySelector('form'))nameForm(el,cur.name,'Rename','',name=>{
+      const err=nameError(name,_sysId)||(patchSystem(_sysId,{name})?'':NO_SAVE);
+      if(!err){showSystemName(name);setSysMode('');}
+      return err;
+    });
+  }else if(_sysMode==='save'&&unsaved){
+    if(!el.querySelector('form'))nameForm(el,systemName(),'Save','',name=>{
+      const err=nameError(name)||addSystem(name);
+      if(!err){_sysNote=`<strong>Saved to My systems on this device.<\/strong> ${SAVED_NOTE}`;setSysMode('');}
+      return err;
+    });
+  }else if(_sysMode==='delete'&&cur){
+    el.innerHTML=confirmBox(`Delete <strong>${esc(cur.name)}<\/strong> from this browser? This can&rsquo;t be undone.`,'Delete','deleteSystem()');
+  }else if(_sysMode==='leave'&&unsaved){
+    const next=list.find(s=>s.id===_sysNext);
+    el.innerHTML=confirmBox(`This system isn&rsquo;t saved. Leave it and ${next?`open <strong>${esc(next.name)}<\/strong>`:'start a new one'}?`,'Leave without saving','openSystem(getSystem(_sysNext))');
+  }else{
+    _sysMode='';
+    el.innerHTML=(cur?`<button type="button" class="sys-link" onclick="setSysMode('rename')">Rename<\/button><button type="button" class="sys-link" onclick="duplicateSystem()">Duplicate<\/button><button type="button" class="sys-link" style="color:#b91c1c;" onclick="setSysMode('delete')">Delete<\/button><span style="font-size:12px;color:var(--text-2);margin-left:6px;">Changes are saved automatically.<\/span>`
+      :unsaved?`<button type="button" class="btn btn-blue btn-sm" onclick="setSysMode('save')">Save this system<\/button>`:'<span style="font-size:13px;color:var(--text-2);">Pick a system to load it, or add components below to start a new one.<\/span>')+(_sysNote?sysBox(_sysNote):'');
+  }
 }
 function nameList(a){return a.map(n=>`<strong>${esc(n)}<\/strong>`).join(', ');}
-// changes: {added:[names], updated:[names]} or null while the check is pending/failed
-function renderSavedBar(d,changes){
-  const bar=document.getElementById('saved-bar');
-  if(!d){bar.style.display='none';return;}
-  const n=d.components.length,when=savedDate(d);
-  const actions=`<div style="margin-top:8px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;"><button type="button" class="btn btn-blue btn-sm" onclick="loadSavedSystem()">Load my saved system<\/button><a href="#" onclick="forgetSystem();return false;" style="font-size:12px;color:var(--text-2);">Forget it<\/a><\/div>`;
-  let msg=`Welcome back. Your saved system (${n} component${n===1?'':'s'}${when?', saved '+esc(when):''}) is ready to load.${actions}`;
-  if(changes&&(changes.added.length||changes.updated.length)){
-    const parts=[];
-    if(changes.added.length)parts.push(`${nameList(changes.added)} now ${changes.added.length===1?'has':'have'} verified specs from our database`);
-    if(changes.updated.length)parts.push(`the verified specs for ${nameList(changes.updated)} were updated`);
-    msg=`<strong>New data for your saved system.<\/strong> Since ${when?esc(when):'you saved it'}, ${parts.join(', and ')}. Load it and re-run the analysis to see what changed. ${actions}`;
-  }
-  bar.innerHTML=savedBarBox(msg);
-  bar.style.display='block';
+function dismissAlert(id){
+  const s=getSystem(id),a=_sysAlerts[id];
+  if(s&&a&&!s.pending)patchSystem(id,{...fingerprintsFor(s,a.now),savedAt:new Date().toISOString()});
+  delete _sysAlerts[id];
+  renderSystems();
 }
-async function checkSavedSystem(){
-  if(/^\/s\//.test(location.pathname))return;   // a shared link takes priority
-  const d=readSaved();if(!d)return;
-  renderSavedBar(d,null);
-  // Unticked components weren't analyzed, so the saved copy has no specs to compare them with
-  const comps=d.components.filter(c=>!c.off);
+async function checkSystems(){
+  renderSystems();
+  if(_sysHidden)return;
   // Saved before its fingerprints arrived: record them now, with no alert
-  if(d.pending){refreshFingerprints();return;}
+  refreshFingerprints();
+  const list=readSystems().filter(s=>!s.pending);if(!list.length)return;
   try{
-    const r=await fetch('/.netlify/functions/analyze-specs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({components:comps,checkOnly:true})});
-    const now=await r.json();
-    if(!r.ok||!now.dbOk)return;
-    const added=[],updated=[];
-    comps.forEach(c=>{
-      const was=d.dbNames&&d.dbNames[c.name],is=now.dbNames&&now.dbNames[c.name];
-      if(!is)return;
-      if(!was)added.push(c.name);
-      else if(was!==is||(d.specHashes&&d.specHashes[c.name])!==(now.specHashes&&now.specHashes[c.name]))updated.push(c.name);
+    // Unticked components weren't analyzed, so the saved copy has no specs to compare them with
+    const now=await fetchFingerprints(list.flatMap(s=>s.components));if(!now)return;
+    list.forEach(s=>{
+      const cur=getSystem(s.id);if(!cur||cur.savedAt!==s.savedAt)return;   // edited meanwhile
+      const added=[],updated=[];
+      s.components.filter(c=>!c.off).forEach(c=>{
+        const was=s.dbNames&&s.dbNames[c.name],is=now.dbNames[c.name];
+        if(!is)return;
+        if(!was)added.push(c.name);
+        else if(was!==is||(s.specHashes&&s.specHashes[c.name])!==now.specHashes[c.name])updated.push(c.name);
+      });
+      if(added.length||updated.length)_sysAlerts[s.id]={added,updated,now};
     });
-    if(readSaved())renderSavedBar(d,{added,updated});
+    renderSystems();
   }catch(e){}
 }
-checkSavedSystem();
-// After each analysis: offer to remember the system, or refresh the saved copy
-// when the visitor is working on the system they saved.
-function updateRememberUI(state){
+checkSystems();
+// After each analysis: offer to save the system, or note that the saved copy is current
+function updateRememberUI(){
   const el=document.getElementById('remember-out');
-  if(!_lastSnapshot||!_lastSnapshot.dbOk){el.style.display='none';return;}
-  const saved=readSaved();
-  if(state==='saved'||state==='refreshed'){
-    el.innerHTML=(state==='saved'?'Saved on this device. ':'Your saved system was updated. ')+`We&rsquo;ll tell you here when its components get new or corrected specs. <a href="#" onclick="forgetSystem();return false;">Forget it<\/a>`;
-  }else{
-    el.innerHTML=`<button class="btn btn-outline-blue btn-sm" onclick="rememberSystem()">${saved?'Remember this system instead':'Remember this system on this device'}<\/button><div style="margin-top:6px;">Stored only in this browser. When you come back, we&rsquo;ll tell you if any of its components have new or corrected specs.${saved?' This replaces the system saved on '+esc(savedDate(saved))+'.':''}<\/div>`;
-  }
+  if(!_lastDbOk){el.style.display='none';return;}
+  el.innerHTML=_sysId?`<strong>${esc(systemName())}<\/strong> is saved. We&rsquo;ll tell you here when its components get new or corrected specs.`
+    :`<button class="btn btn-outline-blue btn-sm" onclick="saveSystemClick()">Remember this system on this device<\/button><div style="margin-top:6px;">Stored only in this browser. When you come back, we&rsquo;ll tell you if any of its components have new or corrected specs.<\/div>`;
   el.style.display='block';
 }
-// The analyzed system counts as the saved one when at least half the components
-// (of the larger list) have the same names, so adding or swapping a part keeps
-// the saved copy current but a different system never silently replaces it.
-function isSavedSystem(saved){
-  if(!saved)return false;
-  const norm=x=>x.toLowerCase().replace(/[^a-z0-9]/g,'');
-  const have=new Set(saved.components.map(c=>norm(c.name)));
-  const shared=components.filter(c=>have.has(norm(c.name))).length;
-  return shared*2>=Math.max(components.length,saved.components.length);
-}
 function afterAnalysis(specsData){
-  _lastSnapshot={dbNames:specsData.dbNames||{},specHashes:specsData.specHashes||{},dbOk:specsData.dbOk!==false};
-  if(_lastSnapshot.dbOk&&isSavedSystem(readSaved())){writeSaved(snapshotSystem());_autoSave=true;updateRememberUI('refreshed');renderSavedBar(null,null);}
-  else updateRememberUI();
+  _lastDbOk=specsData.dbOk!==false;
+  const s=_sysId&&getSystem(_sysId);
+  if(_lastDbOk&&s){
+    // A pending save gets its fingerprints from refreshFingerprints instead
+    if(!s.pending)patchSystem(s.id,{...fingerprintsFor(s,{dbNames:specsData.dbNames||{},specHashes:specsData.specHashes||{}}),savedAt:new Date().toISOString()});
+    delete _sysAlerts[s.id];
+    renderSystems();
+  }
+  updateRememberUI();
+}
+// The results on the page belong to the system being replaced
+function clearResults(){
+  _sysEpoch++;_lastDbOk=false;_sysNote='';_sysMode='';
+  window._lastSystem=null;
+  document.getElementById('analyze-btn').disabled=false;
+  document.getElementById('results-full').style.display='none';
+  document.getElementById('results-content').innerHTML='<div class="placeholder-box" style="padding:20px;"><div class="placeholder-icon" style="font-size:32px;">🎛️<\/div><p>Click Run to analyze your system.<\/p><\/div>';
+  ['save-out','share-out','analyze-err','conn-err'].forEach(id=>{document.getElementById(id).textContent='';});
+  document.getElementById('import-status').style.display='none';
+  document.getElementById('shared-note').style.display='none';
+  updateRememberUI();
 }
 function generateDiagram(){
   document.getElementById('diagram-panel').style.display='block';   // shown first: the layout depends on its width
@@ -1966,6 +2081,7 @@ async function analyze(){
   const {components,connections}=activeSystem();
   if(components.length<2){errEl.textContent='Tick at least two components to include in the analysis.';return;}
   window._lastSystem={components,connections};
+  const epoch=_sysEpoch;   // stop if another system is opened meanwhile
   btn.disabled=true;
   rEl.innerHTML=`<div class="loading-box"><div class="vu-meter">${Array(6).fill('<div class="vu-bar"></div>').join('')}</div><p class="loading-caption">Analyzing signal chain…</p></div>`;
   try{
@@ -1976,6 +2092,7 @@ async function analyze(){
     let specsData;
     try{specsData=JSON.parse(specsRaw);}catch(e){throw new Error(`Specs: ${specsRaw.slice(0,120)}`);}
     if(specsData.error)throw new Error(specsData.error);
+    if(epoch!==_sysEpoch)return;
     const specsText=specsData.text;
     window._verifiedNames=specsData.verified||[];   // components sourced from the reported DB
     window._verifiedAs=specsData.verifiedAs||{};    // typed name -> DB row name when they differ
@@ -1994,11 +2111,13 @@ async function analyze(){
     if(chainData.error)throw new Error(chainData.error);
     if(summaryData.error)throw new Error(summaryData.error);
 
+    if(epoch!==_sysEpoch)return;
     const combined=`${aiText(summaryData,'COMPATIBILITY SUMMARY')}\n\nCOMPONENT SPECS\n${specsText}\n\n${aiText(chainData,'SIGNAL CHAIN ANALYSIS')}`;
     window._lastSpecsText=specsText;
     renderResults(combined,summaryData.breakdown);
     afterAnalysis(specsData);
   }catch(e){
+    if(epoch!==_sysEpoch)return;
     rEl.innerHTML=`<div class="placeholder-box"><div class="placeholder-icon">⚠️</div><p>${esc(e.message||'Analysis failed. Please try again.')}</p></div>`;
     errEl.textContent=e.message;
   }
@@ -2986,6 +3105,7 @@ function applySpecCorrections(submit){
   if(chainEl)chainEl.innerHTML='<p style="font-size:13px;color:var(--text-3);padding:12px;">⏳ Re-analyzing with corrected specs…</p>';
   if(summaryEl)summaryEl.innerHTML='<p style="font-size:13px;color:var(--text-3);padding:12px;">⏳ Re-analyzing…</p>';
 
+  const epoch=_sysEpoch;
   const payload=JSON.stringify({...(window._lastSystem||activeSystem()),specsText});
   Promise.all([
     fetch('/.netlify/functions/analyze-chain',{method:'POST',headers:{'Content-Type':'application/json'},body:payload}),
@@ -2998,6 +3118,7 @@ function applySpecCorrections(submit){
     if(chainData.error)throw new Error(chainData.error);
     if(summaryData.error)throw new Error(summaryData.error);
 
+    if(epoch!==_sysEpoch)return;
     const combined=`${aiText(summaryData,'COMPATIBILITY SUMMARY')}\n\nCOMPONENT SPECS\n${specsText}\n\n${aiText(chainData,'SIGNAL CHAIN ANALYSIS')}`;
     const secs=extractSectionsFromText(combined);
 
