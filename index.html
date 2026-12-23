@@ -1574,12 +1574,16 @@ function addConnection(){
   const fromId=parseInt(document.getElementById('conn-from').value),toId=parseInt(document.getElementById('conn-to').value),type=document.getElementById('conn-type').value;
   const errEl=document.getElementById('conn-err');errEl.textContent='';
   if(fromId===toId){errEl.textContent='Source and destination must be different.';return;}
-  const fromComp=components.find(c=>c.id===fromId),toComp=components.find(c=>c.id===toId);
+  let fromComp=components.find(c=>c.id===fromId),toComp=components.find(c=>c.id===toId);
+  // Headphones only receive a signal, so a connection from them is turned around
+  const flip=fromComp.type==='headphones'&&toComp.type!=='headphones';
+  if(flip)[fromComp,toComp]=[toComp,fromComp];
   // Two components can share several cables of different types (HDMI and optical
   // from a TV); only the exact same cable twice is refused.
-  const dupe=connections.find(c=>c.fromId===fromId&&c.toId===toId&&c.type===type);
+  const dupe=connections.find(c=>c.fromId===fromComp.id&&c.toId===toComp.id&&c.type===type);
   if(dupe){errEl.textContent='That connection is already in the list.';return;}
-  connections.push({id:Date.now(),fromId,toId,fromName:fromComp.name,toName:toComp.name,type});
+  connections.push({id:Date.now(),fromId:fromComp.id,toId:toComp.id,fromName:fromComp.name,toName:toComp.name,type});
+  if(flip)errEl.innerHTML=`<span style="color:var(--text-2);">Added as ${esc(fromComp.name)} → ${esc(toComp.name)}, since the signal goes to the headphones.<\/span>`;
   renderConnections();
   autoSave();
   const toSel=document.getElementById('conn-to'),fromSel=document.getElementById('conn-from');
@@ -1622,12 +1626,23 @@ function renderAll(){
     updateHint();
   }
 }
+// POST that survives a brief connection drop. fetch() rejects only when no answer
+// came back at all; that is tried once more, then reported in plain words.
+async function postJSON(name,body){
+  const send=()=>fetch('/.netlify/functions/'+name,{method:'POST',headers:{'Content-Type':'application/json'},body});
+  try{return await send();}
+  catch(e){
+    await new Promise(r=>setTimeout(r,1500));
+    try{return await send();}
+    catch(e2){throw new Error("Couldn't reach the server. Check your connection and try again.");}
+  }
+}
 async function shareSystem(){
   const btn=document.getElementById('share-btn'),out=document.getElementById('share-out');
   out.textContent='';btn.disabled=true;
   try{
     const body=serializeSystem();
-    const r=await fetch('/.netlify/functions/share-system',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const r=await postJSON('share-system',JSON.stringify(body));
     const d=await r.json().catch(()=>({}));
     if(!r.ok||!d.id)throw new Error(d.error||'Could not create a link.');
     const url=location.origin+'/s/'+d.id;
@@ -1721,7 +1736,7 @@ async function importDiagram(input){
     }else if(/^image\//.test(f.type)){
       mediaType='image/jpeg';data=await shrinkImage(f);
     }else throw new Error('Please upload a JPG, PNG or PDF.');
-    const r=await fetch('/.netlify/functions/import-diagram',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mediaType,data,visit:VISIT_ID})});
+    const r=await postJSON('import-diagram',JSON.stringify({mediaType,data,visit:VISIT_ID}));
     const raw=await r.text();
     let d;try{d=JSON.parse(raw);}catch(e){throw new Error('The import took too long or failed. Please try again.');}
     if(d.error)throw new Error(d.error);
@@ -2105,7 +2120,7 @@ async function analyze(){
   try{
     // Step 1: get specs first so chain + summary can use the same confirmed values
     const run=newRunId();
-    const specsRes=await fetch('/.netlify/functions/analyze-specs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({components,connections,visit:VISIT_ID,run})});
+    const specsRes=await postJSON('analyze-specs',JSON.stringify({components,connections,visit:VISIT_ID,run}));
     const specsRaw=await specsRes.text();
     let specsData;
     try{specsData=JSON.parse(specsRaw);}catch(e){throw new Error(`Specs: ${specsRaw.slice(0,120)}`);}
@@ -2119,8 +2134,8 @@ async function analyze(){
     // Step 2: fire chain + summary in parallel, both using confirmed specs
     const payload=JSON.stringify({components,connections,specsText,run,visit:VISIT_ID});
     const [chainRes,summaryRes]=await Promise.all([
-      fetch('/.netlify/functions/analyze-chain',{method:'POST',headers:{'Content-Type':'application/json'},body:payload}),
-      fetch('/.netlify/functions/analyze-summary',{method:'POST',headers:{'Content-Type':'application/json'},body:payload})
+      postJSON('analyze-chain',payload),
+      postJSON('analyze-summary',payload)
     ]);
     const [chainRaw,summaryRaw]=await Promise.all([chainRes.text(),summaryRes.text()]);
     let chainData,summaryData;
@@ -3128,8 +3143,8 @@ function applySpecCorrections(submit){
   const epoch=_sysEpoch;
   const payload=JSON.stringify({...(window._lastSystem||activeSystem()),specsText});
   Promise.all([
-    fetch('/.netlify/functions/analyze-chain',{method:'POST',headers:{'Content-Type':'application/json'},body:payload}),
-    fetch('/.netlify/functions/analyze-summary',{method:'POST',headers:{'Content-Type':'application/json'},body:payload})
+    postJSON('analyze-chain',payload),
+    postJSON('analyze-summary',payload)
   ]).then(async([chainRes,summaryRes])=>{
     const [chainRaw,summaryRaw]=await Promise.all([chainRes.text(),summaryRes.text()]);
     let chainData,summaryData;
