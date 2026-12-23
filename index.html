@@ -897,6 +897,10 @@ select {
                 <option value="HDMI / I2S">HDMI / I2S</option>
                 <option value="Bluetooth">Bluetooth</option>
                 <option value="Wi-Fi / Network">Wi-Fi / Network</option>
+                <option value="Headphone 3.5 mm">Headphone 3.5 mm (1/8-inch)</option>
+                <option value="Headphone 6.35 mm">Headphone 6.35 mm (1/4-inch)</option>
+                <option value="Headphone 4.4 mm balanced">Headphone 4.4 mm balanced (Pentaconn)</option>
+                <option value="Headphone 4-pin XLR balanced">Headphone 4-pin XLR balanced</option>
               </select>
             </div>
           </div>
@@ -2655,12 +2659,12 @@ function buildDiagram(mode){
 
   // Every connection gets its own line, coloured by cable type, with a key below.
   // Wireless links are dashed.
-  const CABLE=dark?{'RCA single-ended':'#ff5a5f','XLR balanced':'#facc15','USB':'#b98cff','Optical / TOSLINK':'#fb923c','AES/EBU':'#4db5ff','I2S':'#f472b6','Speaker wire':'#ffffff','Phono / RCA':'#f0a35e','Coaxial S/PDIF':'#4ade80','HDMI / I2S':'#22d3ee','Bluetooth':'#60a5fa','Wi-Fi / Network':'#a3e635'}
-    :{'RCA single-ended':'#dc2626','XLR balanced':'#ca8a04','USB':'#7c3aed','Optical / TOSLINK':'#ea580c','AES/EBU':'#2563eb','I2S':'#db2777','Speaker wire':'#334155','Phono / RCA':'#b45309','Coaxial S/PDIF':'#16a34a','HDMI / I2S':'#0891b2','Bluetooth':'#0284c7','Wi-Fi / Network':'#65a30d'};
+  const CABLE=dark?{'RCA single-ended':'#ff5a5f','XLR balanced':'#facc15','USB':'#b98cff','Optical / TOSLINK':'#fb923c','AES/EBU':'#4db5ff','I2S':'#f472b6','Speaker wire':'#ffffff','Phono / RCA':'#f0a35e','Coaxial S/PDIF':'#4ade80','HDMI / I2S':'#22d3ee','Bluetooth':'#60a5fa','Wi-Fi / Network':'#a3e635','Headphone 3.5 mm':'#fda4af','Headphone 6.35 mm':'#d6b48a','Headphone 4.4 mm balanced':'#2dd4bf','Headphone 4-pin XLR balanced':'#e879f9'}
+    :{'RCA single-ended':'#dc2626','XLR balanced':'#ca8a04','USB':'#7c3aed','Optical / TOSLINK':'#ea580c','AES/EBU':'#2563eb','I2S':'#db2777','Speaker wire':'#334155','Phono / RCA':'#b45309','Coaxial S/PDIF':'#16a34a','HDMI / I2S':'#0891b2','Bluetooth':'#0284c7','Wi-Fi / Network':'#65a30d','Headphone 3.5 mm':'#9f1239','Headphone 6.35 mm':'#713f12','Headphone 4.4 mm balanced':'#0f766e','Headphone 4-pin XLR balanced':'#c026d3'};
   const colOf=t=>CABLE[t]||'#94a3b8',dash=t=>t==='Bluetooth'||t==='Wi-Fi / Network'?' stroke-dasharray="5 3"':'';
   const PAIR=t=>t==='Speaker wire'||t==='XLR balanced';
 
-  const SHORT={'RCA single-ended':'RCA','XLR balanced':'XLR','USB':'USB','Optical / TOSLINK':'OPT','AES/EBU':'AES/EBU','I2S':'I2S','Speaker wire':'SPK WIRE','Phono / RCA':'PHONO RCA','Coaxial S/PDIF':'COAX','HDMI / I2S':'HDMI','Bluetooth':'BT','Wi-Fi / Network':'NET'};
+  const SHORT={'RCA single-ended':'RCA','XLR balanced':'XLR','USB':'USB','Optical / TOSLINK':'OPT','AES/EBU':'AES/EBU','I2S':'I2S','Speaker wire':'SPK WIRE','Phono / RCA':'PHONO RCA','Coaxial S/PDIF':'COAX','HDMI / I2S':'HDMI','Bluetooth':'BT','Wi-Fi / Network':'NET','Headphone 3.5 mm':'3.5 MM','Headphone 6.35 mm':'6.35 MM','Headphone 4.4 mm balanced':'4.4 MM','Headphone 4-pin XLR balanced':'4-PIN XLR'};
   if(mode==='wide')return drawWide({nodes,rows,nL,V,edges,back,loose,pairs,net,ttSubs,spares,art,wrapNameW,roleOf,ROLE,colOf,dash,SHORT,defs});
 
   // Ports: spread a box's incoming lines across its top edge and its outgoing
@@ -2683,8 +2687,10 @@ function buildDiagram(mode){
   });
   const backIn=L=>back.some(e=>layer[e.to]===L);
   const rowY=[20+(backIn(0)?8:0)];
-  const multi=L=>rows[L-1].some(v=>v.c&&v.outs.length>1);
-  for(let L=1;L<nL;L++)rowY[L]=rowY[L-1]+rowH[L-1]+40+(multi(L)?16:0)+(jogs[L].length?10+(jogs[L].length-1)*6:0)+(backIn(L)?10:0);
+  // Cable labels leaving one box are staggered over up to three heights so they don't overlap
+  const steps=v=>Math.min(3,Math.max(1,v.outs.length));
+  const stagger=L=>16*(Math.max(1,...rows[L-1].filter(v=>v.c).map(steps))-1);
+  for(let L=1;L<nL;L++)rowY[L]=rowY[L-1]+rowH[L-1]+40+stagger(L)+(jogs[L].length?10+(jogs[L].length-1)*6:0)+(backIn(L)?10:0);
   const bot=v=>rowY[v.L]+(v.c?v.h:rowH[v.L]);
 
   let p='',b='',x0=Infinity,x1=-Infinity;
@@ -2709,8 +2715,8 @@ function buildDiagram(mode){
     rows[L].forEach(v=>v.par.forEach(q=>{
       const t=q.e.type,y0=bot(q.v),k=jogs[L].indexOf(q);
       if(k<0)p+=dim(wire([[q.x1,y0],[q.x2,top]],t,!!v.c,!!q.v.c),q.e.off);
-      else{const y=rb+40+(multi(L)?16:0)+k*6;p+=dim(wire([[q.x1,y0],[q.x1,y],[q.x2,y],[q.x2,top]],t,!!v.c,!!q.v.c),q.e.off);}
-      if(q.v.c)pill(q.x1,rb+20+(q.v.outs.length>1?(q.v.outs.indexOf(q)%2)*16:0),t,q.e.off);
+      else{const y=rb+40+stagger(L)+k*6;p+=dim(wire([[q.x1,y0],[q.x1,y],[q.x2,y],[q.x2,top]],t,!!v.c,!!q.v.c),q.e.off);}
+      if(q.v.c)pill(q.x1,rb+20+(q.v.outs.indexOf(q)%steps(q.v))*16,t,q.e.off);
     }));
   }
   // Return lines: out of the bottom of the source, along the gap under its row to a lane
