@@ -1158,6 +1158,30 @@
    "power8": null,
    "power4": 160
   },
+  "ELAC Alchemy DPA-2": {
+   "power8": null,
+   "power4": 325
+  },
+  "ELAC Discovery Integrated Amplifier DS-A101-G": {
+   "power8": 40,
+   "power4": 80
+  },
+  "ELAC IS-AMP1275-BK": {
+   "power8": 75,
+   "power4": 75
+  },
+  "ELAC IS-AMP1650-BK": {
+   "power8": 50,
+   "power4": 50
+  },
+  "ELAC IS-AMP340": {
+   "power8": null,
+   "power4": 60
+  },
+  "ELAC IS-AMP8100-BK": {
+   "power8": 75,
+   "power4": 75
+  },
   "Emotiva A2mini": {
    "power8": 50,
    "power4": 90
@@ -10195,6 +10219,13 @@
    "recMin": 80,
    "recMax": 600
   },
+  "ELAC Concentro L809": {
+   "sensitivity": 88.5,
+   "nominal": 4,
+   "minimum": 3,
+   "recMin": 100,
+   "recMax": 600
+  },
   "ELAC Concentro M": {
    "sensitivity": 88,
    "nominal": 4,
@@ -10364,6 +10395,7 @@
    "recMin": 30,
    "recMax": 150
   },
+  "ELAC Discovery Z3 Wireless Speaker DS-Z31W": null,
   "ELAC DOW42": {
    "sensitivity": 87,
    "nominal": 6,
@@ -25919,6 +25951,20 @@
    "mcLoadMin": 330,
    "mcLoadMax": 330
   },
+  "ELAC Alchemy PPA-2": {
+   "hasMC": true,
+   "mmGain": [
+    42,
+    48
+   ],
+   "mcGain": [
+    60,
+    66
+   ],
+   "mmLoad": 47000,
+   "mcLoadMin": 5,
+   "mcLoadMax": 1000
+  },
   "Emotiva PH-1": {
    "hasMC": true,
    "mmGain": [
@@ -27204,6 +27250,9 @@
    "rca": 2,
    "xlr": null
   },
+  "ELAC Alchemy DDP-2": null,
+  "ELAC Discovery Connect DS-C101W": null,
+  "ELAC Discovery Server DS-S101-G": null,
   "Emotiva BasX CD1": {
    "rca": 2.35,
    "xlr": null
@@ -30837,6 +30886,21 @@
    "xlr": null
   },
   "Douk Audio X1": {
+   "rca": 0.775,
+   "xlr": null
+  },
+  "ELAC Alchemy DPA-2": null,
+  "ELAC Discovery Integrated Amplifier DS-A101-G": null,
+  "ELAC IS-AMP1275-BK": {
+   "rca": 0.775,
+   "xlr": null
+  },
+  "ELAC IS-AMP1650-BK": {
+   "rca": 0.775,
+   "xlr": null
+  },
+  "ELAC IS-AMP340": null,
+  "ELAC IS-AMP8100-BK": {
    "rca": 0.775,
    "xlr": null
   },
