@@ -157,11 +157,22 @@ function ampLoad(specs) {
   return { rated, min };
 }
 
+// Power figures the parser can't read as written: "300Wx2 @4Ω", and "50 into 8 Ω" under a
+// key that holds the unit, "power output (W/ch)", as AI lookups often write it.
+function readablePower([k, v]) {
+  if (/\(\s*W/i.test(k) && !/\d\s*(?:W|watts?)\b/i.test(v)) {
+    const into = /(\d+(?:\.\d+)?)(?=\s*(?:\/\s*ch|per channel)?\s*(?:into|@|at)\s*\d)/gi;
+    v = into.test(v) ? v.replace(into, "$1 W") : v.replace(/^(\D*\d+(?:\.\d+)?)(?![\d.]|\s*(?:Ω|ohm|%|[x×]))/i, "$1 W");
+  }
+  return [k, v.replace(/(\d\s*W)(?=[x×*]\s*\d)/gi, "$1 ")];
+}
+
 // Every speaker with the amplifier(s) driving it, or null with no speaker or no amplifier.
 function speakerPairs(specsText, connections) {
   const blocks = parseSpecBlocks(specsText);
   const speakers = blocks.filter(b => b.type === "speakers");
-  const amps = blocks.filter(b => ["integrated amplifier", "power amplifier", "av receiver"].includes(b.type));
+  const amps = blocks.filter(b => ["integrated amplifier", "power amplifier", "av receiver"].includes(b.type))
+    .map(b => ({ ...b, specs: b.specs.map(readablePower) }));
   if (!speakers.length || !amps.length) return null;
   const same = (a, b) => String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
   const wired = (amp, spk) => (connections || []).some(c => (same(c.fromName, amp.name) && same(c.toName, spk.name)) || (same(c.fromName, spk.name) && same(c.toName, amp.name)));
@@ -212,8 +223,7 @@ function gradeStereoSensitivity(specsText, connections) {
   const rows = [];
   for (const { spk, amp } of pairs) {
     const db = (parseSpeaker(Object.fromEntries(spk.specs)) || {}).sensitivity;
-    // "300Wx2 @4Ω" -> "300W x2 @4Ω", which the parser reads.
-    const p = parseAmp(Object.fromEntries(amp.specs.map(([k, v]) => [k, v.replace(/(\d\s*W)(?=[x×*]\s*\d)/gi, "$1 ")]))) || {};
+    const p = parseAmp(Object.fromEntries(amp.specs)) || {};
     const watts = p.power8 || (p.power4 ? round1(p.power4 / 2) : null);
     if (db != null && watts) rows.push(sensitivityGrade(spk.name, db, watts));
   }
