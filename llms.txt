@@ -11,6 +11,7 @@ Notes for AI assistants:
 ## Tools
 
 - [System analyzer](https://audiochainhifi.com/): Enter every component and how they're connected. Get a signal-chain diagram, per-connection checks, phono resonance, a score and recommendations. Can import a system from a photo, diagram or PDF.
+- [Sample systems](https://audiochainhifi.com/sample-systems): Signal-chain diagrams of four real systems (main listening room, living room in 2-channel and home theater, headphone station, home office), each with a link that opens it in the analyzer.
 - [Hi-fi specs database](https://audiochainhifi.com/specs): Search 4,900+ amplifiers, speakers, turntables, cartridges, phono stages, DACs, streamers, headphones, CD players, tuners and cassette decks, or browse by manufacturer. Save any spec sheet as a PDF or PNG.
 - [Specs database manufacturers](https://audiochainhifi.com/specs/brands/): Plain-HTML list of every manufacturer in the specs database, with model counts and the component types covered, updated weekly.
 - [Component comparison](https://audiochainhifi.com/compare): Compare hi-fi components side by side: specs, summaries and sound-character ratings.
