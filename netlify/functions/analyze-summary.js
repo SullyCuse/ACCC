@@ -109,6 +109,29 @@ function readVerdicts(text) {
   return { score: n != null && n >= 0 && n <= 10 ? n : null, impedance: grade("IMPEDANCE MATCH"), sensitivity: grade("SENSITIVITY MATCH") };
 }
 
+/* ─── Home Theater sensitivity grade, computed in code ──────────
+ * The model names the speaker that plays quietest at full power as
+ * "{name | sensitivity dB | watts}"; this turns it into the grade line.
+ * Left to grade it itself, the model contradicted its own figures in 2 of
+ * 12 runs. Peak at 1 m: 102 dB or more Good, 96-102 Acceptable, below 96 Poor.
+ */
+function gradeTheaterSensitivity(text) {
+  // Now and then the model writes its working around the grade lines, or writes a line again to
+  // correct it: keep only the last version of each, and nothing else above the summary.
+  const at = text.search(/^\W*COMPATIBILITY SUMMARY/im);
+  const head = at < 0 ? text : text.slice(0, at);
+  const last = label => ((head.match(new RegExp(`^\\W*${label}:.*$`, "gim")) || []).pop() || "").trim();
+  const line = last("SENSITIVITY MATCH");
+  const m = line.match(/\{([^|{}]+)\|[^\d|]*(\d+(?:\.\d+)?)[^|]*\|[^\d|]*(\d+(?:\.\d+)?)[^|]*\}/);
+  const db = m && parseFloat(m[2]), watts = m && parseFloat(m[3]);
+  let grade = "N/A";
+  if (m && db >= 70 && db <= 120 && watts >= 1 && watts <= 5000) {
+    const peak = round1(db + 10 * Math.log10(watts));
+    grade = `${peak >= 102 ? "Good" : peak >= 96 ? "Acceptable" : "Poor"} — ${m[1].trim()} is lowest: ${db} dB on ${watts} W peaks at ${peak} dB`;
+  }
+  return `${last("IMPEDANCE MATCH")}\nSENSITIVITY MATCH: ${grade}\n\n${at < 0 ? "" : text.slice(at).trimStart()}`;
+}
+
 /* ─── Overall score, computed in code ───────────────────────────
  * Start at 10 and subtract for each grade: impedance and sensitivity
  * (the model's grades) Acceptable −2, Poor −4; phono resonance (computed
@@ -169,9 +192,8 @@ exports.handler = async (event) => {
     const hasPowerAmp = components.some(c=>c.type==="poweramp");
     const resonance = hasPhono ? computeResonance(specsText) : null;
 
-    // Home Theater: fixed limits, so the grade doesn't swing between runs or drop for level
-    // differences the receiver's setup trims out. 2-Channel grading is left to the model.
-    const theaterRule = mode === "theater" ? ` Grade SENSITIVITY MATCH only on whether each speaker gets enough power: for every speaker (not subwoofers), peak level at 1 m = sensitivity in dB + 10 × log10(watts per channel of the amplifier driving it, 8 Ω, 2 channels driven). Take the speaker with the lowest result: 102 dB or more is Good, 96 dB up to 102 dB is Acceptable, below 96 dB is Poor. Give that speaker and its peak level as the reason. Never lower the grade because speakers differ in sensitivity; the receiver's level setup corrects that.` : "";
+    const theater = mode === "theater";
+    const theaterRule = theater ? ` For SENSITIVITY MATCH do not grade; it is calculated from your figures. For every speaker (not subwoofers), peak level = sensitivity in dB + 10 × log10(watts per channel of the amplifier driving it, 8 Ω, 2 channels driven). Report the speaker with the lowest peak level. Differences in sensitivity between speakers are not an issue; the receiver's level setup corrects them.` : "";
     const prompt = `Hi-fi compatibility expert. Use ONLY the exact specs below — never substitute values.
 
 SPECS:
@@ -184,7 +206,7 @@ Work out every number before writing; the summary must use exactly the same valu
 Output EXACTLY (do not give an overall score; it is calculated separately):
 
 IMPEDANCE MATCH: [Good/Acceptable/Poor or N/A] — [reason in under 12 words, with the key figures]
-SENSITIVITY MATCH: [Good/Acceptable/Poor or N/A] — [reason in under 12 words, with the key figures]
+SENSITIVITY MATCH: ${theater ? "{[speaker name] | [its sensitivity, number only] | [watts per channel, number only]}, or N/A if there are no speakers" : "[Good/Acceptable/Poor or N/A] — [reason in under 12 words, with the key figures]"}
 
 COMPATIBILITY SUMMARY
 [2 sentences: verdict with key numbers]${hasPhono ? `
@@ -234,7 +256,8 @@ Keep each recommendation to 1–2 sentences with the exact setting and key figur
     const rawText = (parsed.content || []).filter(b => b.type === "text").map(b => b.text).join("");
     // truncated: thinking + text hit max_tokens, so the page can say the section was cut off
     const truncated = parsed.stop_reason === "max_tokens";
-    const tagged = takeIssueTags(rawText.replace(/^.*OVERALL SCORE:.*\n?/im, ""));
+    const graded = theater ? gradeTheaterSensitivity(rawText) : rawText;
+    const tagged = takeIssueTags(graded.replace(/^.*OVERALL SCORE:.*\n?/im, ""));
     const issues = tagged.issues;
     const { score, breakdown } = computeScore(tagged.text, resonance, issues);
     // The page reads the score from this line, as it did when the model wrote it.
@@ -251,3 +274,4 @@ Keep each recommendation to 1–2 sentences with the exact setting and key figur
 exports.computeResonance = computeResonance; // exported for local testing
 exports.takeIssueTags = takeIssueTags;
 exports.readVerdicts = readVerdicts;
+exports.gradeTheaterSensitivity = gradeTheaterSensitivity;
