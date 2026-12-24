@@ -1,4 +1,5 @@
 const https = require("https");
+const { modeLine } = require("./_lib/system-mode");
 
 exports.handler = async (event) => {
   if (event.httpMethod !== "POST") return { statusCode: 405, body: "Method not allowed" };
@@ -9,11 +10,11 @@ exports.handler = async (event) => {
   };
 
   try {
-    const { components, connections, specsText } = JSON.parse(event.body);
+    const { mode, components, connections, specsText } = JSON.parse(event.body);
     const typeLabels = {
       amp:"Integrated Amplifier",poweramp:"Power Amplifier",avr:"AV Receiver",headamp:"Headphone Amplifier",subwoofer:"Subwoofer",tuner:"Tuner",tv:"TV",computer:"Computer / Tablet / Phone",preamp:"Preamplifier",speakers:"Speakers",dac:"DAC",
       turntable:"Turntable",tonearm:"Tonearm",cartridge:"Cartridge",
-      phonopre:"Phono Preamp",streamer:"Streamer",cdplayer:"CD Player",cassettedeck:"Cassette Deck",recorder:"Recorder",
+      phonopre:"Phono Preamp",streamer:"Streamer",cdplayer:"CD / Blu-ray Player",cassettedeck:"Cassette Deck",recorder:"Recorder",
       cables:"Cables",headphones:"Headphones",other:"Other"
     };
     const componentList = components.map(c=>`- [${typeLabels[c.type]||c.type}] ${c.name}`).join("\n");
@@ -28,7 +29,7 @@ exports.handler = async (event) => {
       const prompt = `Audio engineer. Analyze each connection in this signal chain using the EXACT confirmed specs below — do not substitute your own spec values. Never refuse. Complete all connections.
 
 CONFIRMED SPECS:
-${specsText || componentList}
+${specsText || componentList}${modeLine(mode, components)}
 
 Connections to analyze:
 ${connectionList}
