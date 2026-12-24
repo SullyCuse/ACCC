@@ -127,8 +127,7 @@ function gradeTheaterSensitivity(text) {
   const db = m && parseFloat(m[2]), watts = m && parseFloat(m[3]);
   let grade = "N/A";
   if (m && db >= 70 && db <= 120 && watts >= 1 && watts <= 5000) {
-    const peak = round1(db + 10 * Math.log10(watts));
-    grade = `${peak >= 102 ? "Good" : peak >= 96 ? "Acceptable" : "Poor"} — ${m[1].trim()} is lowest: ${db} dB on ${watts} W peaks at ${peak} dB`;
+    grade = sensitivityGrade(m[1].trim(), db, watts).line;
   }
   return `${last("IMPEDANCE MATCH")}\nSENSITIVITY MATCH: ${grade}\n\n${at < 0 ? "" : text.slice(at).trimStart()}`;
 }
@@ -158,34 +157,67 @@ function ampLoad(specs) {
   return { rated, min };
 }
 
-function gradeImpedance(specsText, connections) {
+// Every speaker with the amplifier(s) driving it, or null with no speaker or no amplifier.
+function speakerPairs(specsText, connections) {
   const blocks = parseSpecBlocks(specsText);
   const speakers = blocks.filter(b => b.type === "speakers");
   const amps = blocks.filter(b => ["integrated amplifier", "power amplifier", "av receiver"].includes(b.type));
   if (!speakers.length || !amps.length) return null;
   const same = (a, b) => String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
   const wired = (amp, spk) => (connections || []).some(c => (same(c.fromName, amp.name) && same(c.toName, spk.name)) || (same(c.fromName, spk.name) && same(c.toName, amp.name)));
+  return speakers.flatMap(spk => {
+    // Wired through a switcher or not wired at all: check it against every amplifier.
+    const own = amps.filter(a => wired(a, spk));
+    return (own.length ? own : amps).map(amp => ({ spk, amp }));
+  });
+}
+
+function gradeImpedance(specsText, connections) {
+  const pairs = speakerPairs(specsText, connections);
+  if (!pairs) return null;
   const rank = { Good: 0, Acceptable: 1, Poor: 2 };
   const rows = [];
-  for (const spk of speakers) {
+  for (const { spk, amp } of pairs) {
     const { nominal, minimum: dip } = parseSpeaker(Object.fromEntries(spk.specs)) || {};
     if (nominal == null && dip == null) continue;
     const load = [nominal != null && `${nominal} Ω`, dip != null && `dips to ${dip} Ω`].filter(Boolean).join(", ");
     const demanding = (nominal != null && nominal <= 4.5) || (dip != null && dip <= 3.2);
-    // Wired through a switcher or not wired at all: check it against every amplifier.
-    const own = amps.filter(a => wired(a, spk));
-    for (const amp of own.length ? own : amps) {
-      const { rated, min } = ampLoad(amp.specs);
-      const [grade, why] =
-        nominal != null && min != null && nominal < min ? ["Poor", `is below the ${min} Ω minimum for ${amp.name}`]
-        : dip != null && dip < 2.5 ? ["Acceptable", "is a very demanding load"]
-        : demanding && !rated ? ["Acceptable", `is demanding, and no 4 Ω rating was found for ${amp.name}`]
-        : demanding ? ["Good", `is demanding, but ${amp.name} is rated for 4 Ω`]
-        : ["Good", "is a normal load"];
-      rows.push({ grade, low: dip ?? nominal, line: `${grade} — ${spk.name} (${load}) ${why}` });
-    }
+    const { rated, min } = ampLoad(amp.specs);
+    const [grade, why] =
+      nominal != null && min != null && nominal < min ? ["Poor", `is below the ${min} Ω minimum for ${amp.name}`]
+      : dip != null && dip < 2.5 ? ["Acceptable", "is a very demanding load"]
+      : demanding && !rated ? ["Acceptable", `is demanding, and no 4 Ω rating was found for ${amp.name}`]
+      : demanding ? ["Good", `is demanding, but ${amp.name} is rated for 4 Ω`]
+      : ["Good", "is a normal load"];
+    rows.push({ grade, low: dip ?? nominal, line: `${grade} — ${spk.name} (${load}) ${why}` });
   }
   rows.sort((a, b) => rank[b.grade] - rank[a.grade] || a.low - b.low);
+  return rows.length ? rows[0].line : "N/A";
+}
+
+/* ─── 2-Channel sensitivity grade, computed in code ─────────────
+ * Same limits as Home Theater, but the figures come from the spec blocks and
+ * the prompt is left alone (see the impedance note above). The speaker with
+ * the lowest peak level sets the grade. Sensitivity is mostly quoted at
+ * 2.83 V, so it goes with the 8 Ω power; half of a 4 Ω figure stands in.
+ */
+function sensitivityGrade(name, db, watts) {
+  const peak = round1(db + 10 * Math.log10(watts));
+  return { peak, line: `${peak >= 102 ? "Good" : peak >= 96 ? "Acceptable" : "Poor"} — ${name} is lowest: ${db} dB on ${watts} W peaks at ${peak} dB` };
+}
+
+function gradeStereoSensitivity(specsText, connections) {
+  const pairs = speakerPairs(specsText, connections);
+  if (!pairs) return null;
+  const rows = [];
+  for (const { spk, amp } of pairs) {
+    const db = (parseSpeaker(Object.fromEntries(spk.specs)) || {}).sensitivity;
+    // "300Wx2 @4Ω" -> "300W x2 @4Ω", which the parser reads.
+    const p = parseAmp(Object.fromEntries(amp.specs.map(([k, v]) => [k, v.replace(/(\d\s*W)(?=[x×*]\s*\d)/gi, "$1 ")]))) || {};
+    const watts = p.power8 || (p.power4 ? round1(p.power4 / 2) : null);
+    if (db != null && watts) rows.push(sensitivityGrade(spk.name, db, watts));
+  }
+  rows.sort((a, b) => a.peak - b.peak);
   return rows.length ? rows[0].line : "N/A";
 }
 
@@ -315,6 +347,8 @@ Keep each recommendation to 1–2 sentences with the exact setting and key figur
     let graded = theater ? gradeTheaterSensitivity(rawText) : rawText;
     const impedance = gradeImpedance(specsText, connections);
     if (impedance) graded = `IMPEDANCE MATCH: ${impedance}\n` + graded.replace(/^[^\w\n]*IMPEDANCE MATCH:.*\n?/gim, "").trimStart();
+    const sensitivity = theater ? null : gradeStereoSensitivity(specsText, connections);
+    if (sensitivity) graded = `SENSITIVITY MATCH: ${sensitivity}\n` + graded.replace(/^[^\w\n]*SENSITIVITY MATCH:.*\n?/gim, "").trimStart();
     const tagged = takeIssueTags(graded.replace(/^.*OVERALL SCORE:.*\n?/im, ""));
     const issues = tagged.issues;
     const { score, breakdown } = computeScore(tagged.text, resonance, issues);
@@ -334,4 +368,5 @@ exports.takeIssueTags = takeIssueTags;
 exports.readVerdicts = readVerdicts;
 exports.gradeTheaterSensitivity = gradeTheaterSensitivity;
 exports.gradeImpedance = gradeImpedance;
+exports.gradeStereoSensitivity = gradeStereoSensitivity;
 exports.ampLoad = ampLoad;
