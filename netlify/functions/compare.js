@@ -20,7 +20,7 @@
 
 const https = require("https");
 const { logEvent } = require("./_lib/log-event");
-const { brandOf } = require("./_lib/brands");
+const { brandOf, dropElacSeries } = require("./_lib/brands");
 const { getCorrections, loadRows } = require("./_lib/spec-db");
 const brandCache = new WeakMap();
 function brandNames(corrections, normalize) {
@@ -68,6 +68,7 @@ function findCorrection(name, corrections) {
   if (/^\s*ps\s*audio(?![a-z])/i.test(name)) name = name.replace(/(?<![a-z0-9])p(\d{1,2})(?![a-z0-9])/i, 'Power Plant $1');
   name = name.replace(/^(\s*jds\s*labs\s+)o2(?![a-z0-9])/i, '$1Objective2').replace(/^(\s*jds\s*labs\s+(?:the\s+)?element\s*)([234])(?![a-z0-9])/i, (m, p, d) => p + ['II', 'III', 'IV'][d - 2]);
   name = name.replace(/^(\s*topping\s.*\d)d(?![a-z0-9])/i, '$1 Discrete');
+  name = dropElacSeries(name);
   if (/^\s*(?:apple\s+)?(?:ipad|iphone|ipod|airpods|homepod|apple\s*tv)/i.test(name)) name = name.replace(/\bgen(?:eration|\.)?\s*(\d{1,2})\b/i, (m, d) => d + (['th', 'st', 'nd', 'rd'][d] || 'th') + ' generation');
   // "Mark" is the long form, and a digit can follow too, so "Mark II", "Mk 2" and
   // "Mk.II" all read "mk2". The numeral must end there (Mk1 is not Mk10).

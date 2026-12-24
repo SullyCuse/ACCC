@@ -2,7 +2,7 @@ const https = require("https");
 const crypto = require("crypto");
 const { logEvent } = require("./_lib/log-event");
 const CONN_TYPES = require("./_lib/conn-types");
-const { brandOf } = require("./_lib/brands");
+const { brandOf, dropElacSeries } = require("./_lib/brands");
 const { getCorrections, loadRows } = require("./_lib/spec-db");
 // Every brand in the catalogue, normalized, plus the first word of each multi-word
 // brand ("Fosi" for "Fosi Audio"); built once per catalogue object.
@@ -59,6 +59,7 @@ function findCorrection(name, corrections) {
   name = name.replace(/^(\s*jds\s*labs\s+)o2(?![a-z0-9])/i, '$1Objective2').replace(/^(\s*jds\s*labs\s+(?:the\s+)?element\s*)([234])(?![a-z0-9])/i, (m, p, d) => p + ['II', 'III', 'IV'][d - 2]);
   // Topping: "A90D" is short for "A90 Discrete".
   name = name.replace(/^(\s*topping\s.*\d)d(?![a-z0-9])/i, '$1 Discrete');
+  name = dropElacSeries(name);
   // Apple: "iPad Generation 9" / "Gen. 9" = "iPad (9th generation)".
   if (/^\s*(?:apple\s+)?(?:ipad|iphone|ipod|airpods|homepod|apple\s*tv)/i.test(name)) name = name.replace(/\bgen(?:eration|\.)?\s*(\d{1,2})\b/i, (m, d) => d + (['th', 'st', 'nd', 'rd'][d] || 'th') + ' generation');
   // Mark suffixes: Roman numerals read as digits, so "MKIII", "Mk III" and "MKⅢ" all match "MK3".
