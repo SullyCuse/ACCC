@@ -169,6 +169,9 @@ exports.handler = async (event) => {
     const hasPowerAmp = components.some(c=>c.type==="poweramp");
     const resonance = hasPhono ? computeResonance(specsText) : null;
 
+    // Home Theater: fixed limits, so the grade doesn't swing between runs or drop for level
+    // differences the receiver's setup trims out. 2-Channel grading is left to the model.
+    const theaterRule = mode === "theater" ? ` Grade SENSITIVITY MATCH only on whether each speaker gets enough power: for every speaker (not subwoofers), peak level at 1 m = sensitivity in dB + 10 × log10(watts per channel of the amplifier driving it, 8 Ω, 2 channels driven). Take the speaker with the lowest result: 102 dB or more is Good, 96 dB up to 102 dB is Acceptable, below 96 dB is Poor. Give that speaker and its peak level as the reason. Never lower the grade because speakers differ in sensitivity; the receiver's level setup corrects that.` : "";
     const prompt = `Hi-fi compatibility expert. Use ONLY the exact specs below — never substitute values.
 
 SPECS:
@@ -176,7 +179,7 @@ ${specsText || componentList}
 
 Connections: ${connectionList}${modeLine(mode, components)}
 
-Work out every number before writing; the summary must use exactly the same values as the sections below it. When comparing figures, lower THD, IMD and noise are better and higher SNR is better. Check which way each figure points before calling a setting better, and if a setting you recommend is worse on a figure, say so as a trade-off.${hasPhono ? ` The phono resonance has already been calculated: copy the Resonance line below exactly and use only that figure and grade wherever resonance is mentioned.` : ""}${hasPowerAmp ? ` A Power Amplifier has no volume control. Follow the connections into it: if nothing before it sets the level (a preamplifier, an integrated amp or AV receiver pre-out, or a DAC or streamer with a variable output), say so as an issue with the {gain} tag.` : ""}${/current[^\n:]*setting\s*:/i.test(specsText || "") ? ` Lines starting "Current … setting" are what the user has set now: for each, say in Issues & recommendations whether it matches your recommendation and, if not, what to change it to.` : ""}
+Work out every number before writing; the summary must use exactly the same values as the sections below it. When comparing figures, lower THD, IMD and noise are better and higher SNR is better. Check which way each figure points before calling a setting better, and if a setting you recommend is worse on a figure, say so as a trade-off.${hasPhono ? ` The phono resonance has already been calculated: copy the Resonance line below exactly and use only that figure and grade wherever resonance is mentioned.` : ""}${hasPowerAmp ? ` A Power Amplifier has no volume control. Follow the connections into it: if nothing before it sets the level (a preamplifier, an integrated amp or AV receiver pre-out, or a DAC or streamer with a variable output), say so as an issue with the {gain} tag.` : ""}${theaterRule}${/current[^\n:]*setting\s*:/i.test(specsText || "") ? ` Lines starting "Current … setting" are what the user has set now: for each, say in Issues & recommendations whether it matches your recommendation and, if not, what to change it to.` : ""}
 
 Output EXACTLY (do not give an overall score; it is calculated separately):
 
