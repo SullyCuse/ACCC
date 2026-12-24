@@ -14,7 +14,7 @@ const { nameFilter, joinMarks } = require("./_lib/name-filter");
 
 const headers = { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" };
 const CATEGORIES = ["amplifier", "speaker", "dac", "tuner", "cd-player", "subwoofer", "turntable", "streamer",
-  "cassette-deck", "cartridge", "phono-stage", "headphone", "equalizer", "recorder", "tonearm", "power", "network", "clock"];
+  "cassette-deck", "cartridge", "phono-stage", "headphone", "equalizer", "recorder", "tonearm", "power", "network", "clock", "computer"];
 // Log categories in the analyzer's names where one exists, so Trends merges them.
 const LOG_CAT = { amplifier: "amp", speaker: "speakers", "phono-stage": "phonopre", "cd-player": "cdplayer", "cassette-deck": "cassettedeck" };
 

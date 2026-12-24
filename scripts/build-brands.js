@@ -21,7 +21,7 @@ const CATEGORIES = {
   streamer: "Streamers", headphone: "Headphones", turntable: "Turntables", tonearm: "Tonearms",
   cartridge: "Cartridges", "phono-stage": "Phono stages", "cd-player": "CD players", tuner: "Tuners",
   "cassette-deck": "Cassette decks", recorder: "Recorders", equalizer: "Equalizers", power: "Power",
-  network: "Network", clock: "Clocks"
+  network: "Network", clock: "Clocks", computer: "Computers, tablets & phones"
 };
 const CAT_ORDER = Object.keys(CATEGORIES);
 

@@ -68,6 +68,7 @@ function findCorrection(name, corrections) {
   if (/^\s*ps\s*audio(?![a-z])/i.test(name)) name = name.replace(/(?<![a-z0-9])p(\d{1,2})(?![a-z0-9])/i, 'Power Plant $1');
   name = name.replace(/^(\s*jds\s*labs\s+)o2(?![a-z0-9])/i, '$1Objective2').replace(/^(\s*jds\s*labs\s+(?:the\s+)?element\s*)([234])(?![a-z0-9])/i, (m, p, d) => p + ['II', 'III', 'IV'][d - 2]);
   name = name.replace(/^(\s*topping\s.*\d)d(?![a-z0-9])/i, '$1 Discrete');
+  if (/^\s*(?:apple\s+)?(?:ipad|iphone|ipod|airpods|homepod|apple\s*tv)/i.test(name)) name = name.replace(/\bgen(?:eration|\.)?\s*(\d{1,2})\b/i, (m, d) => d + (['th', 'st', 'nd', 'rd'][d] || 'th') + ' generation');
   // "Mark" is the long form, and a digit can follow too, so "Mark II", "Mk 2" and
   // "Mk.II" all read "mk2". The numeral must end there (Mk1 is not Mk10).
   const mk = s => s.replace(/(?<![a-z])(?:mk|mark)[\s.\-]*(viii|vii|vi|v|iv|iii|ii|i|[ⅰ-ⅷⅠ-Ⅷ]|[1-9])(?![a-z0-9])/gi,
@@ -159,6 +160,7 @@ function findCorrection(name, corrections) {
     const maxDist = Math.min(2, Math.floor(n.length / 6) + 1);
     if (best && !tie && bestDist <= maxDist) key = best;
   }
+  if (key && /^apple /i.test(key) && !/\d/.test(name) && normalize(key).replace(/^apple/, '') !== n.replace(/^(?:apple)+/, '')) return null;
   if (key && /^topping .*\d/i.test(key)) {
     const words = s => tokenize(s.replace(/\+/g, ' plus'));
     const typed = words(name), model = words(key).slice(1).join('');

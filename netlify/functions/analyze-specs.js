@@ -59,6 +59,8 @@ function findCorrection(name, corrections) {
   name = name.replace(/^(\s*jds\s*labs\s+)o2(?![a-z0-9])/i, '$1Objective2').replace(/^(\s*jds\s*labs\s+(?:the\s+)?element\s*)([234])(?![a-z0-9])/i, (m, p, d) => p + ['II', 'III', 'IV'][d - 2]);
   // Topping: "A90D" is short for "A90 Discrete".
   name = name.replace(/^(\s*topping\s.*\d)d(?![a-z0-9])/i, '$1 Discrete');
+  // Apple: "iPad Generation 9" / "Gen. 9" = "iPad (9th generation)".
+  if (/^\s*(?:apple\s+)?(?:ipad|iphone|ipod|airpods|homepod|apple\s*tv)/i.test(name)) name = name.replace(/\bgen(?:eration|\.)?\s*(\d{1,2})\b/i, (m, d) => d + (['th', 'st', 'nd', 'rd'][d] || 'th') + ' generation');
   // Mark suffixes: Roman numerals read as digits, so "MKIII", "Mk III" and "MKⅢ" all match "MK3".
   // Applied before roman(), which would otherwise read the "II" of "Mk II" as a second mark.
   // "Mark" is the long form, and a digit can follow too, so "Mark II", "Mk 2" and
@@ -196,6 +198,10 @@ function findCorrection(name, corrections) {
     const maxDist = Math.min(2, Math.floor(n.length / 6) + 1);
     if (best && !tie && bestDist <= maxDist) key = best;
   }
+
+  // Apple reuses its product names, so one typed without a number ("Apple TV",
+  // "iPad Air") names a whole series: it matches only a row called exactly that.
+  if (key && /^apple /i.test(key) && !/\d/.test(name) && normalize(key).replace(/^apple/, '') !== n.replace(/^(?:apple)+/, '')) return null;
 
   // Topping reuses a model number for each new version ("L30" / "L30 II", "MX3" /
   // "MX3s", "DX3 Pro" / "DX3 Pro+"), and the older ones aren't in the database. A
