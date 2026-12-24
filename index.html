@@ -438,11 +438,18 @@ select {
 .sys-link { font: 600 12px var(--font); color: var(--blue); background: none; border: 0; padding: 6px 8px; cursor: pointer; }
 .sys-link:hover { text-decoration: underline; }
 
+/* 2-Channel / Home Theater switch and speaker positions */
+.mode-note { font-size: 13px; color: var(--text-2); line-height: 1.55; margin: 10px 0 0; }
+.comp-pos { flex-basis: 100%; display: flex; align-items: center; gap: 10px; padding-left: 26px; margin: 0; }
+.comp-pos select { flex: 1; min-width: 0; padding: 6px 34px 6px 10px; }
+.comp-pos.is-set select { border-color: #86efac; background-color: #f0fdf4; color: #166534; font-weight: 600; }
+.pos-tag { flex-shrink: 0; font-size: 12px; font-weight: 600; color: #166534; background: #f0fdf4; border: 1px solid #86efac; border-radius: 6px; padding: 1px 7px; }
+
 /* ── COMPONENT ENTRIES ── */
 .components-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
 
 .comp-entry {
-  display: flex; align-items: center; gap: 10px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
   padding: 10px 14px; background: var(--cream);
   border: 1.5px solid var(--border);
   border-radius: 10px;
@@ -812,6 +819,18 @@ select {
       </div>
     </div>
 
+    <!-- Which setup of this system to analyze; each choice keeps its own ticks -->
+    <div style="max-width:1400px;margin:0 auto 16px;padding:0 max(24px,3vw);">
+      <div class="card" style="padding:14px 18px;">
+        <div id="mode-label" style="font-size:15px;font-weight:700;margin-bottom:10px;">Analyze this system as</div>
+        <div class="type-pills" role="group" aria-labelledby="mode-label">
+          <button type="button" class="type-pill" id="mode-stereo" aria-pressed="true" onclick="setTheater(false)">2-Channel</button>
+          <button type="button" class="type-pill" id="mode-theater" aria-pressed="false" onclick="setTheater(true)">Home Theater</button>
+        </div>
+        <p class="mode-note" id="mode-note" role="status"></p>
+      </div>
+    </div>
+
     <!-- Steps: 3 columns side by side -->
     <div class="tool-steps-row">
 
@@ -846,7 +865,7 @@ select {
                 <option value="cartridge">Turntable Cartridge</option>
                 <option value="phonopre">Phono Preamplifier</option>
                 <option value="streamer">Streamer / Source</option>
-                <option value="cdplayer">CD Player</option>
+                <option value="cdplayer">CD / Blu-ray Player</option>
                 <option value="tuner">Tuner</option>
                 <option value="cassettedeck">Cassette Deck</option>
                 <option value="recorder">Recorder</option>
@@ -860,6 +879,10 @@ select {
             <div class="form-group">
               <label>Manufacturer &amp; Model</label>
               <input type="text" id="comp-name" placeholder="e.g. Parasound Halo 275 v1">
+            </div>
+            <div class="form-group" id="comp-pos-row" style="display:none;">
+              <label for="comp-pos">Position in the room (optional)</label>
+              <select id="comp-pos"></select>
             </div>
             <div id="spec-hint" class="spec-hint" style="display:none;"></div>
           </div>
@@ -894,7 +917,10 @@ select {
                 <option value="Speaker wire">Speaker wire</option>
                 <option value="Phono / RCA">Phono / RCA</option>
                 <option value="Coaxial S/PDIF">Coaxial S/PDIF</option>
+                <option value="HDMI">HDMI</option>
+                <option value="HDMI eARC / ARC">HDMI eARC / ARC (receiver and TV)</option>
                 <option value="HDMI / I2S">HDMI / I2S</option>
+                <option value="Subwoofer / LFE">Subwoofer / LFE</option>
                 <option value="Bluetooth">Bluetooth</option>
                 <option value="Wi-Fi / Network">Wi-Fi / Network</option>
                 <option value="Headphone 3.5 mm">Headphone 3.5 mm (1/8-inch)</option>
@@ -1518,9 +1544,53 @@ const connections=[];
 const VISIT_ID=(function(){try{var a=new Uint8Array(8);crypto.getRandomValues(a);return Array.from(a,function(b){return(b<16?'0':'')+b.toString(16)}).join('')}catch(e){return null}})();
 // One random id per analysis run, so its logged verdicts (analysis_results) join to its components (analysis_events).
 function newRunId(){try{var a=new Uint8Array(8);crypto.getRandomValues(a);return Array.from(a,function(b){return(b<16?'0':'')+b.toString(16)}).join('')}catch(e){return null}}
-const typeLabels={amp:'Integrated Amp',poweramp:'Power Amp',avr:'AV Receiver',headamp:'Headphone Amp',subwoofer:'Subwoofer',tuner:'Tuner',tv:'TV',computer:'Computer / Tablet',preamp:'Preamplifier',speakers:'Speakers',dac:'DAC',turntable:'Turntable',tonearm:'Tonearm',cartridge:'Cartridge',phonopre:'Phono Preamp',streamer:'Streamer',cdplayer:'CD Player',cassettedeck:'Cassette Deck',recorder:'Recorder',cables:'Cables',headphones:'Headphones',other:'Other'};
-const specHints={amp:'Key specs: power output (W/ch), impedance range (Ω), input sensitivity (mV)',poweramp:'No volume control: something before it must set the level. Key specs: power output (W/ch into 8/4 Ω), input sensitivity (V), input impedance (kΩ), gain (dB)',avr:'Key specs: channels, power output (W/ch, 2 channels driven), impedance range (Ω), HDMI/eARC, pre-outs',headamp:'Key specs: power output (mW into 32/300 Ω), output impedance (Ω), gain (dB), outputs (6.35mm/4.4mm/XLR)',subwoofer:'Key specs: amplifier power (W), driver size, low-frequency extension (Hz), inputs (LFE/RCA/speaker level)',tuner:'FM/AM or DAB tuner. Key specs: FM sensitivity (dBf/µV), S/N ratio (dB), stereo separation (dB), output level (mV)',tv:'Key specs: audio outputs (HDMI eARC/ARC, optical, headphone/line out), fixed or variable output',computer:'Laptop, desktop, tablet or phone. Key specs: audio output (USB, headphone jack, Bluetooth codecs), playback software',preamp:'Key specs: gain (dB), output impedance (Ω), input sensitivity (mV)',speakers:'Key specs: impedance (Ω), sensitivity (dB/W/m), power handling (W)',dac:'Key specs: output voltage (Vrms), output impedance (Ω), supported inputs',turntable:'Key specs: drive type, tonearm effective mass (g), speeds (RPM)',tonearm:'Key specs: effective mass (g), effective length (mm), offset angle, brand and model',cartridge:'Key specs: type (MM/MC), output voltage (mV), compliance (µm/mN), tracking force (g)',phonopre:'Key specs: gain (dB), input impedance (Ω/kΩ), MM/MC support, output voltage',streamer:'Key specs: digital outputs (AES/USB/COAX), supported formats and sample rates',cdplayer:'Key specs: digital outputs (COAX/optical/AES), analog output voltage (Vrms), output impedance (Ω), DAC type',cassettedeck:'Key specs: heads, noise reduction (Dolby/dbx), frequency response by tape type, wow & flutter (%), S/N ratio (dB), line output level',recorder:'Reel-to-reel, DAT, MiniDisc or 8-track. Key specs: format, frequency response, wow & flutter (%), S/N ratio (dB), analog/digital inputs and outputs',cables:'Key specs: type (RCA/XLR/speaker), length, shielding',headphones:'Key specs: impedance (Ω), sensitivity (dB/mW), driver type, connection (3.5mm/4.4mm/XLR)',other:'Describe the component and its relevant electrical or mechanical specs'};
+const typeLabels={amp:'Integrated Amp',poweramp:'Power Amp',avr:'AV Receiver',headamp:'Headphone Amp',subwoofer:'Subwoofer',tuner:'Tuner',tv:'TV',computer:'Computer / Tablet',preamp:'Preamplifier',speakers:'Speakers',dac:'DAC',turntable:'Turntable',tonearm:'Tonearm',cartridge:'Cartridge',phonopre:'Phono Preamp',streamer:'Streamer',cdplayer:'CD / Blu-ray',cassettedeck:'Cassette Deck',recorder:'Recorder',cables:'Cables',headphones:'Headphones',other:'Other'};
+const specHints={amp:'Key specs: power output (W/ch), impedance range (Ω), input sensitivity (mV)',poweramp:'No volume control: something before it must set the level. Key specs: power output (W/ch into 8/4 Ω), input sensitivity (V), input impedance (kΩ), gain (dB)',avr:'Key specs: channels, power output (W/ch, 2 channels driven), impedance range (Ω), HDMI/eARC, pre-outs',headamp:'Key specs: power output (mW into 32/300 Ω), output impedance (Ω), gain (dB), outputs (6.35mm/4.4mm/XLR)',subwoofer:'Key specs: amplifier power (W), driver size, low-frequency extension (Hz), inputs (LFE/RCA/speaker level)',tuner:'FM/AM or DAB tuner. Key specs: FM sensitivity (dBf/µV), S/N ratio (dB), stereo separation (dB), output level (mV)',tv:'Key specs: audio outputs (HDMI eARC/ARC, optical, headphone/line out), fixed or variable output',computer:'Laptop, desktop, tablet or phone. Key specs: audio output (USB, headphone jack, Bluetooth codecs), playback software',preamp:'Key specs: gain (dB), output impedance (Ω), input sensitivity (mV)',speakers:'Key specs: impedance (Ω), sensitivity (dB/W/m), power handling (W)',dac:'Key specs: output voltage (Vrms), output impedance (Ω), supported inputs',turntable:'Key specs: drive type, tonearm effective mass (g), speeds (RPM)',tonearm:'Key specs: effective mass (g), effective length (mm), offset angle, brand and model',cartridge:'Key specs: type (MM/MC), output voltage (mV), compliance (µm/mN), tracking force (g)',phonopre:'Key specs: gain (dB), input impedance (Ω/kΩ), MM/MC support, output voltage',streamer:'Key specs: digital outputs (AES/USB/COAX), supported formats and sample rates',cdplayer:'CD, SACD, DVD or Blu-ray. Key specs: digital outputs (COAX/optical/AES/HDMI), analog output voltage (Vrms), output impedance (Ω), DAC type',cassettedeck:'Key specs: heads, noise reduction (Dolby/dbx), frequency response by tape type, wow & flutter (%), S/N ratio (dB), line output level',recorder:'Reel-to-reel, DAT, MiniDisc or 8-track. Key specs: format, frequency response, wow & flutter (%), S/N ratio (dB), analog/digital inputs and outputs',cables:'Key specs: type (RCA/XLR/speaker), length, shielding',headphones:'Key specs: impedance (Ω), sensitivity (dB/mW), driver type, connection (3.5mm/4.4mm/XLR)',other:'Describe the component and its relevant electrical or mechanical specs'};
 
+// 2-Channel / Home Theater: two setups of the same system. `off` on a component or
+// connection is its tick in the setup showing now and `off2` its tick in the other
+// one, so switching swaps them and everything else reads only `off`.
+let _theater=false;
+const POSITIONS={front:'Front',center:'Center',surround:'Surround',height:'Height'};
+// Speakers only a theater setup uses; they start unticked in 2-Channel
+const theaterOnly=c=>!!c.pos&&c.pos!=='front';
+function setPos(c,pos){
+  const was=theaterOnly(c);
+  if(POSITIONS[pos])c.pos=pos;else delete c.pos;
+  if(was===theaterOnly(c))return;
+  const stereo=_theater?'off2':'off';
+  if(was)delete c[stereo];else c[stereo]=true;
+}
+function posOptions(pos){return '<option value="">Not set<\/option>'+Object.entries(POSITIONS).map(([k,l])=>`<option value="${k}"${k===pos?' selected':''}>${l}<\/option>`).join('');}
+function changePos(id,pos){
+  const c=components.find(x=>x.id===id);if(!c)return;
+  setPos(c,pos);
+  renderComponents();renderConnections();
+  if(document.getElementById('diagram-panel').style.display==='block')updateDiagram();
+  autoSave();
+}
+function setTheater(on){
+  if(on===_theater)return;
+  _theater=on;
+  [...components,...connections].forEach(x=>{
+    const now=x.off,other=x.off2;
+    if(other)x.off=true;else delete x.off;
+    if(now)x.off2=true;else delete x.off2;
+  });
+  // The results belong to the other setup; the import and shared-link notes still apply
+  const notes=['import-status','shared-note'].map(id=>document.getElementById(id)),shown=notes.map(n=>n.style.display);
+  clearResults();
+  notes.forEach((n,i)=>{n.style.display=shown[i];});
+  renderAll();
+  if(document.getElementById('diagram-panel').style.display==='block')updateDiagram();
+  autoSave();
+}
+function renderMode(){
+  document.getElementById('mode-stereo').setAttribute('aria-pressed',String(!_theater));
+  document.getElementById('mode-theater').setAttribute('aria-pressed',String(_theater));
+  const n=components.length,name=_theater?'Home Theater':'2-Channel';
+  document.getElementById('mode-note').textContent=n?`${name} includes ${components.filter(c=>!c.off).length} of ${n} component${n===1?'':'s'}. Each choice remembers its own ticks below.`:'Use one system for both: each choice remembers which components and cables you tick.';
+}
 function esc(s){
   return String(s)
     .replace(/&/g,'&amp;')
@@ -1528,7 +1598,7 @@ function esc(s){
     .replace(/\u003E/g,'&gt;')
     .replace(/"/g,'&quot;');
 }
-function updateHint(){const t=document.getElementById('comp-type').value,h=document.getElementById('spec-hint');h.textContent=specHints[t]||'';h.style.display=specHints[t]?'block':'none';renderTypePills();}
+function updateHint(){const t=document.getElementById('comp-type').value,h=document.getElementById('spec-hint');h.textContent=specHints[t]||'';h.style.display=specHints[t]?'block':'none';document.getElementById('comp-pos-row').style.display=_theater&&t==='speakers'?'':'none';renderTypePills();}
 function renderTypePills(){
   const sel=document.getElementById('comp-type'),wrap=document.getElementById('type-pills');
   wrap.textContent='';
@@ -1547,7 +1617,10 @@ function renderTypePills(){
 function addComponent(picked){
   const type=document.getElementById('comp-type').value,name=(typeof picked==='string'?picked:document.getElementById('comp-name').value).trim();
   if(!name){document.getElementById('comp-name').focus();return;}
-  components.push({id:Date.now(),type,name});
+  const c={id:Date.now(),type,name},posSel=document.getElementById('comp-pos');
+  if(_theater&&type==='speakers')setPos(c,posSel.value);
+  posSel.value='';
+  components.push(c);
   document.getElementById('comp-name').value='';
   renderAll();
   autoSave();
@@ -1556,6 +1629,7 @@ function addComponent(picked){
 function setCompType(id,type){
   const c=components.find(x=>x.id===id);if(!c)return;
   c.type=type;
+  if(type!=='speakers')setPos(c,'');
   renderAll();
   if(document.getElementById('diagram-panel').style.display==='block')updateDiagram();
   autoSave();
@@ -1605,7 +1679,7 @@ function toggleIncluded(kind,id){
 }
 function connOff(c){return !!(c.off||components.some(x=>x.off&&(x.id===c.fromId||x.id===c.toId)));}
 function activeSystem(){
-  return {components:components.filter(c=>!c.off),connections:connections.filter(c=>!connOff(c))};
+  return {mode:_theater?'theater':'stereo',components:components.filter(c=>!c.off),connections:connections.filter(c=>!connOff(c))};
 }
 function renderAll(){
   renderComponents();
@@ -1673,23 +1747,26 @@ async function loadSharedSystem(){
   }
 }
 loadSharedSystem();
-// {components:[{type,name,off?}], connections:[{from,to,type,off?}]} with connection ends as
-// component indices: the shape share-system stores and the saved system uses.
+// {mode, components:[{type,name,pos?,off?,off2?}], connections:[{from,to,type,off?,off2?}]} with
+// connection ends as component indices: the shape share-system stores and the saved system uses.
 function serializeSystem(){
   const idx=new Map(components.map((c,i)=>[c.id,i]));
-  const off=c=>c.off?{off:true}:{};
-  return {components:components.map(c=>({type:c.type,name:c.name,...off(c)})),connections:connections.map(c=>({from:idx.get(c.fromId),to:idx.get(c.toId),type:c.type,...off(c)}))};
+  const off=c=>({...(c.off?{off:true}:{}),...(c.off2?{off2:true}:{})});
+  return {mode:_theater?'theater':'stereo',components:components.map(c=>({type:c.type,name:c.name,...(c.pos?{pos:c.pos}:{}),...off(c)})),connections:connections.map(c=>({from:idx.get(c.fromId),to:idx.get(c.toId),type:c.type,...off(c)}))};
 }
 function restoreSystem(d){
   _sysId=null;   // not a saved system until openSystem() says so
   clearResults();
   showSystemName(d.name||'');
   components.length=0;connections.length=0;
+  _theater=d.mode==='theater';
+  // Systems from before the switch have no mode: both setups start from their ticks
+  const off=c=>({...(c.off?{off:true}:{}),...((d.mode?c.off2:c.off)?{off2:true}:{})});
   const base=Date.now();
-  d.components.forEach((c,i)=>components.push({id:base+i,type:c.type,name:c.name,...(c.off?{off:true}:{})}));
+  d.components.forEach((c,i)=>components.push({id:base+i,type:c.type,name:c.name,...(POSITIONS[c.pos]?{pos:c.pos}:{}),...off(c)}));
   d.connections.forEach((c,i)=>{
     const f=components[c.from],t=components[c.to];
-    if(f&&t)connections.push({id:base+1000+i,fromId:f.id,toId:t.id,fromName:f.name,toName:t.name,type:c.type,...(c.off?{off:true}:{})});
+    if(f&&t)connections.push({id:base+1000+i,fromId:f.id,toId:t.id,fromName:f.name,toName:t.name,type:c.type,...off(c)});
   });
   renderAll();
   renderSystems();
@@ -2059,7 +2136,7 @@ function printDiagram(){
   const f=diagramExportSVG(1,true);
   if(!f){alert('Generate the signal chain diagram first.');return;}
   const date=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
-  const compList=components.map(c=>`<li><strong>${esc(typeLabels[c.type])}:<\/strong> ${esc(c.name)}${c.off?' (left out of the analysis)':''}<\/li>`).join('');
+  const compList=components.map(c=>`<li><strong>${esc(typeLabels[c.type])}${posNote(c)}:<\/strong> ${esc(c.name)}${c.off?' (left out of the analysis)':''}<\/li>`).join('');
   const win=window.open('','_blank');
   if(!win){alert('Please allow pop-ups to print the diagram.');return;}
   win.document.write(`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>AudioChainHiFi.com — Signal Chain Diagram<\/title>
@@ -2088,15 +2165,17 @@ li strong{color:#1e293b;font-size:11px;text-transform:uppercase;letter-spacing:.
 <\/body><\/html>`);
   win.document.close();
 }
+const posNote=c=>_theater&&c.pos?` (${POSITIONS[c.pos]})`:'';
 function renderComponents(){
+  renderMode();
   const el=document.getElementById('comp-list');
   if(components.length===0){el.innerHTML='<div class="empty">No components yet.<br>Add at least two to begin.</div>';return;}
-  el.innerHTML=`<div class="components-list">${components.map(c=>`<div class="comp-entry fadein${c.off?' is-off':''}"><input type="checkbox" class="inc-toggle"${c.off?'':' checked'} onchange="toggleIncluded('comp',${c.id})" title="Include in analysis" aria-label="Include ${esc(c.name)} in the analysis"><span class="comp-type-pick" title="Change type"><span class="comp-badge badge-${c.type}">${typeLabels[c.type]}</span><select onchange="setCompType(${c.id},this.value)" aria-label="Type of ${esc(c.name)}">${typeOptions(c.type)}</select></span><span class="comp-name">${esc(c.name)}</span><button class="btn-remove" onclick="removeComponent(${c.id})" title="Remove">✕</button></div>`).join('')}</div>${components.length>=2?'<p class="inc-hint">Untick anything you&rsquo;re not using right now, such as a spare DAC or a second cable, to leave it out of the analysis without removing it.<\/p>':''}`;
+  el.innerHTML=`<div class="components-list">${components.map(c=>`<div class="comp-entry fadein${c.off?' is-off':''}"><input type="checkbox" class="inc-toggle"${c.off?'':' checked'} onchange="toggleIncluded('comp',${c.id})" title="Include in analysis" aria-label="Include ${esc(c.name)} in the analysis"><span class="comp-type-pick" title="Change type"><span class="comp-badge badge-${c.type}">${typeLabels[c.type]}</span><select onchange="setCompType(${c.id},this.value)" aria-label="Type of ${esc(c.name)}">${typeOptions(c.type)}</select></span><span class="comp-name">${esc(c.name)}</span>${!_theater&&theaterOnly(c)?`<span class="pos-tag" title="Position set in Home Theater">${POSITIONS[c.pos]}</span>`:''}<button class="btn-remove" onclick="removeComponent(${c.id})" title="Remove">✕</button>${_theater&&c.type==='speakers'?`<label class="comp-pos${c.pos?' is-set':''}">Position<select onchange="changePos(${c.id},this.value)" aria-label="Position of ${esc(c.name)}">${posOptions(c.pos)}</select></label>`:''}</div>`).join('')}</div>${components.length>=2?'<p class="inc-hint">Untick anything you&rsquo;re not using right now, such as a spare DAC or a second cable, to leave it out of the analysis without removing it.<\/p>':''}${_theater&&components.some(c=>c.type==='speakers')?'<p class="inc-hint">One speaker entry can cover a left and right pair. If they&rsquo;re different models, add each one and give both the same position. Center, Surround and Height speakers start unticked in 2-Channel.<\/p>':''}`;
 }
 function renderConnections(){
   const el=document.getElementById('conn-list');if(!el)return;
   if(connections.length===0){el.innerHTML='<div class="empty">No connections defined yet.</div>';return;}
-  el.innerHTML=`<div class="conn-list">${connections.map(c=>{const endOff=connOff(c)&&!c.off;return `<div class="conn-entry fadein${connOff(c)?' is-off':''}"><input type="checkbox" class="inc-toggle"${c.off?'':' checked'}${endOff?' disabled':''} onchange="toggleIncluded('conn',${c.id})" title="${endOff?'Left out because one of its components is unticked':'Include in analysis'}" aria-label="Include this connection in the analysis"><span class="conn-from">${esc(c.fromName)}</span><span class="conn-arr">${c.type===NET?'↔':'→'}</span><span class="conn-to">${esc(c.toName)}</span><div class="conn-end"><span class="conn-type-badge">${esc(c.type)}</span><button class="btn-remove" onclick="removeConnection(${c.id})" title="Remove">✕</button></div></div>`;}).join('')}</div>`;
+  el.innerHTML=`<div class="conn-list">${connections.map(c=>{const endOff=connOff(c)&&!c.off;return `<div class="conn-entry fadein${connOff(c)?' is-off':''}"><input type="checkbox" class="inc-toggle"${c.off?'':' checked'}${endOff?' disabled':''} onchange="toggleIncluded('conn',${c.id})" title="${endOff?'Left out because one of its components is unticked':'Include in analysis'}" aria-label="Include this connection in the analysis"><span class="conn-from">${esc(c.fromName)}</span><span class="conn-arr">${twoWay(c.type)?'↔':'→'}</span><span class="conn-to">${esc(c.toName)}</span><div class="conn-end"><span class="conn-type-badge">${esc(c.type)}</span><button class="btn-remove" onclick="removeConnection(${c.id})" title="Remove">✕</button></div></div>`;}).join('')}</div>`;
 }
 function updateConnDropdowns(){
   const fS=document.getElementById('conn-from'),tS=document.getElementById('conn-to');if(!fS||!tS)return;
@@ -2111,9 +2190,9 @@ async function analyze(){
   const btn=document.getElementById('analyze-btn'),errEl=document.getElementById('analyze-err'),rEl=document.getElementById('results-content');
   errEl.textContent='';
   // Only the ticked components and connections are analyzed; kept for re-analyze and the printed report
-  const {components,connections}=activeSystem();
+  const {mode,components,connections}=activeSystem();
   if(components.length<2){errEl.textContent='Tick at least two components to include in the analysis.';return;}
-  window._lastSystem={components,connections};
+  window._lastSystem={mode,components,connections};
   const epoch=_sysEpoch;   // stop if another system is opened meanwhile
   btn.disabled=true;
   rEl.innerHTML=`<div class="loading-box"><div class="vu-meter">${Array(6).fill('<div class="vu-bar"></div>').join('')}</div><p class="loading-caption">Analyzing signal chain…</p></div>`;
@@ -2132,7 +2211,7 @@ async function analyze(){
     window._sourceUrls=specsData.sourceUrls||{};    // typed name -> DB row's product page
 
     // Step 2: fire chain + summary in parallel, both using confirmed specs
-    const payload=JSON.stringify({components,connections,specsText,run,visit:VISIT_ID});
+    const payload=JSON.stringify({mode,components,connections,specsText,run,visit:VISIT_ID});
     const [chainRes,summaryRes]=await Promise.all([
       postJSON('analyze-chain',payload),
       postJSON('analyze-summary',payload)
@@ -2292,7 +2371,11 @@ function settingsTip(){
   const LT='\u003C';
   return LT+'p class="settings-tip" style="font-size:12px;color:var(--text-2);background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-top:12px;line-height:1.6;">💡 '+LT+'strong>Know your current settings?'+LT+'/strong> If a component has switches or controls (phono gain and loading, amp gain, DAC output level), click '+LT+'a href="#" onclick="toggleSpecEdit();return false;">✏️ Edit Specs'+LT+'/a>, add a line such as '+LT+'code>Current gain setting: 60 dB'+LT+'/code> under that component, then choose '+LT+'strong>Re-analyze Only'+LT+'/strong>. The recommendations will check your actual settings.'+LT+'/p>';
 }
-const NET='Wi-Fi / Network';   // data flows both ways, so the diagram draws it with an arrow at each end
+const NET='Wi-Fi / Network';
+// Carry signals both ways, so they are drawn with an arrow at each end (eARC: picture to the TV, sound back)
+const twoWay=t=>t===NET||t==='HDMI eARC / ARC';
+// Under a component's name in the diagram: a speaker's position in Home Theater, otherwise its type
+const boxLabel=c=>_theater&&c.pos?POSITIONS[c.pos]:typeLabels[c.type];
 function systemName(){return document.getElementById('system-name').value.trim();}
 // Left to right where it fits at a readable size; otherwise (phones, very long chains) top down
 function updateDiagram(){
@@ -2316,7 +2399,7 @@ function drawWide({nodes,rows,nL,V,edges,back,loose,pairs,net,ttSubs,spares,art,
     const cx=x+BW/2,ls=wrapNameW(c.name,21);
     let s=panel(x,y,BW,cardH(c),'dgCard')+art(c,cx,y,ROLE[roleOf(c)],70),ty=y+75;
     ls.forEach(l=>{s+=txt(cx,ty,l,13.5,'#fff',700);ty+=16;});
-    s+=txt(cx,ty,esc(typeLabels[c.type]),10.5,'#b9d6e3');
+    s+=txt(cx,ty,esc(boxLabel(c)),10.5,'#b9d6e3');
     if(c.type==='turntable')ttSubs.forEach(t=>{ty+=14;s+=txt(cx,ty,esc(t.mark)+wrapNameW(t.c.name,26)[0],10.5,'#b9d6e3');});
     return dim(s,c.off);
   };
@@ -2350,7 +2433,7 @@ function drawWide({nodes,rows,nL,V,edges,back,loose,pairs,net,ttSubs,spares,art,
     return[...s.filter(q=>q.x2>q.x1).sort((a,b)=>b.x1-a.x1),...s.filter(q=>q.x2<q.x1).sort((a,b)=>a.x1-b.x1)];
   });
   const short=t=>SHORT[t]||t.split(' ')[0].toUpperCase(),tagW=t=>t?short(t).length*6.6+16:0;
-  const labW=rows.map(r=>Math.max(0,...r.flatMap(v=>v.par).filter(q=>q.v.c).map(q=>tagW(q.e.type)+(q.e.type===NET?8:0))));
+  const labW=rows.map(r=>Math.max(0,...r.flatMap(v=>v.par).filter(q=>q.v.c).map(q=>tagW(q.e.type)+(twoWay(q.e.type)?8:0))));
   // Loops: one lane under the chain each, with room beside both boxes for the turns
   const pos=id=>net.cs.findIndex(c=>c.id===id),beside=e=>pos(e.from)>=0&&pos(e.to)>=0&&Math.abs(pos(e.from)-pos(e.to))===1;
   const netUp=net.es.filter((e,i)=>!beside(e)||net.es.findIndex(x=>beside(x)&&[x.from,x.to].includes(e.from)&&[x.from,x.to].includes(e.to))!==i);
@@ -2370,7 +2453,7 @@ function drawWide({nodes,rows,nL,V,edges,back,loose,pairs,net,ttSubs,spares,art,
   },'');
   // start: this piece leaves a component (false for the later pieces of a line that passes a column)
   const wire=(pts,t,arrow,start=arrow)=>{
-    const two=start&&t===NET;
+    const two=start&&twoWay(t);
     if(two){const [a,b]=pts,l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;pts=[[a[0]+(b[0]-a[0])/l*3,a[1]+(b[1]-a[1])/l*3],...pts.slice(1)];}
     const d=path(pts);return `<path d="${d}" fill="none" stroke="${colOf(t)}" stroke-width="7" opacity=".16"/><path d="${d}" fill="none" stroke="${colOf(t)}" stroke-width="2.2"${dash(t)}${arrow?` marker-end="url(#${mk(t)})"`:''}${two?` marker-start="url(#${mk(t)})"`:''}/>`;
   };
@@ -2400,7 +2483,7 @@ function drawWide({nodes,rows,nL,V,edges,back,loose,pairs,net,ttSubs,spares,art,
   // Stage headers, named from what is in each column
   const STAGE={phonopre:'Phono',dac:'D/A conversion',preamp:'Preamplification',subwoofer:'Subwoofer',headphones:'Headphones',speakers:'Speakers',headamp:'Headphone amp'};
   const ROLE_STAGE={source:'Sources',power:'Amplification',control:'Switching / other'};
-  const stage=v=>['cassettedeck','recorder'].includes(v.c.type)&&v.par.length?'Recording':STAGE[v.c.type]||ROLE_STAGE[roleOf(v.c)];
+  const stage=v=>['cassettedeck','recorder'].includes(v.c.type)&&v.par.length?'Recording':v.c.type==='tv'&&v.par.length?'TV':STAGE[v.c.type]||ROLE_STAGE[roleOf(v.c)];
   rows.forEach((r,L)=>{
     const cs=r.filter(v=>v.c),cx=X[L]+BW/2;
     const lines=['Stage '+(L+1)],names=[...new Set(cs.map(stage))].join(', ').replace(/, ([^,]*)$/,' & $1').toUpperCase().split(' ');
@@ -2433,7 +2516,7 @@ function drawWide({nodes,rows,nL,V,edges,back,loose,pairs,net,ttSubs,spares,art,
   };
   const units=[...(net.cs.length?[{w:netW,h:Math.max(...net.cs.map(cardH)),draw:drawNet}]:[]),...pairs.map(p=>({w:BW*2+34+tagW(p.e.type),h:Math.max(cardH(p.a),cardH(p.b)),draw:(x,y)=>{
       const x2=x+BW+34+tagW(p.e.type);
-      return card(x,y,p.a)+card(x2,y,p.b)+dim(wire([[x+BW,y+52],[x2-3,y+52]],p.e.type,true),p.e.off)+tag((x+BW+x2)/2-(p.e.type===NET?0:4),y+52,p.e.type,p.e.off);}})),
+      return card(x,y,p.a)+card(x2,y,p.b)+dim(wire([[x+BW,y+52],[x2-3,y+52]],p.e.type,true),p.e.off)+tag((x+BW+x2)/2-(twoWay(p.e.type)?0:4),y+52,p.e.type,p.e.off);}})),
     ...loose.map(c=>({w:BW,h:cardH(c),draw:(x,y)=>card(x,y,c)}))];
   if(spares.length)units.push({w:BW+20,h:Math.max(104,44+spares.length*17),draw:(x,y)=>panel(x,y,BW+20,Math.max(104,44+spares.length*17),'dgCard')
     +txt(x+BW/2+10,y+18,spares.some(c=>c.type==='tonearm')?'SPARE ARMS &amp; CARTRIDGES':'SPARE CARTRIDGES',11,'#9fd3e6',700)
@@ -2484,7 +2567,7 @@ function buildDiagram(mode){
   const remap=id=>{const c=components.find(x=>x.id===id);return c&&sub(c)?tt.id:id;};
   // off: left out of the analysis, drawn faded
   let edges=connections.map(cn=>({from:remap(cn.fromId),to:remap(cn.toId),type:cn.type,off:connOff(cn)})).filter(e=>e.from!==e.to);
-  edges=edges.filter((e,i)=>edges.findIndex(x=>x.type===e.type&&(x.from===e.from&&x.to===e.to||e.type===NET&&x.from===e.to&&x.to===e.from))===i);
+  edges=edges.filter((e,i)=>edges.findIndex(x=>x.type===e.type&&(x.from===e.from&&x.to===e.to||twoWay(e.type)&&x.from===e.to&&x.to===e.from))===i);
   // A signal-chain diagram shows only components that are part of the chain.
   // Once any connection exists, drop orphaned (unconnected) components so
   // removing a sub-chain's connections removes its boxes too. With no
@@ -2645,7 +2728,7 @@ function buildDiagram(mode){
     const lines=wrapNameW(c.name,mc);
     const bh=boxH(c,w);
     let inner=art(c,cx,y,rc,w*.42);
-    inner+=`<text class="dv-sub" x="${cx}" y="${y+46+ART}" text-anchor="middle" dominant-baseline="central" style="font-size:8.5px;font-weight:700;letter-spacing:1px;fill:${dark?'#b9d6e3':'#64748b'}">${esc(typeLabels[c.type].toUpperCase())}</text>`;
+    inner+=`<text class="dv-sub" x="${cx}" y="${y+46+ART}" text-anchor="middle" dominant-baseline="central" style="font-size:8.5px;font-weight:700;letter-spacing:1px;fill:${dark?'#b9d6e3':'#64748b'}">${esc(boxLabel(c).toUpperCase())}</text>`;
     lines.forEach((ln,i)=>{inner+=`<text class="dv-title" x="${cx}" y="${y+62+ART+i*16}" text-anchor="middle" dominant-baseline="central">${ln}</text>`;});
     if(c.type==='turntable'){
       const smc=Math.floor((w-16)/5.5);
@@ -2674,12 +2757,12 @@ function buildDiagram(mode){
 
   // Every connection gets its own line, coloured by cable type, with a key below.
   // Wireless links are dashed.
-  const CABLE=dark?{'RCA single-ended':'#ff5a5f','XLR balanced':'#facc15','USB':'#b98cff','Optical / TOSLINK':'#fb923c','AES/EBU':'#4db5ff','I2S':'#f472b6','Speaker wire':'#ffffff','Phono / RCA':'#f0a35e','Coaxial S/PDIF':'#4ade80','HDMI / I2S':'#22d3ee','Bluetooth':'#60a5fa','Wi-Fi / Network':'#a3e635','Headphone 3.5 mm':'#fda4af','Headphone 6.35 mm':'#d6b48a','Headphone 4.4 mm balanced':'#2dd4bf','Headphone 4-pin XLR balanced':'#e879f9'}
-    :{'RCA single-ended':'#dc2626','XLR balanced':'#ca8a04','USB':'#7c3aed','Optical / TOSLINK':'#ea580c','AES/EBU':'#2563eb','I2S':'#db2777','Speaker wire':'#334155','Phono / RCA':'#b45309','Coaxial S/PDIF':'#16a34a','HDMI / I2S':'#0891b2','Bluetooth':'#0284c7','Wi-Fi / Network':'#65a30d','Headphone 3.5 mm':'#9f1239','Headphone 6.35 mm':'#713f12','Headphone 4.4 mm balanced':'#0f766e','Headphone 4-pin XLR balanced':'#c026d3'};
+  const CABLE=dark?{'RCA single-ended':'#ff5a5f','XLR balanced':'#facc15','USB':'#b98cff','Optical / TOSLINK':'#fb923c','AES/EBU':'#4db5ff','I2S':'#f472b6','Speaker wire':'#ffffff','Phono / RCA':'#f0a35e','Coaxial S/PDIF':'#4ade80','HDMI':'#818cf8','HDMI eARC / ARC':'#5eead4','HDMI / I2S':'#22d3ee','Subwoofer / LFE':'#f59e0b','Bluetooth':'#60a5fa','Wi-Fi / Network':'#a3e635','Headphone 3.5 mm':'#fda4af','Headphone 6.35 mm':'#d6b48a','Headphone 4.4 mm balanced':'#2dd4bf','Headphone 4-pin XLR balanced':'#e879f9'}
+    :{'RCA single-ended':'#dc2626','XLR balanced':'#ca8a04','USB':'#7c3aed','Optical / TOSLINK':'#ea580c','AES/EBU':'#2563eb','I2S':'#db2777','Speaker wire':'#334155','Phono / RCA':'#b45309','Coaxial S/PDIF':'#16a34a','HDMI':'#4f46e5','HDMI eARC / ARC':'#0d9488','HDMI / I2S':'#0891b2','Subwoofer / LFE':'#d97706','Bluetooth':'#0284c7','Wi-Fi / Network':'#65a30d','Headphone 3.5 mm':'#9f1239','Headphone 6.35 mm':'#713f12','Headphone 4.4 mm balanced':'#0f766e','Headphone 4-pin XLR balanced':'#c026d3'};
   const colOf=t=>CABLE[t]||'#94a3b8',dash=t=>t==='Bluetooth'||t==='Wi-Fi / Network'?' stroke-dasharray="5 3"':'';
   const PAIR=t=>t==='Speaker wire'||t==='XLR balanced';
 
-  const SHORT={'RCA single-ended':'RCA','XLR balanced':'XLR','USB':'USB','Optical / TOSLINK':'OPT','AES/EBU':'AES/EBU','I2S':'I2S','Speaker wire':'SPK WIRE','Phono / RCA':'PHONO RCA','Coaxial S/PDIF':'COAX','HDMI / I2S':'HDMI','Bluetooth':'BT','Wi-Fi / Network':'NET','Headphone 3.5 mm':'3.5 MM','Headphone 6.35 mm':'6.35 MM','Headphone 4.4 mm balanced':'4.4 MM','Headphone 4-pin XLR balanced':'4-PIN XLR'};
+  const SHORT={'RCA single-ended':'RCA','XLR balanced':'XLR','USB':'USB','Optical / TOSLINK':'OPT','AES/EBU':'AES/EBU','I2S':'I2S','Speaker wire':'SPK WIRE','Phono / RCA':'PHONO RCA','Coaxial S/PDIF':'COAX','HDMI':'HDMI','HDMI eARC / ARC':'eARC','HDMI / I2S':'HDMI/I2S','Subwoofer / LFE':'LFE','Bluetooth':'BT','Wi-Fi / Network':'NET','Headphone 3.5 mm':'3.5 MM','Headphone 6.35 mm':'6.35 MM','Headphone 4.4 mm balanced':'4.4 MM','Headphone 4-pin XLR balanced':'4-PIN XLR'};
   if(mode==='wide')return drawWide({nodes,rows,nL,V,edges,back,loose,pairs,net,ttSubs,spares,art,wrapNameW,roleOf,ROLE,colOf,dash,SHORT,defs});
 
   // Ports: spread a box's incoming lines across its top edge and its outgoing
@@ -2713,7 +2796,7 @@ function buildDiagram(mode){
   const used=[...new Set([...edges,...back].map(e=>e.type))];
   const mk=t=>'da'+used.indexOf(t);
   const ARR=`<defs>${used.map(t=>`<marker id="${mk(t)}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="${PAIR(t)?2.2:4}" markerHeight="${PAIR(t)?2.2:4}" orient="auto-start-reverse"><path d="M2 2L8 5L2 8" fill="none" stroke="${colOf(t)}" stroke-width="1.5" stroke-linecap="round"/></marker>`).join('')}</defs>`;
-  const wire=(pts,t,arrow,start=arrow)=>{const P=pts.map(q=>q.join(',')).join(' '),m=(arrow?` marker-end="url(#${mk(t)})"`:'')+(start&&t===NET?` marker-start="url(#${mk(t)})"`:'');
+  const wire=(pts,t,arrow,start=arrow)=>{const P=pts.map(q=>q.join(',')).join(' '),m=(arrow?` marker-end="url(#${mk(t)})"`:'')+(start&&twoWay(t)?` marker-start="url(#${mk(t)})"`:'');
     return PAIR(t)?`<polyline fill="none" stroke="${colOf(t)}" stroke-width="5" points="${P}"${m}/><polyline fill="none" stroke="${dark?'#0a1b2c':'#fff'}" stroke-width="1.6" points="${arrow?pts.map((q,i)=>i===pts.length-1?[q[0],q[1]-7]:q).map(q=>q.join(',')).join(' '):P}"/>`
       :`<polyline fill="none" stroke="${colOf(t)}" stroke-width="2"${dash(t)} points="${P}"${m}/>`;};
   let pills='';
@@ -2790,12 +2873,13 @@ function buildDiagram(mode){
     });
     H+=10;
   };
-  list('Outside the signal chain',[...pairs.map(p=>`${p.a.name} ${p.e.type===NET?'↔':'→'} ${p.b.name} (${p.e.type})`),...loose.map(c=>c.name)]);
+  list('Outside the signal chain',[...pairs.map(p=>`${p.a.name} ${twoWay(p.e.type)?'↔':'→'} ${p.b.name} (${p.e.type})`),...loose.map(c=>c.name)]);
   list(`Spare ${spares.some(c=>c.type==='tonearm')?'tonearms and cartridges':'cartridges'} (not in this analysis)`,spares.map(c=>(c.type==='tonearm'?'⟳ ':'◆ ')+c.name));
   if(nodes.some(c=>c.off)||[...edges,...back].some(e=>e.off)){key+=`<text class="dv-label" x="${VW/2}" y="${H-6}" text-anchor="middle" dominant-baseline="central">Faded items are left out of the analysis</text>`;H+=16;}
   key+=`<text class="dv-label" x="${VW-12}" y="${H+4}" text-anchor="end" dominant-baseline="central">${CREDIT}<\/text>`;H+=18;
   return `<svg${dark?' class="dv-dark"':''} width="100%" viewBox="0 0 ${Math.round(VW)} ${H}" xmlns="http://www.w3.org/2000/svg">${dark?`${defs}<rect width="${Math.round(VW)}" height="${H}" rx="12" fill="url(#dgBg)"/>`:''}${ARR}<g transform="translate(${Math.round(tx)},0)">${p}${b}${pills}</g>${key}</svg>`;
 }
+document.getElementById('comp-pos').innerHTML=posOptions();
 renderAll();
 updateHint();
 // ── Model suggestions ──
@@ -3180,7 +3264,7 @@ function printReport(){
   const scoreEl=document.getElementById('results-scores');
   const date=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
   const {components,connections}=window._lastSystem||activeSystem();
-  const compList=components.map(c=>`<li><strong>${esc(typeLabels[c.type])}:</strong> ${esc(c.name)}</li>`).join('');
+  const compList=components.map(c=>`<li><strong>${esc(typeLabels[c.type])}${posNote(c)}:</strong> ${esc(c.name)}</li>`).join('');
   const win=window.open('','_blank');
   win.document.write(`<!DOCTYPE html><html lang="en"><head>
 <meta charset="UTF-8"><title>AudioChainHiFi.com — Compatibility Report</title>

@@ -246,7 +246,7 @@ exports.handler = async (event) => {
     const typeLabels = {
       amp:"Integrated Amplifier", poweramp:"Power Amplifier", avr:"AV Receiver", headamp:"Headphone Amplifier", subwoofer:"Subwoofer", tuner:"Tuner", tv:"TV", computer:"Computer / Tablet / Phone", preamp:"Preamplifier", speakers:"Speakers", dac:"DAC",
       turntable:"Turntable", tonearm:"Tonearm", cartridge:"Cartridge",
-      phonopre:"Phono Preamp", streamer:"Streamer", cdplayer:"CD Player", cassettedeck:"Cassette Deck", recorder:"Recorder",
+      phonopre:"Phono Preamp", streamer:"Streamer", cdplayer:"CD / Blu-ray Player", cassettedeck:"Cassette Deck", recorder:"Recorder",
       cables:"Cables", headphones:"Headphones", other:"Other"
     };
     const specFields = {
@@ -266,7 +266,7 @@ exports.handler = async (event) => {
       cartridge: "type (MM/MC), output voltage (mV), dynamic compliance (µm/mN; state 10Hz or 100Hz), weight (g), internal impedance (Ω), tracking force (g), recommended loading (Ω), channel separation (dB)",
       phonopre:  "MM gain (dB), MC gain (dB), MM input impedance (kΩ), MC input impedance (Ω), output voltage",
       streamer:  "digital outputs, supported formats",
-      cdplayer:  "output voltage (Vrms), digital outputs, THD",
+      cdplayer:  "disc types played (CD/SACD/DVD/Blu-ray), analog output voltage (Vrms, or 'none' if it has no analog outputs), digital outputs (coaxial/optical/HDMI), THD",
       cassettedeck: "heads, noise reduction, frequency response by tape type, wow & flutter (%), S/N ratio (dB), line output level, input sensitivity",
       recorder:  "format (reel-to-reel/DAT/MiniDisc/8-track), frequency response, wow & flutter (%), S/N ratio (dB), line input/output levels, digital inputs/outputs",
       headphones:"impedance (Ω), sensitivity (dB/mW)",
