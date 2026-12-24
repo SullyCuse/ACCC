@@ -1,6 +1,7 @@
 const https = require("https");
 const { logResult } = require("./_lib/log-event");
 const { modeLine } = require("./_lib/system-mode");
+const { parseAmp, parseSpeaker } = require("./_lib/parse-specs");
 
 /* ─── Tonearm/cartridge resonance, computed in code ─────────────
  * Deterministic so every analysis of the same system reports the same
@@ -132,9 +133,64 @@ function gradeTheaterSensitivity(text) {
   return `${last("IMPEDANCE MATCH")}\nSENSITIVITY MATCH: ${grade}\n\n${at < 0 ? "" : text.slice(at).trimStart()}`;
 }
 
+/* ─── Speaker impedance grade, computed in code ─────────────────
+ * Read from the spec blocks, not asked of the model: it graded the same
+ * figures differently from run to run, and changing its impedance
+ * instructions also moved its sensitivity grades. The worst speaker sets
+ * the grade. Demanding = 4 Ω speaker, or dips to 3.2 Ω or lower (as low as
+ * a 4 Ω speaker may dip).
+ * Returns null with no speaker and amplifier; the model's grade then stands.
+ */
+function ampLoad(specs) {
+  let rated = !!(parseAmp(Object.fromEntries(specs)) || {}).power4, min = null;
+  for (const [k, v] of specs) {
+    const row = `${k} ${v}`;
+    if (/ihf|dynamic|\bpeak|short[- ]term|headphone/i.test(row)) continue;
+    if (/(?<![\d.])4\s*(?:Ω|ohms?)/i.test(row) && /\d\s*W/i.test(v)) rated = true;
+    if (/(?:load|speaker|terminating) impedance/i.test(k)) {
+      const ohms = (v.match(/\d+(?:\.\d+)?/g) || []).map(Number).filter(n => n >= 1 && n <= 16);
+      const low = ohms.length ? Math.min(...ohms) : null;
+      if (low != null && low <= 4) rated = true;
+      // "8 Ω" alone is the load it was measured at; only a stated minimum or a range is a limit.
+      if (low != null && (/\bmin/i.test(row) || /\d\s*(?:Ω|ohms?)?\s*(?:-|–|—|~|to)\s*\d|or (?:more|higher|above)/i.test(v))) min = min == null ? low : Math.min(min, low);
+    }
+  }
+  return { rated, min };
+}
+
+function gradeImpedance(specsText, connections) {
+  const blocks = parseSpecBlocks(specsText);
+  const speakers = blocks.filter(b => b.type === "speakers");
+  const amps = blocks.filter(b => ["integrated amplifier", "power amplifier", "av receiver"].includes(b.type));
+  if (!speakers.length || !amps.length) return null;
+  const same = (a, b) => String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
+  const wired = (amp, spk) => (connections || []).some(c => (same(c.fromName, amp.name) && same(c.toName, spk.name)) || (same(c.fromName, spk.name) && same(c.toName, amp.name)));
+  const rank = { Good: 0, Acceptable: 1, Poor: 2 };
+  const rows = [];
+  for (const spk of speakers) {
+    const { nominal, minimum: dip } = parseSpeaker(Object.fromEntries(spk.specs)) || {};
+    if (nominal == null && dip == null) continue;
+    const load = [nominal != null && `${nominal} Ω`, dip != null && `dips to ${dip} Ω`].filter(Boolean).join(", ");
+    const demanding = (nominal != null && nominal <= 4.5) || (dip != null && dip <= 3.2);
+    // Wired through a switcher or not wired at all: check it against every amplifier.
+    const own = amps.filter(a => wired(a, spk));
+    for (const amp of own.length ? own : amps) {
+      const { rated, min } = ampLoad(amp.specs);
+      const [grade, why] =
+        nominal != null && min != null && nominal < min ? ["Poor", `is below the ${min} Ω minimum for ${amp.name}`]
+        : dip != null && dip < 2.5 ? ["Acceptable", "is a very demanding load"]
+        : demanding && !rated ? ["Acceptable", `is demanding, and no 4 Ω rating was found for ${amp.name}`]
+        : demanding ? ["Good", `is demanding, but ${amp.name} is rated for 4 Ω`]
+        : ["Good", "is a normal load"];
+      rows.push({ grade, low: dip ?? nominal, line: `${grade} — ${spk.name} (${load}) ${why}` });
+    }
+  }
+  rows.sort((a, b) => rank[b.grade] - rank[a.grade] || a.low - b.low);
+  return rows.length ? rows[0].line : "N/A";
+}
+
 /* ─── Overall score, computed in code ───────────────────────────
- * Start at 10 and subtract for each grade: impedance and sensitivity
- * (the model's grades) Acceptable −2, Poor −4; phono resonance (computed
+ * Start at 10 and subtract for each grade: impedance and sensitivity Acceptable −2, Poor −4; phono resonance (computed
  * above) Borderline −1, Poor −3. N/A or missing grades cost nothing.
  * Floor 1. No score when nothing was graded.
  * Returns the score and one breakdown row per graded check, costliest
@@ -256,7 +312,9 @@ Keep each recommendation to 1–2 sentences with the exact setting and key figur
     const rawText = (parsed.content || []).filter(b => b.type === "text").map(b => b.text).join("");
     // truncated: thinking + text hit max_tokens, so the page can say the section was cut off
     const truncated = parsed.stop_reason === "max_tokens";
-    const graded = theater ? gradeTheaterSensitivity(rawText) : rawText;
+    let graded = theater ? gradeTheaterSensitivity(rawText) : rawText;
+    const impedance = gradeImpedance(specsText, connections);
+    if (impedance) graded = `IMPEDANCE MATCH: ${impedance}\n` + graded.replace(/^[^\w\n]*IMPEDANCE MATCH:.*\n?/gim, "").trimStart();
     const tagged = takeIssueTags(graded.replace(/^.*OVERALL SCORE:.*\n?/im, ""));
     const issues = tagged.issues;
     const { score, breakdown } = computeScore(tagged.text, resonance, issues);
@@ -275,3 +333,5 @@ exports.computeResonance = computeResonance; // exported for local testing
 exports.takeIssueTags = takeIssueTags;
 exports.readVerdicts = readVerdicts;
 exports.gradeTheaterSensitivity = gradeTheaterSensitivity;
+exports.gradeImpedance = gradeImpedance;
+exports.ampLoad = ampLoad;
