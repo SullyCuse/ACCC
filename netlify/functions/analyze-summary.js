@@ -1,6 +1,7 @@
 const https = require("https");
 const { logResult } = require("./_lib/log-event");
 const { modeLine } = require("./_lib/system-mode");
+const { parseAmp, parseSpeaker } = require("./_lib/parse-specs");
 
 /* ─── Tonearm/cartridge resonance, computed in code ─────────────
  * Deterministic so every analysis of the same system reports the same
@@ -109,53 +110,83 @@ function readVerdicts(text) {
   return { score: n != null && n >= 0 && n <= 10 ? n : null, impedance: grade("IMPEDANCE MATCH"), sensitivity: grade("SENSITIVITY MATCH") };
 }
 
-/* ─── Grades computed in code ───────────────────────────────────
- * The model only reports figures on these lines; the grade comes from here.
- * Left to grade them itself, it graded the same figures differently from run
- * to run, and sometimes against its own numbers.
+/* ─── Home Theater sensitivity grade, computed in code ──────────
+ * The model names the speaker that plays quietest at full power as
+ * "{name | sensitivity dB | watts}"; this turns it into the grade line.
+ * Left to grade it itself, the model contradicted its own figures in 2 of
+ * 12 runs. Peak at 1 m: 102 dB or more Good, 96-102 Acceptable, below 96 Poor.
  */
-
-// Home Theater: "{speaker | sensitivity dB | watts}" for the speaker that plays quietest at
-// full power. Peak at 1 m: 102 dB or more Good, 96-102 Acceptable, below 96 Poor.
-function gradeSensitivity(line) {
-  const m = line.match(/\{([^|{}]+)\|[^\d|]*(\d+(?:\.\d+)?)[^|]*\|[^\d|]*(\d+(?:\.\d+)?)[^|]*\}/);
-  const db = m && parseFloat(m[2]), watts = m && parseFloat(m[3]);
-  if (!m || db < 70 || db > 120 || watts < 1 || watts > 5000) return "N/A";
-  const peak = round1(db + 10 * Math.log10(watts));
-  return `${peak >= 102 ? "Good" : peak >= 96 ? "Acceptable" : "Poor"} — ${m[1].trim()} is lowest: ${db} dB on ${watts} W peaks at ${peak} dB`;
-}
-
-// Speakers on an amplifier: one "{speaker | nominal | minimum | amp | 4 Ω rating | amp minimum}"
-// per speaker, "?" for a figure not in the specs. The worst speaker sets the grade.
-// Demanding = 4 Ω speaker, or dips to 3.2 Ω or lower (as low as a 4 Ω speaker may dip).
-function gradeImpedance(line) {
-  const ohms = str => { const n = parseFloat((str.match(/\d+(?:\.\d+)?/) || [])[0]); return n >= 0.5 && n <= 32 ? n : null; };
-  const rank = { Good: 0, Acceptable: 1, Poor: 2 };
-  const rows = [...line.matchAll(/\{([^{}]+)\}/g)].map(b => b[1].split("|").map(f => f.trim())).filter(f => f.length === 6).map(f => {
-    const [name, , , amp, four] = f, nominal = ohms(f[1]), min = ohms(f[2]), ampMin = ohms(f[5]);
-    if (nominal == null && min == null) return null;
-    const load = nominal == null ? `dips to ${min} Ω` : `${nominal} Ω` + (min != null ? `, dips to ${min} Ω` : "");
-    const rated = /^yes|[1-9]/i.test(four) || (ampMin != null && ampMin <= 4);
-    const demanding = (nominal != null && nominal <= 4.5) || (min != null && min <= 3.2);
-    const [grade, why] =
-      nominal != null && ampMin != null && nominal < ampMin ? ["Poor", `is below the ${ampMin} Ω minimum for ${amp}`]
-      : min != null && min < 2.5 ? ["Acceptable", "is a very demanding load"]
-      : demanding && !rated ? ["Acceptable", `is demanding, and no 4 Ω rating was found for ${amp}`]
-      : demanding ? ["Good", `is demanding, but ${amp} is rated for 4 Ω`]
-      : ["Good", "is a normal load"];
-    return { grade, low: min ?? nominal, text: `${grade} — ${name} (${load}) ${why}` };
-  }).filter(Boolean).sort((a, b) => rank[b.grade] - rank[a.grade] || a.low - b.low);
-  return rows.length ? rows[0].text : "N/A";
-}
-
-function gradeInCode(text, { impedance, sensitivity }) {
+function gradeTheaterSensitivity(text) {
   // Now and then the model writes its working around the grade lines, or writes a line again to
   // correct it: keep only the last version of each, and nothing else above the summary.
   const at = text.search(/^\W*COMPATIBILITY SUMMARY/im);
   const head = at < 0 ? text : text.slice(0, at);
   const last = label => ((head.match(new RegExp(`^\\W*${label}:.*$`, "gim")) || []).pop() || "").trim();
-  const imp = last("IMPEDANCE MATCH"), sens = last("SENSITIVITY MATCH");
-  return `${impedance ? `IMPEDANCE MATCH: ${gradeImpedance(imp)}` : imp}\n${sensitivity ? `SENSITIVITY MATCH: ${gradeSensitivity(sens)}` : sens}\n\n${at < 0 ? "" : text.slice(at).trimStart()}`;
+  const line = last("SENSITIVITY MATCH");
+  const m = line.match(/\{([^|{}]+)\|[^\d|]*(\d+(?:\.\d+)?)[^|]*\|[^\d|]*(\d+(?:\.\d+)?)[^|]*\}/);
+  const db = m && parseFloat(m[2]), watts = m && parseFloat(m[3]);
+  let grade = "N/A";
+  if (m && db >= 70 && db <= 120 && watts >= 1 && watts <= 5000) {
+    const peak = round1(db + 10 * Math.log10(watts));
+    grade = `${peak >= 102 ? "Good" : peak >= 96 ? "Acceptable" : "Poor"} — ${m[1].trim()} is lowest: ${db} dB on ${watts} W peaks at ${peak} dB`;
+  }
+  return `${last("IMPEDANCE MATCH")}\nSENSITIVITY MATCH: ${grade}\n\n${at < 0 ? "" : text.slice(at).trimStart()}`;
+}
+
+/* ─── Speaker impedance grade, computed in code ─────────────────
+ * Read from the spec blocks, not asked of the model: it graded the same
+ * figures differently from run to run, and changing its impedance
+ * instructions also moved its sensitivity grades. The worst speaker sets
+ * the grade. Demanding = 4 Ω speaker, or dips to 3.2 Ω or lower (as low as
+ * a 4 Ω speaker may dip).
+ * Returns null with no speaker and amplifier; the model's grade then stands.
+ */
+function ampLoad(specs) {
+  let rated = !!(parseAmp(Object.fromEntries(specs)) || {}).power4, min = null;
+  for (const [k, v] of specs) {
+    const row = `${k} ${v}`;
+    if (/ihf|dynamic|\bpeak|short[- ]term|headphone/i.test(row)) continue;
+    if (/(?<![\d.])4\s*(?:Ω|ohms?)/i.test(row) && /\d\s*W/i.test(v)) rated = true;
+    if (/(?:load|speaker|terminating) impedance/i.test(k)) {
+      const ohms = (v.match(/\d+(?:\.\d+)?/g) || []).map(Number).filter(n => n >= 1 && n <= 16);
+      const low = ohms.length ? Math.min(...ohms) : null;
+      if (low != null && low <= 4) rated = true;
+      // "8 Ω" alone is the load it was measured at; only a stated minimum or a range is a limit.
+      if (low != null && (/\bmin/i.test(row) || /\d\s*(?:Ω|ohms?)?\s*(?:-|–|—|~|to)\s*\d|or (?:more|higher|above)/i.test(v))) min = min == null ? low : Math.min(min, low);
+    }
+  }
+  return { rated, min };
+}
+
+function gradeImpedance(specsText, connections) {
+  const blocks = parseSpecBlocks(specsText);
+  const speakers = blocks.filter(b => b.type === "speakers");
+  const amps = blocks.filter(b => ["integrated amplifier", "power amplifier", "av receiver"].includes(b.type));
+  if (!speakers.length || !amps.length) return null;
+  const same = (a, b) => String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
+  const wired = (amp, spk) => (connections || []).some(c => (same(c.fromName, amp.name) && same(c.toName, spk.name)) || (same(c.fromName, spk.name) && same(c.toName, amp.name)));
+  const rank = { Good: 0, Acceptable: 1, Poor: 2 };
+  const rows = [];
+  for (const spk of speakers) {
+    const { nominal, minimum: dip } = parseSpeaker(Object.fromEntries(spk.specs)) || {};
+    if (nominal == null && dip == null) continue;
+    const load = [nominal != null && `${nominal} Ω`, dip != null && `dips to ${dip} Ω`].filter(Boolean).join(", ");
+    const demanding = (nominal != null && nominal <= 4.5) || (dip != null && dip <= 3.2);
+    // Wired through a switcher or not wired at all: check it against every amplifier.
+    const own = amps.filter(a => wired(a, spk));
+    for (const amp of own.length ? own : amps) {
+      const { rated, min } = ampLoad(amp.specs);
+      const [grade, why] =
+        nominal != null && min != null && nominal < min ? ["Poor", `is below the ${min} Ω minimum for ${amp.name}`]
+        : dip != null && dip < 2.5 ? ["Acceptable", "is a very demanding load"]
+        : demanding && !rated ? ["Acceptable", `is demanding, and no 4 Ω rating was found for ${amp.name}`]
+        : demanding ? ["Good", `is demanding, but ${amp.name} is rated for 4 Ω`]
+        : ["Good", "is a normal load"];
+      rows.push({ grade, low: dip ?? nominal, line: `${grade} — ${spk.name} (${load}) ${why}` });
+    }
+  }
+  rows.sort((a, b) => rank[b.grade] - rank[a.grade] || a.low - b.low);
+  return rows.length ? rows[0].line : "N/A";
 }
 
 /* ─── Overall score, computed in code ───────────────────────────
@@ -219,9 +250,6 @@ exports.handler = async (event) => {
 
     const theater = mode === "theater";
     const theaterRule = theater ? ` For SENSITIVITY MATCH do not grade; it is calculated from your figures. For every speaker (not subwoofers), peak level = sensitivity in dB + 10 × log10(watts per channel of the amplifier driving it, 8 Ω, 2 channels driven). Report the speaker with the lowest peak level. Differences in sensitivity between speakers are not an issue; the receiver's level setup corrects them.` : "";
-    // With no speaker on an amplifier (headphones, line-level gear) the model still grades impedance.
-    const speakerLoad = components.some(c => c.type === "speakers") && components.some(c => ["amp", "poweramp", "avr"].includes(c.type));
-    const impedanceRule = speakerLoad ? ` For IMPEDANCE MATCH do not grade; it is calculated from the figures you report for every speaker driven by an amplifier (not subwoofers or powered speakers). Copy figures from the specs and write ? for any that is not there. Dynamic, IHF, peak and short-term power never count as a 4 Ω rating. A speaker is demanding only if it is 4 Ω nominal or dips to 3.2 Ω or lower: if one is, and its amplifier has no 4 Ω rating, cover that in a recommendation tagged {impedance}; otherwise do not raise speaker impedance as a problem.` : "";
     const prompt = `Hi-fi compatibility expert. Use ONLY the exact specs below — never substitute values.
 
 SPECS:
@@ -229,11 +257,11 @@ ${specsText || componentList}
 
 Connections: ${connectionList}${modeLine(mode, components)}
 
-Work out every number before writing; the summary must use exactly the same values as the sections below it. When comparing figures, lower THD, IMD and noise are better and higher SNR is better. Check which way each figure points before calling a setting better, and if a setting you recommend is worse on a figure, say so as a trade-off.${hasPhono ? ` The phono resonance has already been calculated: copy the Resonance line below exactly and use only that figure and grade wherever resonance is mentioned.` : ""}${hasPowerAmp ? ` A Power Amplifier has no volume control. Follow the connections into it: if nothing before it sets the level (a preamplifier, an integrated amp or AV receiver pre-out, or a DAC or streamer with a variable output), say so as an issue with the {gain} tag.` : ""}${impedanceRule}${theaterRule}${/current[^\n:]*setting\s*:/i.test(specsText || "") ? ` Lines starting "Current … setting" are what the user has set now: for each, say in Issues & recommendations whether it matches your recommendation and, if not, what to change it to.` : ""}
+Work out every number before writing; the summary must use exactly the same values as the sections below it. When comparing figures, lower THD, IMD and noise are better and higher SNR is better. Check which way each figure points before calling a setting better, and if a setting you recommend is worse on a figure, say so as a trade-off.${hasPhono ? ` The phono resonance has already been calculated: copy the Resonance line below exactly and use only that figure and grade wherever resonance is mentioned.` : ""}${hasPowerAmp ? ` A Power Amplifier has no volume control. Follow the connections into it: if nothing before it sets the level (a preamplifier, an integrated amp or AV receiver pre-out, or a DAC or streamer with a variable output), say so as an issue with the {gain} tag.` : ""}${theaterRule}${/current[^\n:]*setting\s*:/i.test(specsText || "") ? ` Lines starting "Current … setting" are what the user has set now: for each, say in Issues & recommendations whether it matches your recommendation and, if not, what to change it to.` : ""}
 
 Output EXACTLY (do not give an overall score; it is calculated separately):
 
-IMPEDANCE MATCH: ${speakerLoad ? "{[speaker name] | [nominal Ω] | [minimum Ω] | [amplifier driving it] | [its continuous watts into 4 Ω, or yes if the specs only say 4 Ω speakers are supported] | [lowest speaker Ω its maker allows]}, one per speaker on this same line, or N/A if no amplifier drives a speaker" : "[Good/Acceptable/Poor or N/A] — [reason in under 12 words, with the key figures]"}
+IMPEDANCE MATCH: [Good/Acceptable/Poor or N/A] — [reason in under 12 words, with the key figures]
 SENSITIVITY MATCH: ${theater ? "{[speaker name] | [its sensitivity, number only] | [watts per channel, number only]}, or N/A if there are no speakers" : "[Good/Acceptable/Poor or N/A] — [reason in under 12 words, with the key figures]"}
 
 COMPATIBILITY SUMMARY
@@ -284,7 +312,9 @@ Keep each recommendation to 1–2 sentences with the exact setting and key figur
     const rawText = (parsed.content || []).filter(b => b.type === "text").map(b => b.text).join("");
     // truncated: thinking + text hit max_tokens, so the page can say the section was cut off
     const truncated = parsed.stop_reason === "max_tokens";
-    const graded = theater || speakerLoad ? gradeInCode(rawText, { impedance: speakerLoad, sensitivity: theater }) : rawText;
+    let graded = theater ? gradeTheaterSensitivity(rawText) : rawText;
+    const impedance = gradeImpedance(specsText, connections);
+    if (impedance) graded = `IMPEDANCE MATCH: ${impedance}\n` + graded.replace(/^[^\w\n]*IMPEDANCE MATCH:.*\n?/gim, "").trimStart();
     const tagged = takeIssueTags(graded.replace(/^.*OVERALL SCORE:.*\n?/im, ""));
     const issues = tagged.issues;
     const { score, breakdown } = computeScore(tagged.text, resonance, issues);
@@ -302,4 +332,6 @@ Keep each recommendation to 1–2 sentences with the exact setting and key figur
 exports.computeResonance = computeResonance; // exported for local testing
 exports.takeIssueTags = takeIssueTags;
 exports.readVerdicts = readVerdicts;
-exports.gradeInCode = gradeInCode;
+exports.gradeTheaterSensitivity = gradeTheaterSensitivity;
+exports.gradeImpedance = gradeImpedance;
+exports.ampLoad = ampLoad;
