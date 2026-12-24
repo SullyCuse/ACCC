@@ -970,7 +970,7 @@ select {
     <!-- Diagram full width below steps -->
     <div class="tool-steps-row" style="margin-top:16px;">
       <div class="card" id="diagram-panel" style="display:none;grid-column:1/-1;">
-        <div class="card-head" style="flex-wrap:wrap;"><span class="card-title" style="margin-left:0;">Signal Chain Diagram</span>
+        <div class="card-head" style="flex-wrap:wrap;"><span class="card-title" id="diagram-title" style="margin-left:0;">2-Channel Signal Chain Diagram</span>
           <span style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;">
             <button class="btn btn-outline-blue btn-sm" type="button" onclick="printDiagram()">🖨️ Print / Save PDF</button>
             <button class="btn btn-outline-blue btn-sm" type="button" onclick="downloadDiagramPNG()">⬇ Download PNG</button>
@@ -1585,7 +1585,10 @@ function setTheater(on){
   if(document.getElementById('diagram-panel').style.display==='block')updateDiagram();
   autoSave();
 }
+// Names the setup showing now, on the page, in the drawing and in print
+function diagramTitle(){return `${_theater?'Home Theater':'2-Channel'} Signal Chain Diagram`;}
 function renderMode(){
+  document.getElementById('diagram-title').textContent=diagramTitle();
   document.getElementById('mode-stereo').setAttribute('aria-pressed',String(!_theater));
   document.getElementById('mode-theater').setAttribute('aria-pressed',String(_theater));
   const n=components.length,name=_theater?'Home Theater':'2-Channel';
@@ -2139,7 +2142,7 @@ function printDiagram(){
   const compList=components.map(c=>`<li><strong>${esc(typeLabels[c.type])}${posNote(c)}:<\/strong> ${esc(c.name)}${c.off?' (left out of the analysis)':''}<\/li>`).join('');
   const win=window.open('','_blank');
   if(!win){alert('Please allow pop-ups to print the diagram.');return;}
-  win.document.write(`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>AudioChainHiFi.com — Signal Chain Diagram<\/title>
+  win.document.write(`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>AudioChainHiFi.com — ${diagramTitle()}<\/title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,Helvetica,sans-serif;color:#1e293b;padding:32px;max-width:820px;margin:0 auto}
@@ -2158,7 +2161,7 @@ li strong{color:#1e293b;font-size:11px;text-transform:uppercase;letter-spacing:.
 <\/style><\/head><body>
 <div class="toolbar"><button class="btn-p" onclick="window.print()">🖨️ Print / Save as PDF<\/button><button class="btn-c" onclick="window.close()">✕ Close<\/button><\/div>
 <div class="hdr"><div class="logo">AudioChain<span>HiFi<\/span>.com<\/div><div class="date">Generated<br>${date}<\/div><\/div>
-<h1>${systemName()?esc(systemName())+' — ':''}Signal Chain Diagram<\/h1>
+<h1>${systemName()?esc(systemName())+' — ':''}${diagramTitle()}<\/h1>
 <div class="diagram">${f.markup}<\/div>
 <ul>${compList}<\/ul>
 <div class="foot">AudioChainHiFi.com · Signal chain compatibility analysis<\/div>
@@ -2548,7 +2551,7 @@ function drawWide({nodes,rows,nL,V,edges,back,loose,pairs,net,ttSubs,spares,art,
   key+=`<text x="${VW-22}" y="${H-22}" text-anchor="end" dominant-baseline="central" style="font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:12px;fill:#b9d6e3">${CREDIT}<\/text>`;
   const markers=used.map(t=>`<marker id="${mk(t)}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${colOf(t)}"/><\/marker>`).join('');
   const trace=`<g fill="none" stroke="#2f6f8f" opacity=".35"><path d="M${VW-190} 22h60l18 18h70M${VW-150} 36h30l16 16h84M16 ${H-60}h40l16 16v28M16 ${H-40}h24l14 14"/><circle cx="${VW-193}" cy="22" r="3"/><circle cx="${VW-153}" cy="36" r="3"/><\/g>`;
-  return `<svg class="dv-dark" width="100%" viewBox="0 0 ${Math.round(VW)} ${Math.round(H)}" xmlns="http://www.w3.org/2000/svg">${defs}<defs>${markers}<\/defs><rect width="${VW}" height="${H}" rx="12" fill="url(#dgBg)"/><rect x="8" y="8" width="${VW-16}" height="${H-16}" rx="9" fill="none" stroke="#3c7a96" stroke-width="1.2" opacity=".8"/>${trace}${txt(VW/2,34,esc(systemName()||'Hi-Fi System'),23,'#fff',800)}${txt(VW/2,59,'Signal chain diagram',13,'#9fb9c8')}<g transform="translate(${(VW-chainW)/2},0)">${head}${w}${b}${tags}<\/g>${extra}${key}<\/svg>`;
+  return `<svg class="dv-dark" width="100%" viewBox="0 0 ${Math.round(VW)} ${Math.round(H)}" xmlns="http://www.w3.org/2000/svg">${defs}<defs>${markers}<\/defs><rect width="${VW}" height="${H}" rx="12" fill="url(#dgBg)"/><rect x="8" y="8" width="${VW-16}" height="${H-16}" rx="9" fill="none" stroke="#3c7a96" stroke-width="1.2" opacity=".8"/>${trace}${txt(VW/2,34,esc(systemName()||'Hi-Fi System'),23,'#fff',800)}${txt(VW/2,59,diagramTitle(),13,'#9fb9c8')}<g transform="translate(${(VW-chainW)/2},0)">${head}${w}${b}${tags}<\/g>${extra}${key}<\/svg>`;
 }
 // mode: 'light' (print), 'dark' (top down on screen) or 'wide' (left to right on screen)
 function buildDiagram(mode){
@@ -2877,7 +2880,9 @@ function buildDiagram(mode){
   list(`Spare ${spares.some(c=>c.type==='tonearm')?'tonearms and cartridges':'cartridges'} (not in this analysis)`,spares.map(c=>(c.type==='tonearm'?'⟳ ':'◆ ')+c.name));
   if(nodes.some(c=>c.off)||[...edges,...back].some(e=>e.off)){key+=`<text class="dv-label" x="${VW/2}" y="${H-6}" text-anchor="middle" dominant-baseline="central">Faded items are left out of the analysis</text>`;H+=16;}
   key+=`<text class="dv-label" x="${VW-12}" y="${H+4}" text-anchor="end" dominant-baseline="central">${CREDIT}<\/text>`;H+=18;
-  return `<svg${dark?' class="dv-dark"':''} width="100%" viewBox="0 0 ${Math.round(VW)} ${H}" xmlns="http://www.w3.org/2000/svg">${dark?`${defs}<rect width="${Math.round(VW)}" height="${H}" rx="12" fill="url(#dgBg)"/>`:''}${ARR}<g transform="translate(${Math.round(tx)},0)">${p}${b}${pills}</g>${key}</svg>`;
+  // On screen the title sits in a band above the drawing; print has it as a heading
+  const top=dark?36:0;
+  return `<svg${dark?' class="dv-dark"':''} width="100%" viewBox="0 ${-top} ${Math.round(VW)} ${H+top}" xmlns="http://www.w3.org/2000/svg">${dark?`${defs}<rect y="${-top}" width="${Math.round(VW)}" height="${H+top}" rx="12" fill="url(#dgBg)"/><text class="dv-title" x="${VW/2}" y="${-top/2+4}" text-anchor="middle" dominant-baseline="central" style="font-size:17px">${diagramTitle()}</text>`:''}${ARR}<g transform="translate(${Math.round(tx)},0)">${p}${b}${pills}</g>${key}</svg>`;
 }
 document.getElementById('comp-pos').innerHTML=posOptions();
 renderAll();
@@ -3336,7 +3341,7 @@ h2{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;c
 <h2>System Components</h2>
 <ul class="comp-list">${compList}</ul>
 ${scoreEl&&scoreEl.querySelector('.score-row')?'<h2>Compatibility Scores</h2>'+scoreEl.querySelector('.score-row').outerHTML+(scoreEl.querySelector('.score-bd')?scoreEl.querySelector('.score-bd').outerHTML:''):''}
-<h2>Signal Chain Diagram</h2>
+<h2>${diagramTitle()}</h2>
 <div class="diagram-wrap">${diagramEl&&diagramEl.innerHTML?buildDiagram('light'):'<p style="color:#94a3b8;font-size:13px;font-style:italic;">Diagram not generated. Click Generate Signal Chain Diagram before printing.</p>'}</div>
 <div class="page-break"></div>
 <h2>Component Specifications</h2>
