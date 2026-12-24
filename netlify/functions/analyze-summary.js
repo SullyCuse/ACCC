@@ -116,7 +116,9 @@ function readVerdicts(text) {
  * 12 runs. Peak at 1 m: 102 dB or more Good, 96-102 Acceptable, below 96 Poor.
  */
 function gradeTheaterSensitivity(text) {
-  return text.replace(/^(\W*SENSITIVITY MATCH:).*$/im, (line, label) => {
+  // Now and then the model writes its working above the grades; drop it.
+  const start = text.search(/^\W*IMPEDANCE MATCH:/im);
+  return text.slice(Math.max(start, 0)).replace(/^(\W*SENSITIVITY MATCH:).*$/im, (line, label) => {
     const m = line.match(/\{([^|{}]+)\|[^\d|]*(\d+(?:\.\d+)?)[^|]*\|[^\d|]*(\d+(?:\.\d+)?)[^|]*\}/);
     const db = m && parseFloat(m[2]), watts = m && parseFloat(m[3]);
     if (!m || db < 70 || db > 120 || watts < 1 || watts > 5000) return `${label} N/A`;
