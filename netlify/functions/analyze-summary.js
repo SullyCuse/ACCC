@@ -116,16 +116,20 @@ function readVerdicts(text) {
  * 12 runs. Peak at 1 m: 102 dB or more Good, 96-102 Acceptable, below 96 Poor.
  */
 function gradeTheaterSensitivity(text) {
-  // Now and then the model writes its working above the grades; drop it.
-  const start = text.search(/^\W*IMPEDANCE MATCH:/im);
-  return text.slice(Math.max(start, 0)).replace(/^(\W*SENSITIVITY MATCH:).*$/im, (line, label) => {
-    const m = line.match(/\{([^|{}]+)\|[^\d|]*(\d+(?:\.\d+)?)[^|]*\|[^\d|]*(\d+(?:\.\d+)?)[^|]*\}/);
-    const db = m && parseFloat(m[2]), watts = m && parseFloat(m[3]);
-    if (!m || db < 70 || db > 120 || watts < 1 || watts > 5000) return `${label} N/A`;
+  // Now and then the model writes its working around the grade lines, or writes a line again to
+  // correct it: keep only the last version of each, and nothing else above the summary.
+  const at = text.search(/^\W*COMPATIBILITY SUMMARY/im);
+  const head = at < 0 ? text : text.slice(0, at);
+  const last = label => ((head.match(new RegExp(`^\\W*${label}:.*$`, "gim")) || []).pop() || "").trim();
+  const line = last("SENSITIVITY MATCH");
+  const m = line.match(/\{([^|{}]+)\|[^\d|]*(\d+(?:\.\d+)?)[^|]*\|[^\d|]*(\d+(?:\.\d+)?)[^|]*\}/);
+  const db = m && parseFloat(m[2]), watts = m && parseFloat(m[3]);
+  let grade = "N/A";
+  if (m && db >= 70 && db <= 120 && watts >= 1 && watts <= 5000) {
     const peak = round1(db + 10 * Math.log10(watts));
-    const grade = peak >= 102 ? "Good" : peak >= 96 ? "Acceptable" : "Poor";
-    return `${label} ${grade} — ${m[1].trim()} is lowest: ${db} dB on ${watts} W peaks at ${peak} dB`;
-  });
+    grade = `${peak >= 102 ? "Good" : peak >= 96 ? "Acceptable" : "Poor"} — ${m[1].trim()} is lowest: ${db} dB on ${watts} W peaks at ${peak} dB`;
+  }
+  return `${last("IMPEDANCE MATCH")}\nSENSITIVITY MATCH: ${grade}\n\n${at < 0 ? "" : text.slice(at).trimStart()}`;
 }
 
 /* ─── Overall score, computed in code ───────────────────────────
