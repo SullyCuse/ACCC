@@ -317,9 +317,9 @@ PHONO CHAIN
 
 ISSUES & RECOMMENDATIONS
 1. {tag} [recommendation with exact setting]
-[a 2nd and 3rd only if each one passes the test below]
+[up to two more, only if needed]
 
-Test for each recommendation: it fixes a problem in this system or names a setting or connection to change. Leave out anything that only confirms what already works, repeats a spec, or describes amplifier headroom. An impedance or sensitivity match below Good always gets a recommendation, listed first. If nothing passes, write one item saying no changes are needed. Keep each recommendation to 1–2 sentences with the exact setting and key figure. Start each one with exactly one tag in braces naming its main topic, chosen from: ${ISSUE_TAGS.map(t => "{" + t + "}").join(" ")}.`;
+Write one to three recommendations. Each one fixes a problem in this system or names a setting or connection to change; start with any impedance or power shortfall. Do not add items that confirm what already works, repeat a spec, or describe amplifier headroom, and do not comment on what you left out. If nothing needs changing, write one item saying so. Keep each recommendation to 1–2 sentences with the exact setting and key figure. Start each one with exactly one tag in braces naming its main topic, chosen from: ${ISSUE_TAGS.map(t => "{" + t + "}").join(" ")}.`;
 
     const body = JSON.stringify({
       model: "claude-sonnet-5-5",
