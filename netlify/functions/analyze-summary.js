@@ -266,7 +266,7 @@ function compareGain(specsText) {
       if (SNRlow && SNRhigh) add(SNRlow, SNRhigh, SNRlow.n > SNRhigh.n, "is quieter");
       if (THDlow && THDhigh && THDlow.load === THDhigh.load) add(THDlow, THDhigh, THDlow.n < THDhigh.n, "has lower distortion");
       const parts = ["Low", "High"].filter(g => wins[g].length).map(g => `${g} Gain ${wins[g].join(" and ")}`);
-      if (parts.length) lines.push(`- ${b.name}: "${!mode ? "" : /^\d+ ?Ω$/.test(mode) ? `Into ${mode}, ` : `In ${mode} mode, `}${parts.join(", while ")}."`);
+      if (parts.length) lines.push(`- ${b.name}: ${!mode ? "" : /^\d+ ?Ω$/.test(mode) ? `Into ${mode}, ` : `In ${mode} mode, `}${parts.join(", while ")}.`);
     }
   }
   return lines;
@@ -334,7 +334,7 @@ exports.handler = async (event) => {
     const gainLines = compareGain(specsText);
     const gainRule = gainLines.length ? ` The noise and distortion figures of the gain settings have already been compared:
 ${gainLines.join("\n")}
-When you recommend one of these gain settings, copy the quoted sentence for one mode exactly, and write nothing else about how the settings compare on noise, SNR, THD or IMD.` : "";
+When you recommend one of these gain settings, copy its sentence for one mode exactly, without quotation marks, and write nothing else about how the settings compare on noise, SNR, THD or IMD.` : "";
 
     const theater = mode === "theater";
     const theaterRule = theater ? ` For SENSITIVITY MATCH do not grade; it is calculated from your figures. For every speaker (not subwoofers), peak level = sensitivity in dB + 10 × log10(watts per channel of the amplifier driving it, 8 Ω, 2 channels driven). Report the speaker with the lowest peak level. Differences in sensitivity between speakers are not an issue; the receiver's level setup corrects them.` : "";
