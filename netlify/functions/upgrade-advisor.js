@@ -2,7 +2,7 @@ const https = require("https");
 const { loadRows } = require("./_lib/spec-db");
 const { brandOf } = require("./_lib/brands");
 const { logEvent } = require("./_lib/log-event");
-const { readSystem, weakLink, shortlist, check, firstChoice } = require("./_lib/upgrade-rules");
+const { readSystem, weakLink, shortlist, check, firstChoice, ampOf } = require("./_lib/upgrade-rules");
 
 // "What should I upgrade?" on the analyzer, run only when the visitor asks. Code finds
 // the weak link and the database models that fix it (_lib/upgrade-rules.js); the AI
@@ -43,17 +43,17 @@ BEING REPLACED: ${now.name}. ${facts(kind, now.specs, 500)}
 STAYING: ${kept.name}. ${facts(kind === "amp" ? "speakers" : "amp", kept.specs, 500)}
 THE PROBLEM: ${link === "sensitivity" ? `not enough clean volume (peaks at ${sys.now.peak} dB at 1 m)` : sys.now.impedanceLine}
 
-Every model below has been checked and fixes that problem:
-${options.map((o, i) => `${i + 1}. ${o.name} | ${o.peak} dB peak | ${o.status === "current" ? "still sold" : o.status === "old" ? "discontinued or vintage" : "availability unknown"} | ${facts(kind, o.specs, 230)}`).join("\n")}
+Every model below has been checked and fixes that problem. Power, sensitivity and impedance already match, so never question them. The details are extracts and may be cut short:
+${options.map((o, i) => `${i + 1}. ${o.name} | ${o.peak} dB peak | ${o.status === "current" ? "still sold" : o.status === "old" ? "discontinued or vintage" : "availability unknown"} | ${kind === "amp" ? `${Math.round(ampOf(o))} W into 8 Ω | ` : ""}${facts(kind, o.specs, 260)}`).join("\n")}
 
 Choose the best 3, best first, from different brands where you can. Return fewer if fewer suit.
 - Each must be a like-for-like swap: ${kind === "amp" ? "a stereo integrated amplifier with its own volume control. Skip power amplifiers, preamplifiers, AV receivers and headphone amplifiers." : "a passive pair of main left and right speakers. Skip center, surround, on-wall, in-wall and powered speakers."}
-- ${budget ? `Their budget is ${budget}. Skip models you know usually sell well outside it.` : "They gave no budget, so stay near the price level of the gear they own."}
+- ${budget ? `Their budget is ${budget} for the ${kind === "amp" ? "amplifier" : "pair"}. This is a firm limit: recall each model's usual US price and skip any that sells above it${budget.startsWith("under") ? "" : " or far below it"}. Return fewer than 3 rather than go over.` : "They gave no budget, so stay near the price level of the gear they own."}
 - ${includeOld ? "Discontinued and vintage models are fine." : "Skip models you know are discontinued."}
 - Prefer models at least as good overall as the one being replaced${kind === "amp" ? ", with the inputs this system's sources need" : ", and of a similar size and style unless a different one clearly suits better"}.
 - why: one sentence, under 25 words, saying why it suits this system.
-- tradeoff: one sentence, under 20 words, giving an honest downside for this system.
-Use only facts listed above. If a feature isn't listed, say it isn't listed, not that it's missing. Do not mention prices, how it sounds, peak levels or scores. Write plainly to "you".`;
+- tradeoff: one sentence, under 20 words, giving a real downside for this system, such as size, weight, fewer inputs or less deep bass.
+Use only facts listed above. Don't comment on details that aren't listed, with one exception: if their system has a turntable and no phono input is listed, say to check for one. Never mention price, cost, budget, availability, how it sounds, peak levels or scores. Write plainly to "you".`;
 }
 
 function callClaude(text) {
