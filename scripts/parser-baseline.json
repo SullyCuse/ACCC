@@ -914,6 +914,14 @@
    "power8": 100,
    "power4": 140
   },
+  "Cinepro 600x": {
+   "power8": 200,
+   "power4": 300
+  },
+  "Cinepro Six Hundred": {
+   "power8": 200,
+   "power4": 300
+  },
   "Cyrus 1": {
    "power8": 30,
    "power4": 40
@@ -30702,6 +30710,14 @@
   "Carver M-200t": null,
   "Carver M-4.0t": null,
   "Carver TFM-15": null,
+  "Cinepro 600x": {
+   "rca": 1.45,
+   "xlr": null
+  },
+  "Cinepro Six Hundred": {
+   "rca": 1.45,
+   "xlr": null
+  },
   "Cyrus 1": null,
   "Cyrus 2": null,
   "Cyrus III": {
