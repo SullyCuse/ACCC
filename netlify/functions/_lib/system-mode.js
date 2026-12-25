@@ -11,4 +11,8 @@ function modeLine(mode, components) {
   return "\n\nThis is being analyzed as a home theater system." + (placed.length ? ` Speaker positions (one entry can be a left and right pair): ${placed.join("; ")}.` : "");
 }
 
-module.exports = { POSITIONS, modeLine };
+// Shared by analyze-chain and analyze-summary. Without it the model called every
+// amplifier above the speakers' recommended power a mismatch that could damage them.
+const HEADROOM_RULE = ` An amplifier rated above the speakers' recommended or continuous power is clean headroom, which is a benefit: call it headroom, never a mismatch, concern or risk, and do not tell the user to limit the volume. If its 8 Ω power is more than twice the speakers' highest rated figure, you may add one short clause: turn it down if the speakers sound strained. An amplifier with too little power is still an issue.`;
+
+module.exports = { HEADROOM_RULE, POSITIONS, modeLine };
