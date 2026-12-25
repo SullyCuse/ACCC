@@ -231,6 +231,47 @@ function gradeStereoSensitivity(specsText, connections) {
   return rows.length ? rows[0].line : "N/A";
 }
 
+/* ─── Low vs High Gain, compared in code ────────────────────────
+ * Some preamps and headphone amps (mostly Schiit) list SNR and THD for each
+ * gain setting, and often one is quieter while the other has less distortion.
+ * The model kept calling Low Gain "better on every figure" while quoting one
+ * where it is worse, so it copies these sentences instead. One per component
+ * and mode ("All Tube", "Solid State"). THD is skipped when the two figures
+ * were measured into different loads.
+ */
+function compareGain(specsText) {
+  const lines = [];
+  for (const b of parseSpecBlocks(specsText)) {
+    const modes = new Map();
+    for (const [k, v] of b.specs) {
+      const gain = k.match(/\b(low|high) gain\b/i), fig = k.match(/\b(SNR|THD)(\+N)?/);
+      const num = v.match(/(\d+(?:\.\d+)?)\s*(dB|%)/i);
+      if (!gain || !fig || !num) continue;
+      const mode = k.replace(/\b(low|high) gain\b(\s*\([^)]*\))?/i, "").replace(fig[0], "").replace(/[—,()]/g, " ").replace(/\s+/g, " ").trim();
+      if (!modes.has(mode)) modes.set(mode, {});
+      const sign = /^\s*(>|greater)/i.test(v) ? ">" : /^\s*(<|less)/i.test(v) ? "<" : "";
+      const unit = num[2] === "%" ? "%" : " dB";
+      modes.get(mode)[fig[1] + gain[1].toLowerCase()] = {
+        n: parseFloat(num[1]), label: fig[0], text: sign + num[1] + unit, load: (v.match(/(\d+)\s*(?:ohms?|Ω)/i) || [])[1]
+      };
+    }
+    for (const [mode, m] of modes) {
+      const wins = { Low: [], High: [] };
+      const add = (lo, hi, lowWins, what) => {
+        if (!lo || !hi || lo.n === hi.n) return;
+        const [a, z] = lowWins ? [lo, hi] : [hi, lo];
+        wins[lowWins ? "Low" : "High"].push(`${what} (${a.label} ${a.text} vs ${z.text})`);
+      };
+      const { SNRlow, SNRhigh, THDlow, THDhigh } = m;
+      if (SNRlow && SNRhigh) add(SNRlow, SNRhigh, SNRlow.n > SNRhigh.n, "is quieter");
+      if (THDlow && THDhigh && THDlow.load === THDhigh.load) add(THDlow, THDhigh, THDlow.n < THDhigh.n, "has lower distortion");
+      const parts = ["Low", "High"].filter(g => wins[g].length).map(g => `${g} Gain ${wins[g].join(" and ")}`);
+      if (parts.length) lines.push(`- ${b.name}: "${!mode ? "" : /^\d+ ?Ω$/.test(mode) ? `Into ${mode}, ` : `In ${mode} mode, `}${parts.join(", while ")}."`);
+    }
+  }
+  return lines;
+}
+
 /* ─── Overall score, computed in code ───────────────────────────
  * Start at 10 and subtract for each grade: impedance and sensitivity Acceptable −2, Poor −4; phono resonance (computed
  * above) Borderline −1, Poor −3. N/A or missing grades cost nothing.
@@ -290,6 +331,11 @@ exports.handler = async (event) => {
     const hasPowerAmp = components.some(c=>c.type==="poweramp");
     const resonance = hasPhono ? computeResonance(specsText) : null;
 
+    const gainLines = compareGain(specsText);
+    const gainRule = gainLines.length ? ` The noise and distortion figures of the gain settings have already been compared:
+${gainLines.join("\n")}
+When you recommend one of these gain settings, copy the quoted sentence for one mode exactly, and write nothing else about how the settings compare on noise, SNR, THD or IMD.` : "";
+
     const theater = mode === "theater";
     const theaterRule = theater ? ` For SENSITIVITY MATCH do not grade; it is calculated from your figures. For every speaker (not subwoofers), peak level = sensitivity in dB + 10 × log10(watts per channel of the amplifier driving it, 8 Ω, 2 channels driven). Report the speaker with the lowest peak level. Differences in sensitivity between speakers are not an issue; the receiver's level setup corrects them.` : "";
     const prompt = `Hi-fi compatibility expert. Use ONLY the exact specs below — never substitute values.
@@ -299,7 +345,7 @@ ${specsText || componentList}
 
 Connections: ${connectionList}${modeLine(mode, components)}
 
-Work out every number before writing; the summary must use exactly the same values as the sections below it. When comparing figures, lower THD, IMD and noise are better and higher SNR is better. Check which way each figure points before calling a setting better. When you recommend one setting over another and each is better on a different figure, compare them once, for one operating mode, in a sentence of this form: "[Setting A] is quieter (SNR [A's figure] vs [B's figure]), while [Setting B] has lower distortion (THD [B's figure] vs [A's figure])." If the recommended setting is better on every figure, give only its best one.${HEADROOM_RULE}${hasPhono ? ` The phono resonance has already been calculated: copy the Resonance line below exactly and use only that figure and grade wherever resonance is mentioned.` : ""}${hasPowerAmp ? ` A Power Amplifier has no volume control. Follow the connections into it: if nothing before it sets the level (a preamplifier, an integrated amp or AV receiver pre-out, or a DAC or streamer with a variable output), say so as an issue with the {gain} tag.` : ""}${theaterRule}${/current[^\n:]*setting\s*:/i.test(specsText || "") ? ` Lines starting "Current … setting" are what the user has set now: for each, say in Issues & recommendations whether it matches your recommendation and, if not, what to change it to; do this even when no change is needed.` : ""}
+Work out every number before writing; the summary must use exactly the same values as the sections below it. When comparing figures, lower THD, IMD and noise are better and higher SNR is better. Check which way each figure points before calling a setting better, and if a setting you recommend is worse on a figure, say so as a trade-off.${HEADROOM_RULE}${gainRule}${hasPhono ? ` The phono resonance has already been calculated: copy the Resonance line below exactly and use only that figure and grade wherever resonance is mentioned.` : ""}${hasPowerAmp ? ` A Power Amplifier has no volume control. Follow the connections into it: if nothing before it sets the level (a preamplifier, an integrated amp or AV receiver pre-out, or a DAC or streamer with a variable output), say so as an issue with the {gain} tag.` : ""}${theaterRule}${/current[^\n:]*setting\s*:/i.test(specsText || "") ? ` Lines starting "Current … setting" are what the user has set now: for each, say in Issues & recommendations whether it matches your recommendation and, if not, what to change it to; do this even when no change is needed.` : ""}
 
 Output EXACTLY (do not give an overall score; it is calculated separately):
 
@@ -373,6 +419,7 @@ Write one to three recommendations. Each one fixes a problem in this system or n
 };
 
 exports.computeResonance = computeResonance; // exported for local testing
+exports.compareGain = compareGain;
 exports.takeIssueTags = takeIssueTags;
 exports.readVerdicts = readVerdicts;
 exports.gradeTheaterSensitivity = gradeTheaterSensitivity;
