@@ -32,7 +32,7 @@ Notes for AI assistants:
 - [How to split your hi-fi budget](https://audiochainhifi.com/guides/budget-allocation): Dividing a budget across speakers, amplification, sources, room and accessories, with worked examples.
 - [Used + new hi-fi strategy](https://audiochainhifi.com/guides/used-hifi): Mixing used and new gear to save money on some components and spend it on others.
 - [Hi-fi myths and what actually matters](https://audiochainhifi.com/guides/hifi-myths): Watts, cables, burn-in, hi-res files and where money buys better sound.
-- [My system, analyzed](https://audiochainhifi.com/guides/my-system-analyzed): The site owner's own nine-component system run through the analyzer, link by link.
+- [My system, analyzed](https://audiochainhifi.com/guides/my-system-analyzed): The site owner's own main system run through the analyzer, link by link.
 
 ## Guides: amplifiers and speakers
 
