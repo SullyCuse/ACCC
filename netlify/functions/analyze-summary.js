@@ -380,3 +380,7 @@ exports.gradeTheaterSensitivity = gradeTheaterSensitivity;
 exports.gradeImpedance = gradeImpedance;
 exports.gradeStereoSensitivity = gradeStereoSensitivity;
 exports.ampLoad = ampLoad;
+// Used by the upgrade advisor (_lib/upgrade-rules.js) and scripts/build-upgrade-index.js.
+exports.parseSpecBlocks = parseSpecBlocks;
+exports.readablePower = readablePower;
+exports.computeScore = computeScore;

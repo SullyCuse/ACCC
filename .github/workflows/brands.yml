@@ -3,7 +3,9 @@ name: Manufacturer index (Tue/Thu/Sat)
 # Every Tuesday, Thursday and Saturday, regenerate specs/brands/index.html (the static manufacturer
 # index of the specs database) from component_specs with scripts/build-brands.js,
 # and commit it with its sitemap lastmod to main; Netlify deploys the commit.
-# The script leaves both files alone when the list is unchanged. Run it by hand
+# It also rebuilds netlify/functions/_lib/upgrade-index.json, the list of models the
+# upgrade advisor may suggest, with scripts/build-upgrade-index.js.
+# The brands script leaves its files alone when the list is unchanged. Run it by hand
 # from the Actions tab after loading a brand. Scheduled runs only fire from the
 # default branch.
 
@@ -27,15 +29,17 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
-        run: node scripts/build-brands.js
+        run: |
+          node scripts/build-brands.js
+          node scripts/build-upgrade-index.js
       - name: Commit if changed
         run: |
-          if git diff --quiet -- specs/brands/index.html sitemap.xml; then
-            echo "No change to the manufacturer index."
+          if git diff --quiet -- specs/brands/index.html sitemap.xml netlify/functions/_lib/upgrade-index.json; then
+            echo "No change to the manufacturer or upgrade index."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add specs/brands/index.html sitemap.xml
+          git add specs/brands/index.html sitemap.xml netlify/functions/_lib/upgrade-index.json
           git commit -m "Update specs manufacturer index"
           git push
