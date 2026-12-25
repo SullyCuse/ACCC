@@ -1462,8 +1462,14 @@ select {
       <button class="spec-modal-close" onclick="closeSpecModal()">✕</button>
     </div>
     <div class="spec-modal-body">
-      <p style="font-size:12px;color:var(--text-2);margin-bottom:10px;">All specs are shown below — edit any values directly. Changes only apply when you click Apply &amp; Re-run.</p>
+      <p style="font-size:12px;color:var(--text-2);margin-bottom:10px;">All specs are shown below — edit any values directly. Changes only apply when you click one of the Re-analyze buttons.</p>
       <textarea id="spec-corrections" style="width:100%;min-height:320px;font-family:ui-monospace,monospace;font-size:11px;line-height:1.7;padding:10px;border:1.5px solid var(--border-2);border-radius:8px;background:#fafafa;outline:none;resize:vertical;box-sizing:border-box;" placeholder="Run an analysis first to load all specs here for editing."></textarea>
+      <div class="form-group" style="margin-top:12px;">
+        <label for="spec-source-url" style="font-size:12px;font-weight:600;color:var(--text-2);">Where did you find these specs? <span style="font-weight:400;color:var(--text-3);">(optional)</span></label>
+        <p style="font-size:11px;color:var(--text-3);margin:0 0 6px;">If you're submitting a correction, a link to the spec sheet or product page helps us confirm it.</p>
+        <input id="spec-source-url" type="url" placeholder="https://www.manufacturer.com/products/model" style="font-family:var(--font);font-size:13px;padding:9px 12px;border:1.5px solid var(--border-2);border-radius:8px;outline:none;width:100%;box-sizing:border-box;" />
+        <p id="spec-source-err" role="alert" style="display:none;font-size:12px;color:#dc2626;margin:6px 0 0;">The link must start with http:// or https://</p>
+      </div>
     </div>
     <div class="spec-modal-footer">
       <button class="btn" style="font-size:13px;padding:9px 18px;border:1.5px solid var(--border-2);border-radius:8px;cursor:pointer;background:#fff;color:var(--text-2);" onclick="closeSpecModal()">Cancel</button>
@@ -1522,6 +1528,7 @@ select {
   <input type="hidden" name="form-name" value="spec-correction">
   <input type="text" name="component-name">
   <textarea name="changes-summary"></textarea>
+  <input type="text" name="source-url">
   <textarea name="db-upsert-sql"></textarea>
   <!-- Spam trap: bots fill it, the page never sends it; Netlify drops any submission where it isn't empty -->
   <textarea name="comments"></textarea>
@@ -3158,7 +3165,7 @@ function extractSectionsFromText(text){
   return result;
 }
 
-function submitCorrectionToNetlify(correctedSpecsText){
+function submitCorrectionToNetlify(correctedSpecsText,sourceUrl){
   try{
     // Parse spec text into {compName: {specKey: value}} — position-independent
     function parseSpecs(text){
@@ -3205,6 +3212,7 @@ function submitCorrectionToNetlify(correctedSpecsText){
       'form-name':'spec-correction',
       'component-name':Object.keys(corrected).join(', '),
       'changes-summary':summaryLines.join('\n'),
+      'source-url':sourceUrl||'Not given',
       'db-upsert-sql':sqlLines.join('\n')
     }).toString();
 
@@ -3213,6 +3221,10 @@ function submitCorrectionToNetlify(correctedSpecsText){
 }
 
 function applySpecCorrections(submit){
+  const sourceUrl=document.getElementById('spec-source-url').value.trim();
+  const badUrl=submit&&sourceUrl&&!/^https?:\/\//i.test(sourceUrl);
+  document.getElementById('spec-source-err').style.display=badUrl?'block':'none';
+  if(badUrl){document.getElementById('spec-source-err').scrollIntoView({block:'nearest'});return;}
   closeSpecModal();
 
   const specsText=document.getElementById('spec-corrections').value.trim();
@@ -3220,7 +3232,7 @@ function applySpecCorrections(submit){
 
   // Update stored specs and re-render the specs panel immediately.
   // Only email a correction when the user explicitly chose to submit one.
-  if(submit) submitCorrectionToNetlify(specsText);
+  if(submit) submitCorrectionToNetlify(specsText,sourceUrl);
   window._lastSpecsText=specsText;
   document.getElementById('panel-specs-body').innerHTML=renderCompSpecs(specsText);
 
@@ -3257,6 +3269,7 @@ function applySpecCorrections(submit){
     ].filter(Boolean))+settingsTip();
     // Clear textarea so it repopulates fresh next time
     document.getElementById('spec-corrections').value='';
+    document.getElementById('spec-source-url').value='';
   }).catch(e=>{
     if(chainEl)chainEl.innerHTML=`<p style="color:#dc2626;font-size:13px;padding:12px;">Re-analysis failed: ${esc(e.message)}</p>`;
   });
