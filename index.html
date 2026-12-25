@@ -574,6 +574,51 @@ select {
 .score-bd tr.sb-total td { border-top:1.5px solid var(--border-2); color:var(--text); font-weight:700; }
 @media(max-width:600px){ .score-bd th.sb-look-h, .score-bd td.sb-look-c { display:none; } }
 
+/* ── UPGRADE ADVISOR (under the score table) ── */
+.ua { background:var(--white); border:1.5px solid var(--border); border-radius:10px; padding:20px; }
+.ua h2 { font-size:18px; font-weight:800; line-height:1.3; }
+.ua h3 { font-size:15px; font-weight:700; line-height:1.4; }
+.ua p { font-size:14px; color:var(--text-2); max-width:72ch; }
+.ua-form { display:flex; flex-wrap:wrap; gap:14px 28px; align-items:flex-end; margin-top:16px; }
+.ua-form fieldset { border:0; }
+.ua-form legend, .ua-form .ua-lbl { display:block; font-size:13px; font-weight:600; color:var(--text); letter-spacing:0; text-transform:none; margin-bottom:6px; }
+.ua-form .ua-chk { font-size:14px; font-weight:400; letter-spacing:0; text-transform:none; display:inline-flex; align-items:center; gap:7px; margin:0 16px 0 0; min-height:40px; }
+.ua-form input { width:17px; height:17px; accent-color:var(--blue); }
+.ua-form select { width:auto; min-height:40px; padding-right:34px; }
+.ua-go { font:700 14px var(--font); color:#fff; background:var(--blue); border:0; border-radius:10px; padding:11px 20px; cursor:pointer; }
+.ua-go:hover { background:var(--blue-dk); }
+.ua-link { font:600 13px var(--font); color:var(--blue); background:none; border:0; cursor:pointer; text-decoration:underline; padding:6px 0; }
+.ua-err { font-size:13px; color:#dc2626; margin-top:10px; }
+.ua-top { display:flex; justify-content:space-between; gap:4px 16px; align-items:flex-start; flex-wrap:wrap; }
+.ua-nums { display:grid; grid-template-columns:repeat(3,1fr); margin:16px 0; border:1.5px solid var(--border); border-radius:10px; }
+.ua-nums div { padding:12px 16px; font-size:13px; color:var(--text-2); }
+.ua-nums div+div { border-left:1px solid var(--border); }
+.ua-nums strong { display:block; font-size:18px; color:var(--text); line-height:1.4; }
+.ua-first { background:var(--blue-lt); border-radius:8px; padding:12px 14px; margin-bottom:18px; }
+.ua-first p { color:#1e3a8a; }
+.ua-pick { border-top:1px solid var(--border); padding:16px 0; display:grid; grid-template-columns:minmax(0,1fr) 210px; gap:8px 28px; }
+.ua-pick p { margin-top:4px; }
+.ua-pick p b { color:var(--text); }
+.ua-best { font-size:12px; font-weight:700; color:#166534; background:#f0fdf4; border:1px solid #86efac; border-radius:6px; padding:1px 7px; margin-left:8px; white-space:nowrap; }
+.ua-side { font-size:13px; color:var(--text-2); }
+.ua-side strong { display:block; font-size:15px; color:var(--text); }
+.ua-side a { display:inline-block; margin-top:6px; font-weight:600; }
+.ua .ua-note { font-size:13px; border-top:1px solid var(--border); padding-top:14px; }
+.ua ul { margin:12px 0 0 18px; font-size:14px; color:var(--text-2); }
+.ua li { margin-bottom:6px; }
+.ua-wait { display:flex; gap:14px; align-items:center; }
+.ua-spin { width:22px; height:22px; border:3px solid var(--border); border-top-color:var(--blue); border-radius:50%; animation:ua-spin 1s linear infinite; flex-shrink:0; }
+@keyframes ua-spin { to { transform:rotate(360deg); } }
+@media(prefers-reduced-motion:reduce){ .ua-spin { animation:none; } }
+@media(max-width:600px){
+  .ua { padding:16px; }
+  .ua-pick, .ua-nums { grid-template-columns:1fr; }
+  .ua-nums div+div { border-left:0; border-top:1px solid var(--border); }
+  .ua-nums div { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+  .ua-nums strong { font-size:15px; text-align:right; }
+  .ua-go { width:100%; }
+}
+
 /* ── DIAGRAM ── */
 .diagram-wrap { overflow-x:auto; }
 .diagram-wrap svg { display:block; }
@@ -996,6 +1041,7 @@ select {
     <div class="score-row" id="score-row-inner"></div>
     <div id="score-breakdown"></div>
   </div>
+  <div class="score-wrap" id="ua-wrap" style="display:none;"><section class="ua" id="ua" aria-live="polite"></section></div>
   <div style="max-width:1400px;margin:0 auto 18px;padding:0 max(24px,3vw);">
     <div class="disclaimer-banner">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
@@ -2248,6 +2294,7 @@ async function analyze(){
 function renderResults(text,breakdown){
   const rEl=document.getElementById('results-content'),fullEl=document.getElementById('results-full');
   renderScoreCards(text,breakdown);
+  renderAdvisor(breakdown);
 
   // Update right panel status
   rEl.innerHTML=`<div class="fadein" style="text-align:center;padding:20px 0;">
@@ -3149,6 +3196,78 @@ function goToScoreLook(i){
   setTimeout(()=>{target.style.backgroundColor='';},1600);
 }
 
+// ── Upgrade advisor: "What should I upgrade?" under the score table ──
+// Covers 2-Channel systems with one integrated amplifier and one pair of speakers.
+// upgrade-advisor.js finds the weak link and grades every suggestion; nothing runs until asked.
+let _ua=null,_uaRun=0;   // _ua: answers and result for the analysis on the page; _uaRun drops late replies
+function renderAdvisor(rows){
+  const sys=window._lastSystem,wrap=document.getElementById('ua-wrap');
+  _uaRun++;_ua=null;
+  wrap.style.display='none';
+  if(!sys||sys.mode==='theater'||!Array.isArray(rows))return;
+  const n=t=>sys.components.filter(c=>c.type===t).length;
+  if(n('amp')!==1||n('speakers')!==1||n('poweramp')||n('avr')||n('preamp'))return;
+  const imp=rows.find(r=>r.check==='Impedance match'),sens=rows.find(r=>r.check==='Sensitivity match');
+  if(!(imp&&imp.points)&&!(sens&&sens.points)){
+    if(!imp||!sens)return;   // not enough specs to say either way
+    const phono=rows.some(r=>r.points<0);
+    document.getElementById('ua').innerHTML=`<h2>${phono?'Your amplifier and speakers don&rsquo;t need replacing':'Nothing here needs replacing'}<\/h2><p>Your amplifier and speakers suit each other on the published figures, so we won&rsquo;t suggest a purchase. A different model could still sound better to you, but the numbers can&rsquo;t tell you which.${phono?' The points lost above are from your turntable setup; see the Phono chain section.':''}<\/p>
+<h3 style="margin-top:16px;">Where to look next<\/h3><ul><li><a href="/guides/room-acoustics">Room acoustics<\/a>: often a bigger change than new gear<\/li><li><a href="/guides/speaker-stands-isolation">Speaker stands and isolation<\/a><\/li><\/ul>`;
+  }else{
+    _ua={change:['amp','speakers'],budget:'any',includeOld:false};
+    advisorForm();
+  }
+  wrap.style.display='block';
+}
+function advisorForm(err){
+  const chk=(id,on,label)=>`<label class="ua-chk"><input type="checkbox" id="${id}"${on?' checked':''}> ${label}<\/label>`;
+  const budgets={any:'Any',u500:'Under $500',u1500:'$500 to $1,500',u5000:'$1,500 to $5,000',over:'Over $5,000'};
+  document.getElementById('ua').innerHTML=`<h2>What should I upgrade?<\/h2><p>Find the one change that would fix the biggest mismatch in this system, checked against published specs.<\/p>
+<div class="ua-form"><fieldset><legend>I&rsquo;m willing to change<\/legend>${chk('ua-amp',_ua.change.includes('amp'),'Amplifier')}${chk('ua-spk',_ua.change.includes('speakers'),'Speakers')}<\/fieldset>
+<div><label class="ua-lbl" for="ua-budget">Rough budget<\/label><select id="ua-budget">${Object.entries(budgets).map(([v,l])=>`<option value="${v}"${v===_ua.budget?' selected':''}>${l}<\/option>`).join('')}<\/select><\/div>
+${chk('ua-old',_ua.includeOld,'Include discontinued and vintage')}<button type="button" class="ua-go" onclick="askAdvisor()">Suggest an upgrade<\/button><\/div>${err?`<div class="ua-err">${esc(err)}<\/div>`:''}`;
+}
+async function askAdvisor(){
+  const on=id=>document.getElementById(id).checked;
+  Object.assign(_ua,{change:[on('ua-amp')&&'amp',on('ua-spk')&&'speakers'].filter(Boolean),budget:document.getElementById('ua-budget').value,includeOld:on('ua-old')});
+  if(!_ua.change.length){advisorForm('Tick at least one thing you’re willing to change.');return;}
+  const what=_ua.change.map(k=>k==='amp'?'amplifiers':'speakers').join(' and ');
+  document.getElementById('ua').innerHTML=`<div class="ua-wait"><span class="ua-spin"><\/span><div><h2>Checking ${what}<\/h2><p>Testing each one with the rest of your system. This takes about 10 seconds.<\/p><\/div><\/div>`;
+  const run=++_uaRun,epoch=_sysEpoch,sys=window._lastSystem;
+  const stale=()=>run!==_uaRun||epoch!==_sysEpoch;
+  try{
+    const res=await postJSON('upgrade-advisor',JSON.stringify({mode:sys.mode,components:sys.components.map(c=>({type:c.type,name:c.name})),specsText:window._lastSpecsText,change:_ua.change,budget:_ua.budget,includeOld:_ua.includeOld,visit:VISIT_ID}));
+    const raw=await res.text();
+    if(stale())return;
+    let d;
+    try{d=JSON.parse(raw);}catch(e){throw new Error('The advisor didn’t answer in time. Please try again.');}
+    if(d.error)throw new Error(d.error);
+    if(!d.first){advisorForm('No model in our database fixes this within those choices. Try a different budget or include older models.');return;}
+    _ua.data=d;
+    advisorAnswer(d.first);
+  }catch(e){if(!stale())advisorForm(e.message);}
+}
+function advisorAnswer(kind){
+  const d=_ua.data,picks=d.options[kind],isAmp=kind==='amp',other=isAmp?'speakers':'amp',sens=d.link==='sensitivity';
+  const range=vals=>{const a=Math.min(...vals),b=Math.max(...vals);return a===b?a:a+' to '+b;};
+  const amp=esc(d.now.amp),spk=esc(d.now.speakers);
+  const intro=sens
+    ?(isAmp?`The ${amp} is short of power for these speakers, which limits how loud the system plays cleanly. A more powerful amplifier fixes that and keeps your speakers.`
+      :`More sensitive speakers play louder on the same power, so you could keep the ${amp}.`)
+    :(isAmp?`The ${spk} are a demanding load, and the specs don&rsquo;t show that the ${amp} is rated for it. These amplifiers are.`
+      :`Speakers that are easier to drive would suit the ${amp}, so you could keep it.`);
+  const before=sens?'If the system already plays loud enough for you without strain, keep what you have. This change adds clean volume, not a different sound.'
+    :'Check the amplifier&rsquo;s manual for the lowest speaker impedance it allows. If yours is covered, and it doesn&rsquo;t run hot or shut off, this isn&rsquo;t urgent.';
+  const status=s=>s==='current'?'Listed as current by the maker':s==='old'?'Discontinued or vintage':'Availability not listed';
+  const gain=p=>p.gain===null?'':(p.gain>0?`${p.gain} dB more than now`:p.gain<0?`${-p.gain} dB less than now`:'Same as now')+'<br>';
+  const title=(isAmp?'pgrade the amplifier':'pgrade the speakers');
+  document.getElementById('ua').innerHTML=`<div class="ua-top"><div><h2>${kind===d.first?'U':'Or u'}${title}<\/h2><p>${intro}<\/p><\/div>${d.options[other]?`<button type="button" class="ua-link" onclick="advisorAnswer('${other}')">See ${isAmp?'speakers':'amplifiers'} instead<\/button>`:''}<\/div>
+<div class="ua-nums">${sens?`<div>Peak level now<strong>${d.now.peak} dB<\/strong><\/div><div>After the change<strong>${range(picks.map(p=>p.peak))} dB<\/strong><\/div>`:`<div>Impedance match now<strong>${esc(d.now.impedance)}<\/strong><\/div><div>After the change<strong>Good<\/strong><\/div>`}<div>Compatibility score<strong>${d.now.score} → ${range(picks.map(p=>p.score))} out of 10<\/strong><\/div><\/div>
+<div class="ua-first"><h3>Before you spend anything<\/h3><p>${before}<\/p><\/div>
+${picks.map((p,i)=>`<div class="ua-pick"><div><h3>${esc(p.name)}${i?'':'<span class="ua-best">Best fit<\/span>'}<\/h3><p>${esc(p.why)}<\/p><p><b>Trade-off:<\/b> ${esc(p.tradeoff)}<\/p><\/div><div class="ua-side"><strong>${p.peak} dB peak<\/strong>${gain(p)}${status(p.status)}<br><a href="${esc(ebayLink(p.name,'advisor'))}" target="_blank" rel="sponsored noopener">Find on eBay<\/a><\/div><\/div>`).join('')}
+<p class="ua-note">Models come from our specs database and each was re-scored in your system. AI chose among those that passed and wrote the reasons. Your budget is only a rough guide, so check current prices. We may earn a commission from eBay links; they never affect the picks. <button type="button" class="ua-link" onclick="advisorForm()">Change my answers<\/button><\/p>`;
+}
+
 // AI section text, with a notice when the function ran out of tokens; the header keeps an empty cut-off reply in its panel
 function aiText(d,hdr){
   let t=d.text||'';
@@ -3233,6 +3352,7 @@ function applySpecCorrections(submit){
   // Update stored specs and re-render the specs panel immediately.
   // Only email a correction when the user explicitly chose to submit one.
   if(submit) submitCorrectionToNetlify(specsText,sourceUrl);
+  renderAdvisor(null);   // its advice was for the old specs
   window._lastSpecsText=specsText;
   document.getElementById('panel-specs-body').innerHTML=renderCompSpecs(specsText);
 
@@ -3259,6 +3379,7 @@ function applySpecCorrections(submit){
     const secs=extractSectionsFromText(combined);
 
     renderScoreCards(combined,summaryData.breakdown);
+    renderAdvisor(summaryData.breakdown);
     if(chainEl)chainEl.innerHTML=renderPanelSections([
       secs['SIGNAL CHAIN ANALYSIS']&&{label:'Signal chain',text:secs['SIGNAL CHAIN ANALYSIS']},
       secs['PHONO CHAIN']&&{label:'Phono chain',text:secs['PHONO CHAIN']}
