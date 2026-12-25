@@ -266,7 +266,7 @@ function compareGain(specsText) {
       if (SNRlow && SNRhigh) add(SNRlow, SNRhigh, SNRlow.n > SNRhigh.n, "is quieter");
       if (THDlow && THDhigh && THDlow.load === THDhigh.load) add(THDlow, THDhigh, THDlow.n < THDhigh.n, "has lower distortion");
       const parts = ["Low", "High"].filter(g => wins[g].length).map(g => `${g} Gain ${wins[g].join(" and ")}`);
-      if (parts.length) lines.push(`- ${b.name}: ${!mode ? "" : /^\d+ ?Ω$/.test(mode) ? `Into ${mode}, ` : `In ${mode} mode, `}${parts.join(", while ")}.`);
+      if (parts.length) lines.push(`- ${b.name}: "${!mode ? "" : /^\d+ ?Ω$/.test(mode) ? `Into ${mode}, ` : `In ${mode} mode, `}${parts.join(", while ")}."`);
     }
   }
   return lines;
@@ -334,7 +334,7 @@ exports.handler = async (event) => {
     const gainLines = compareGain(specsText);
     const gainRule = gainLines.length ? ` The noise and distortion figures of the gain settings have already been compared:
 ${gainLines.join("\n")}
-When you recommend one of these gain settings, copy its sentence for one mode exactly, without quotation marks, and write nothing else about how the settings compare on noise, SNR, THD or IMD.` : "";
+When you recommend one of these gain settings, copy the quoted sentence for one mode exactly, and write nothing else about how the settings compare on noise, SNR, THD or IMD.` : "";
 
     const theater = mode === "theater";
     const theaterRule = theater ? ` For SENSITIVITY MATCH do not grade; it is calculated from your figures. For every speaker (not subwoofers), peak level = sensitivity in dB + 10 × log10(watts per channel of the amplifier driving it, 8 Ω, 2 channels driven). Report the speaker with the lowest peak level. Differences in sensitivity between speakers are not an issue; the receiver's level setup corrects them.` : "";
@@ -399,7 +399,9 @@ Write one to three recommendations. Each one fixes a problem in this system or n
     const rawText = (parsed.content || []).filter(b => b.type === "text").map(b => b.text).join("");
     // truncated: thinking + text hit max_tokens, so the page can say the section was cut off
     const truncated = parsed.stop_reason === "max_tokens";
-    let graded = theater ? gradeTheaterSensitivity(rawText) : rawText;
+    // The model often keeps the quotation marks around the gain sentence; drop them.
+    const unquoted = gainLines.reduce((t, l) => { const q = l.slice(l.indexOf('"')); return t.split(q).join(q.slice(1, -1)); }, rawText);
+    let graded = theater ? gradeTheaterSensitivity(unquoted) : unquoted;
     const impedance = gradeImpedance(specsText, connections);
     if (impedance) graded = `IMPEDANCE MATCH: ${impedance}\n` + graded.replace(/^[^\w\n]*IMPEDANCE MATCH:.*\n?/gim, "").trimStart();
     const sensitivity = theater ? null : gradeStereoSensitivity(specsText, connections);
