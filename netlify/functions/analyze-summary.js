@@ -1,6 +1,6 @@
 const https = require("https");
 const { logResult } = require("./_lib/log-event");
-const { modeLine } = require("./_lib/system-mode");
+const { modeLine, HEADROOM_RULE } = require("./_lib/system-mode");
 const { parseAmp, parseSpeaker } = require("./_lib/parse-specs");
 
 /* ─── Tonearm/cartridge resonance, computed in code ─────────────
@@ -299,7 +299,7 @@ ${specsText || componentList}
 
 Connections: ${connectionList}${modeLine(mode, components)}
 
-Work out every number before writing; the summary must use exactly the same values as the sections below it. When comparing figures, lower THD, IMD and noise are better and higher SNR is better. Check which way each figure points before calling a setting better, and if a setting you recommend is worse on a figure, say so as a trade-off.${hasPhono ? ` The phono resonance has already been calculated: copy the Resonance line below exactly and use only that figure and grade wherever resonance is mentioned.` : ""}${hasPowerAmp ? ` A Power Amplifier has no volume control. Follow the connections into it: if nothing before it sets the level (a preamplifier, an integrated amp or AV receiver pre-out, or a DAC or streamer with a variable output), say so as an issue with the {gain} tag.` : ""}${theaterRule}${/current[^\n:]*setting\s*:/i.test(specsText || "") ? ` Lines starting "Current … setting" are what the user has set now: for each, say in Issues & recommendations whether it matches your recommendation and, if not, what to change it to.` : ""}
+Work out every number before writing; the summary must use exactly the same values as the sections below it. When comparing figures, lower THD, IMD and noise are better and higher SNR is better. Check which way each figure points before calling a setting better, and if a setting you recommend is worse on a figure, say so as a trade-off.${HEADROOM_RULE}${hasPhono ? ` The phono resonance has already been calculated: copy the Resonance line below exactly and use only that figure and grade wherever resonance is mentioned.` : ""}${hasPowerAmp ? ` A Power Amplifier has no volume control. Follow the connections into it: if nothing before it sets the level (a preamplifier, an integrated amp or AV receiver pre-out, or a DAC or streamer with a variable output), say so as an issue with the {gain} tag.` : ""}${theaterRule}${/current[^\n:]*setting\s*:/i.test(specsText || "") ? ` Lines starting "Current … setting" are what the user has set now: for each, say in Issues & recommendations whether it matches your recommendation and, if not, what to change it to; do this even when no change is needed.` : ""}
 
 Output EXACTLY (do not give an overall score; it is calculated separately):
 
@@ -317,10 +317,9 @@ PHONO CHAIN
 
 ISSUES & RECOMMENDATIONS
 1. {tag} [recommendation with exact setting]
-2. {tag} [recommendation]
-3. {tag} [recommendation]
+[a 2nd and 3rd only if each one passes the test below]
 
-Keep each recommendation to 1–2 sentences with the exact setting and key figure. Start each one with exactly one tag in braces naming its main topic, chosen from: ${ISSUE_TAGS.map(t => "{" + t + "}").join(" ")}.`;
+Test for each recommendation: it fixes a problem in this system or names a setting or connection to change. Leave out anything that only confirms what already works, repeats a spec, or describes amplifier headroom. An impedance or sensitivity match below Good always gets a recommendation, listed first. If nothing passes, write one item saying no changes are needed. Keep each recommendation to 1–2 sentences with the exact setting and key figure. Start each one with exactly one tag in braces naming its main topic, chosen from: ${ISSUE_TAGS.map(t => "{" + t + "}").join(" ")}.`;
 
     const body = JSON.stringify({
       model: "claude-sonnet-5-5",
