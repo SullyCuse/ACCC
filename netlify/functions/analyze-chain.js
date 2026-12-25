@@ -1,5 +1,6 @@
 const https = require("https");
 const { modeLine, HEADROOM_RULE } = require("./_lib/system-mode");
+const { compareGain } = require("./analyze-summary");
 
 exports.handler = async (event) => {
   if (event.httpMethod !== "POST") return { statusCode: 405, body: "Method not allowed" };
@@ -18,6 +19,11 @@ exports.handler = async (event) => {
       cables:"Cables",headphones:"Headphones",other:"Other"
     };
     const componentList = components.map(c=>`- [${typeLabels[c.type]||c.type}] ${c.name}`).join("\n");
+    // Low/High Gain comparisons worked out in code; the model got them backwards on its own.
+    const gainLines = compareGain(specsText);
+    const gainRule = gainLines.length ? ` The noise and distortion figures of the gain settings have already been compared:
+${gainLines.join("\n")}
+If a bullet compares the gain settings on noise, SNR, THD or IMD, copy the quoted sentence for one mode exactly as its second sentence, and write nothing else about how they compare.` : "";
     // Analyze connections in parallel batches of at most CHAIN_BATCH. One call for an
     // 18-component / 20-connection system took ~19-23 s, the slowest analyzer step.
     const CHAIN_BATCH = 5;
@@ -40,7 +46,7 @@ SIGNAL CHAIN ANALYSIS
 - [From] → [To] via [type]: [impedance/voltage figures from confirmed specs above, match assessment]
 - [repeat for every connection]
 
-Each bullet is exactly two sentences, at most 50 words in all: first the key figures (note any missing spec in a few words inside this sentence), then a short verdict. No third sentence, no general advice. When comparing figures, lower THD, IMD and noise are better and higher SNR is better. Check which way each figure points before calling a setting better, and if a setting you recommend is worse on a figure, say so as a trade-off.${HEADROOM_RULE}`;
+Each bullet is exactly two sentences, at most 50 words in all: first the key figures (note any missing spec in a few words inside this sentence), then a short verdict. No third sentence, no general advice. When comparing figures, lower THD, IMD and noise are better and higher SNR is better. Check which way each figure points before calling a setting better, and if a setting you recommend is worse on a figure, say so as a trade-off.${HEADROOM_RULE}${gainRule}`;
 
       const body = JSON.stringify({
         model: "claude-sonnet-5-5",
@@ -91,8 +97,10 @@ Each bullet is exactly two sentences, at most 50 words in all: first the key fig
     const text = "SIGNAL CHAIN ANALYSIS\n" + results
       .map(r => r.text.replace(/^[#*\s]*SIGNAL CHAIN ANALYSIS[*\s:]*$/gim, "").trim())
       .join("\n");
+    // The quotation marks in the prompt make the model copy the whole sentence; drop them here.
+    const unquoted = gainLines.reduce((t, l) => { const q = l.slice(l.indexOf('"')); return t.split(q).join(q.slice(1, -1)); }, text);
     // truncated: thinking + text hit max_tokens in any batch, so the page can say the section was cut off
-    return { statusCode: 200, headers, body: JSON.stringify({ text, truncated: results.some(r => r.truncated) }) };
+    return { statusCode: 200, headers, body: JSON.stringify({ text: unquoted, truncated: results.some(r => r.truncated) }) };
   } catch (e) {
     return { statusCode: 500, headers, body: JSON.stringify({ error: e.message }) };
   }
